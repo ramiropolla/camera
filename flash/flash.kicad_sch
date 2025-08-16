@@ -2043,6 +2043,23 @@
     (pin "1" (uuid 04fc3c73-f8c6-4035-bc2e-0293e4906ec6))
   )
 
+  (symbol (lib_id "Mechanical:MountingHole") (at 25.4 184.15 0) (unit 1)
+    (in_bom yes) (on_board yes) (fields_autoplaced)
+    (uuid b098286f-c9e3-4889-a971-3a64f6c2d7cb)
+    (property "Reference" "H4" (id 0) (at 28.448 182.8799 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "MountingHole" (id 1) (at 28.448 185.4199 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "MountingHole:MountingHole_2.7mm_Pad" (id 2) (at 25.4 184.15 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (id 3) (at 25.4 184.15 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+
   (symbol (lib_id "Device:R") (at 247.65 133.35 180) (unit 1)
     (in_bom yes) (on_board yes)
     (uuid b18fa5b1-d911-40e2-b066-5376b6f1f1e9)
@@ -2308,6 +2325,9 @@
     )
     (path "/6c3bb60a-e4fa-426b-b13e-fcdd09fa5f55"
       (reference "H3") (unit 1) (value "MountingHole") (footprint "MountingHole:MountingHole_2.7mm_Pad")
+    )
+    (path "/b098286f-c9e3-4889-a971-3a64f6c2d7cb"
+      (reference "H4") (unit 1) (value "MountingHole") (footprint "MountingHole:MountingHole_2.7mm_Pad")
     )
     (path "/10bd55f3-7fa5-4226-9931-f74cbd74ebee"
       (reference "J1") (unit 1) (value "PD decoy") (footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
