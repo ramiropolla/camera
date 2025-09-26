@@ -1,7 +1,7 @@
 #define SHUTTER_TIME     33
-#define FLASH_TIME        1
+#define FLASH_TIME        5
 #define N_ENGAGE          4
-#define N_FILMALL         7
+#define N_FILMALL        70
 
 #define SHUTTER1 2
 #define SHUTTER2 3
@@ -23,6 +23,7 @@
 // TODO add motor current sensor to:
 // - check for end of film (stuck motor)
 // - more precisely calculate braking time
+// TODO use PWM for motor out so that I can do active dynamic braking with a PID controller
 
 #ifdef DO_BRAKE
 // guessed
@@ -37,6 +38,61 @@
 #define BWD_INERTIA 0
 #endif
 
+#define ADC_PIN 0
+
+static void adc_setup(void)
+{
+  /* make sure ADC is not shut down */
+  PRR   &= ~(1 << PRADC);
+  /* ADC pin as input */
+  DDRC  &= ~(1 << ADC_PIN);
+  /* switch pull-up resistor off on ADC pin */
+  PORTC &= ~(1 << ADC_PIN);
+  /* digital input disable on ADC pin */
+  DIDR0 |=  (1 << ADC_PIN);
+  /* select internal 1.1V voltage reference and mux on ADC pin */
+  ADMUX  =  (1 << REFS1) | (1 << REFS0) | ADC_PIN;
+  /* ADC enable, prescaler 128 */
+  ADCSRA =  (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
+  /* free-running mode */
+  ADCSRB =  0x00;
+  /* disable analog comparator */
+  ACSR  |=  (1 << ACD);
+}
+
+static void adc_start(void)
+{
+  /* set auto trigger */
+  ADCSRA |= (1 << ADATE);
+  /* start free-running conversion */
+  ADCSRA |= (1 << ADSC);
+}
+
+static uint8_t adc_available(void)
+{
+  /* check ADC interrupt flag */
+  return (ADCSRA & (1 << ADIF)) != 0;
+}
+
+static uint16_t adc_read(void)
+{
+  /* read ADC value */
+  uint16_t ret = ADCW;
+  /* clear ADC interrupt flag */
+  ADCSRA |= (1 << ADIF);
+  return ret;
+}
+
+static void adc_stop(void)
+{
+  /* unset auto trigger */
+  ADCSRA &= ~(1 << ADATE);
+  /* wait until there are no more conversions in progress */
+  while ((ADCSRA & (1 << ADSC)) != 0);
+  /* clear ADC interrupt flag */
+  ADCSRA |= (1 << ADIF);
+}
+
 void setup()
 {
   pinMode(FLASH, OUTPUT);
@@ -44,6 +100,8 @@ void setup()
 
   // Set shutter and motor pins as output
   DDRD |= SHUTTER_MASK | MOTOR_MASK;
+
+  adc_setup();
 
   Serial.begin(115200);
 }
@@ -65,6 +123,13 @@ static void motor_bwd(void)
 
 static void motor_off(void)
 {
+  cur_pd = (cur_pd & ~MOTOR_MASK) | MOTOR_OFF;
+  PORTD = cur_pd;
+}
+
+#if 0
+static void motor_brake(void)
+{
   uint8_t cur_motor = (cur_pd & MOTOR_MASK);
   switch (cur_motor) {
   case MOTOR_FWD:
@@ -72,6 +137,124 @@ static void motor_off(void)
     motor_bwd();
     delay(FWD_BRAKE);
 #endif
+    break;
+  case MOTOR_BWD:
+#if BWD_BRAKE > 0
+    motor_fwd();
+    delay(BWD_BRAKE);
+#endif
+    break;
+  }
+  motor_off();
+  switch (cur_motor) {
+  case MOTOR_FWD:
+#if FWD_INERTIA > 0
+    delay(FWD_INERTIA);
+#endif
+    break;
+  case MOTOR_BWD:
+#if BWD_INERTIA > 0
+    delay(BWD_INERTIA);
+#endif
+    break;
+  }
+}
+
+#elif 0 // XXX
+
+static void motor_tick(uint8_t discard_bwd_n, uint8_t discard_off_n)
+{
+  /* bwd for discard_bwd_n readings */
+  motor_bwd();
+  while ( discard_bwd_n ) {
+    if (adc_available()) {
+      adc_read();
+      discard_bwd_n--;
+    }
+  }
+  /* turn it off and discard discard_off_n readings */
+  motor_off();
+  while ( discard_off_n ) {
+    if (adc_available()) {
+      adc_read();
+      discard_off_n--;
+    }
+  }
+  /* read 1 value */
+  while (!adc_available());
+  uint16_t adc = adc_read();
+  Serial.println(adc);
+}
+
+static void motor_brake(void)
+{
+  uint8_t cur_motor = (cur_pd & MOTOR_MASK);
+  switch (cur_motor) {
+  case MOTOR_FWD:
+  #if 0
+#if FWD_BRAKE > 0
+    motor_bwd();
+    delay(FWD_BRAKE);
+#endif
+  #else
+{
+  uint32_t start_time = millis();
+  adc_start();
+
+#if 0
+  /* let it run 10 ms */
+  Serial.println('{');
+  while ( 42 ) {
+    if ((millis() - start_time) > 10)
+      break;
+    if (adc_available()) {
+      uint16_t adc = adc_read();
+      Serial.println(adc);
+    }
+  }
+  /* run it backwards for 30 ms */
+  motor_bwd();
+  Serial.println(0);
+  while ( 42 ) {
+    if ((millis() - start_time) > 80)
+      break;
+    if (adc_available()) {
+      uint16_t adc = adc_read();
+      Serial.print(adc);
+      Serial.print(',');
+      Serial.print('\n');
+    }
+  }
+#else
+  for (uint8_t i = 0; i < 60; i++)
+    motor_tick(22, 4);
+  motor_off();
+#endif
+
+  Serial.print('t');
+  Serial.print(' ');
+  Serial.print(millis() - start_time);
+  Serial.print('\n');
+  /* turn it off */
+  motor_off();
+#define APFELSTRUDEL 32
+  uint32_t times[APFELSTRUDEL];
+  uint16_t values[APFELSTRUDEL];
+  for (uint8_t i = 0; i < APFELSTRUDEL; i++) {
+    while (!adc_available());
+    values[i] = adc_read();
+    times[i] = millis();
+  }
+  adc_stop();
+  for (uint8_t i = 0; i < APFELSTRUDEL; i++) {
+    Serial.print(times[i]);
+    Serial.print(' ');
+    Serial.println(values[i]);
+  }
+  /* stop */
+  Serial.println('}');
+}
+  #endif
     break;
   case MOTOR_BWD:
 #if BWD_BRAKE > 0
@@ -95,6 +278,17 @@ static void motor_off(void)
     break;
   }
 }
+#else
+static void motor_brake(void)
+{
+  uint8_t cur_motor = (cur_pd & MOTOR_MASK);
+  if (cur_motor == MOTOR_FWD) {
+    motor_bwd();
+    delay(40);
+  }
+  motor_off();
+}
+#endif
 
 static void shutter_on(void)
 {
@@ -145,7 +339,7 @@ static void action(int8_t n, uint8_t action, uint16_t watchdog_time)
       uint32_t t = millis();
       uint8_t film = digitalRead(FILM);
       if ((t - watchdog_start_time) > watchdog_time) {
-        motor_off();
+        motor_brake();
         Serial.print(t - start_time);
         Serial.print(' ');
         Serial.println("watchdog");
@@ -156,7 +350,7 @@ static void action(int8_t n, uint8_t action, uint16_t watchdog_time)
           // just enough to debounce
           delay(2);
         } else if (action == DO_PHOTO) {
-          motor_off();
+          motor_brake();
           photo();
         } else if (action == DO_FLASH) {
           flash();
@@ -182,12 +376,12 @@ void loop()
     case '+':
       motor_fwd();
       delay(150);
-      motor_off();
+      motor_brake();
       break;
     case '-':
       motor_bwd();
       delay(150);
-      motor_off();
+      motor_brake();
       break;
 
     case 'e':
@@ -226,8 +420,8 @@ void loop()
       Serial.println("SHUTTER ON");
       break;
     case '2':
-      motor_off();
-      Serial.println("MOTOR OFF");
+      motor_brake();
+      Serial.println("MOTOR BRAKE");
       break;
     case '3':
       motor_fwd();
@@ -241,41 +435,14 @@ void loop()
       flash();
       Serial.println("FLASH");
       break;
-#if 0
-#define WATCHDOG_TIME  2000
-    case 'm':
+    case 's':
+      // strobe
+      while ( 42 )
       {
-        uint32_t watchdog_start_time = millis();
-        motor_fwd();
-        while ( 42 ) {
-          uint32_t t = millis();
-          uint8_t film = digitalRead(FILM);
-          Serial.print(t - watchdog_start_time);
-          Serial.print(' ');
-          Serial.println(film);
-          if ((t - watchdog_start_time) > WATCHDOG_TIME)
-            break;
-        }
-        motor_off();
+        flash();
+        delay(150);
       }
       break;
-    case 'r':
-      {
-        uint32_t watchdog_start_time = millis();
-        motor_bwd();
-        while ( 42 ) {
-          uint32_t t = millis();
-          uint8_t film = digitalRead(FILM);
-          Serial.print(t - watchdog_start_time);
-          Serial.print(' ');
-          Serial.println(film);
-          if ((t - watchdog_start_time) > WATCHDOG_TIME)
-            break;
-        }
-        motor_off();
-      }
-      break;
-#endif
     }
   }
 }
