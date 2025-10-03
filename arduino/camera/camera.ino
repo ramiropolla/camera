@@ -20,8 +20,9 @@
 #define DISCARD_OFF_N                   5
 #define BRAKE_TIME_INIT                 5
 #define BRAKE_PERCENTAGE_PER_ITERATION 50
+#define BWD_BRAKE_TIME                 30
 
-static uint8_t constexpr brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
+static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
 
 // TODO:
 // - check for end of film (stuck motor)
@@ -217,7 +218,7 @@ static void motor_brake(void)
   if (motor_direction() == MOTOR_BWD) {
     /* brake for a while */
     motor_fwd();
-    delay(30);
+    delay(BWD_BRAKE_TIME);
     /* turn motor off */
     motor_off();
   } else {
@@ -352,7 +353,6 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         break;
       case DO_CALIBRATE:
         {
-          uint32_t t0 = millis();
           uint16_t val = motor_tick(bwd_time, DISCARD_OFF_N);
           if (action_idx > 0) {
             calibrate_avg += val;
