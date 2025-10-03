@@ -5,9 +5,10 @@
 #define TICKS_PER_FRAME   2
 #define SENSOR_THRESHOLD 32
 #define MAX_COAST_MS    200
-#define LLS_START        16
-#define MAX_LLS_COUNT    32
-#define LLS_SENSOR_THRESHOLD 8
+#define DISCARD_OFF_N    16
+
+/* obtained empirically through calibration */
+#define BRAKE_PER_MS 14.35
 
 #define SHUTTER1 PD2
 #define SHUTTER2 PD3
@@ -29,81 +30,16 @@
 static uint16_t ms_to_sample_count(uint16_t ms)
 {
   uint32_t us = 1000 * ms;
-#if 0
-  return (us + 52) / 104;
-#else
-  /* fast division by 104 */
+  /* fast rounded division by 104 */
   return ((us + 52) * 20165u) >> 21;
-#endif
 }
 
 #define ADC_PIN 0
 
 static uint8_t frame_counter = 0;
 static uint16_t bwd_time;
-static uint16_t lls_time;
 
-static float calibrate_a_avg;
-static float calibrate_b_avg;
-static float brake_per_ms;
-
-/******************************** LLS *********************************/
-
-typedef struct lls_t {
-  uint16_t n;
-  uint32_t sum_x;
-  uint32_t sum_y;
-  uint32_t sum_xy;
-  uint32_t sum_xx;
-} lls_t;
-
-static lls_t lls_cur;
-
-static void lls_reset(void)
-{
-  lls_cur.n      = 0;
-  lls_cur.sum_x  = 0;
-  lls_cur.sum_y  = 0;
-  lls_cur.sum_xy = 0;
-  lls_cur.sum_xx = 0;
-}
-
-static void lls_add(uint32_t x, uint32_t y)
-{
-  lls_cur.n      += 1;
-  lls_cur.sum_x  += x;
-  lls_cur.sum_y  += y;
-  lls_cur.sum_xy += x * y;
-  lls_cur.sum_xx += x * x;
-}
-
-static lls_t lls_saved[MAX_LLS_COUNT];
-static uint8_t lls_saved_count;
-
-static void lls_reset_saved(void)
-{
-  lls_saved_count = 0;
-}
-
-static void lls_save(void)
-{
-  lls_saved[lls_saved_count++] = lls_cur;
-}
-
-static void lls_final(uint16_t idx, float *pa, float *pb)
-{
-  uint16_t n     = lls_saved[idx].n;
-  float f_sum_x  = lls_saved[idx].sum_x;
-  float f_sum_y  = lls_saved[idx].sum_y;
-  float f_sum_xy = lls_saved[idx].sum_xy;
-  float f_sum_xx = lls_saved[idx].sum_xx;
-  float b = ((n * f_sum_xy) - (f_sum_x * f_sum_y))
-          / ((n * f_sum_xx) - (f_sum_x * f_sum_x));
-  float a = (f_sum_y - (b * f_sum_x))
-          / n;
-  *pa = a;
-  *pb = b;
-}
+static float calibrate_avg;
 
 /******************************** ADC *********************************/
 
@@ -311,48 +247,6 @@ static void flash(void)
 #define DO_FLASH     2
 #define DO_CALIBRATE 3
 
-#if 0
-static void lls(float *pa, float *pb)
-{
-  uint16_t n = 0;
-  uint32_t sum_x  = 0;
-  uint32_t sum_y  = 0;
-  uint32_t sum_xy = 0;
-  uint32_t sum_xx = 0;
-  for (uint16_t i = 16; i < ADC_COUNT; i++) {
-    uint16_t y16 = adc_values[i];
-    if (y16 < 100)
-      break;
-    n++;
-    uint32_t x = i;
-    uint32_t y = y16;
-    sum_x  += x;
-    sum_y  += y;
-    sum_xy += x * y;
-    sum_xx += x * x;
-  }
-  float f_sum_x  = sum_x;
-  float f_sum_y  = sum_y;
-  float f_sum_xy = sum_xy;
-  float f_sum_xx = sum_xx;
-  float b = ((n * f_sum_xy) - (f_sum_x * f_sum_y))
-          / ((n * f_sum_xx) - (f_sum_x * f_sum_x));
-  float a = (f_sum_y - (b * f_sum_x))
-          / n;
-  Serial.print(a);
-  if (b < 0) {
-    Serial.print(" - ");
-    Serial.print(-b);
-  } else {
-    Serial.print(" + ");
-    Serial.print(b);
-  }
-  Serial.println("*x");
-  *pa = a;
-  *pb = b;
-}
-#endif
-
 static uint32_t action_start_time;
 static uint32_t action_last_time;
 static void action_taken(char c)
@@ -381,13 +275,12 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
   if (!go_forward)
     n = -n;
   if (action == DO_CALIBRATE) {
-    calibrate_a_avg = 0;
-    calibrate_b_avg = 0;
+    calibrate_avg = 0;
     calibrate_n = 0;
   }
   action_start_time = millis();
   action_last_time = action_start_time;
-  for (int8_t i = 0; i < n; i++) {
+  for (int8_t photo_idx = 0; photo_idx < n; photo_idx++) {
     uint32_t watchdog_start_time = millis();
     uint8_t state_change = 0;
     if (go_forward) {
@@ -435,7 +328,6 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       case DO_CALIBRATE:
         {
           uint16_t bwd_adc_ticks = ms_to_sample_count(bwd_time);
-          uint16_t lls_adc_ticks = ms_to_sample_count(lls_time);
           uint32_t t0 = millis();
 
           /* bwd if requested */
@@ -447,63 +339,26 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
             }
           }
 
-          /* turn motor off */
+          /* turn motor off and discard discard_off_n readings */
           motor_off();
+          uint8_t discard_off_n = DISCARD_OFF_N;
+          while (discard_off_n)
+            if (adc_drop())
+              discard_off_n--;
 
-          /* collect data for lls */
-          lls_reset_saved();
-          bool keep_going = true;
-          for (uint8_t j = 0; keep_going && j < MAX_LLS_COUNT; j++) {
-            lls_reset();
-            for (uint16_t k = 0; k < lls_adc_ticks;) {
-              if (adc_available()) {
-                uint16_t val = adc_read();
-                if (k > LLS_START)
-                  lls_add(k, val);
-                k++;
-                if (val < LLS_SENSOR_THRESHOLD) {
-                  keep_going = false;
-                  break;
-                }
-              }
-            }
-            lls_save();
+          /* read 1 value */
+          while (!adc_available());
+          uint16_t val = adc_read();
+          if (photo_idx > 0) {
+            calibrate_avg += val;
+            calibrate_n++;
           }
 
-          uint32_t t1 = millis();
-          shutter_on();
+          /* coast until sensor threshold */
+          while (!adc_available() || (adc_read() > SENSOR_THRESHOLD));
+
           action_taken('P');
-          /* perform lls */
-          for (uint8_t j = 0; j < lls_saved_count; j++) {
-            float a, b;
-            lls_final(j, &a, &b);
-            if (j < 10)
-              Serial.print(' ');
-            Serial.print(j);
-            Serial.print(' ');
-            if (a < 100)
-              Serial.print(' ');
-            Serial.print(a);
-            char sign;
-            if (b < 0) {
-              sign = '-';
-              b = -b;
-            } else {
-              sign = '+';
-            }
-            Serial.print(' ');
-            Serial.print(sign);
-            Serial.print(' ');
-            Serial.print(b);
-            Serial.print(' ');
-            Serial.println('x');
-          }
-Serial.print("time_left ");
-          int32_t time_left = SHUTTER_TIME - (millis() - t1);
-Serial.println(time_left);
-          if (time_left > 0)
-            delay(time_left);
-          shutter_off();
+          photo();
         }
         break;
       }
@@ -516,16 +371,9 @@ Serial.println(time_left);
   }
   motor_off();
   if (action == DO_CALIBRATE) {
-    calibrate_a_avg /= (float) calibrate_n;
-    calibrate_b_avg /= (float) calibrate_n;
-    Serial.print("calibrate result: n[");
-    Serial.print(calibrate_n);
-    Serial.print("] avg_a[");
-    Serial.print(calibrate_a_avg);
-    Serial.print("] avg_b[");
-    brake_per_ms = calibrate_b_avg * ((16000 / 128) / 13);
-    Serial.print(brake_per_ms);
-    Serial.println(']');
+    calibrate_avg /= (float) calibrate_n;
+    Serial.print("A: ");
+    Serial.println(calibrate_avg);
   }
   return true;
 }
@@ -574,7 +422,6 @@ void loop()
     case 'C':
       bwd_time = 0;
 calibrate:
-      lls_time = 10;
       Serial.print("calibrating ");
       Serial.println(bwd_time);
       action(+8, DO_CALIBRATE, 1000);
@@ -597,25 +444,29 @@ calibrate:
 
     case 'J':
     {
-      float calibrate_a_per_10ms;
+      float calibrate_per_10ms;
+
       /* informative */
       Serial.println("calibrating 0");
       bwd_time = 0;
       if (!action(+4, DO_CALIBRATE, 1000))
         break;
+
       /* gather data at 5 */
       Serial.println("calibrating 5");
       bwd_time = 5;
       if (!action(+9, DO_CALIBRATE, 1000))
         break;
-      calibrate_a_per_10ms = -calibrate_a_avg;
+      calibrate_per_10ms = calibrate_avg;
+
       /* gather data at 15 */
       Serial.println("calibrating 15");
       bwd_time = 15;
       if (!action(+9, DO_CALIBRATE, 1000))
         break;
-      calibrate_a_per_10ms += calibrate_a_avg;
-      float result_per_ms = calibrate_a_per_10ms / 10.;
+      calibrate_per_10ms -= calibrate_avg;
+
+      float result_per_ms = calibrate_per_10ms / 10.;
       Serial.print("probable result: ");
       Serial.println(result_per_ms);
       if (frame_counter > 0) {
