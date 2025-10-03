@@ -192,18 +192,6 @@ static void gpio_setup(void)
 }
 
 /**********************************************************************/
-static uint16_t motor_off_and_read_bemf(uint8_t discard_off_n)
-{
-  /* turn it off and discard discard_off_n readings */
-  motor_off();
-  while (discard_off_n)
-    if (adc_drop())
-      discard_off_n--;
-  /* read 1 value */
-  while (!adc_available());
-  return adc_read();
-}
-
 static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
 {
   uint16_t discard_bwd_n = ms_to_sample_count(discard_bwd_ms);
@@ -215,7 +203,13 @@ static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
         discard_bwd_n--;
   }
   /* turn it off and discard discard_off_n readings */
-  return motor_off_and_read_bemf(discard_off_n);
+  motor_off();
+  while (discard_off_n)
+    if (adc_drop())
+      discard_off_n--;
+  /* read 1 value */
+  while (!adc_available());
+  return adc_read();
 }
 
 static void motor_coast(void)
