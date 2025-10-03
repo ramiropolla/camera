@@ -219,7 +219,7 @@ static void motor_brake(void)
   if (dir == MOTOR_BWD) {
     /* brake for a while, open loop, no worries... */
     motor_fwd();
-    delay(BWD_BRAKE_TIME);
+    _delay_ms(BWD_BRAKE_TIME);
     /* turn motor off */
     motor_off();
   } else if (dir == MOTOR_FWD) {
@@ -238,7 +238,7 @@ static void motor_brake(void)
 static void photo(void)
 {
   shutter_on();
-  delay(SHUTTER_TIME);
+  _delay_ms(SHUTTER_TIME);
   shutter_off();
 }
 
@@ -246,7 +246,7 @@ static void photo(void)
 static void flash(void)
 {
   flash_on();
-  delay(FLASH_TIME);
+  _delay_ms(FLASH_TIME);
   flash_off();
 }
 
@@ -493,7 +493,7 @@ rewind:
       while ( 42 )
       {
         flash();
-        delay(150);
+        _delay_ms(150);
       }
       break;
     }
