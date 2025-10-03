@@ -1,31 +1,30 @@
-#define SHUTTER_TIME     33
-#define FLASH_TIME        5
-#define N_ENGAGE          2
-#define N_FILMALL        10
+/* camera constants */
 #define TICKS_PER_FRAME   2
-#define SENSOR_THRESHOLD 32
-#define MAX_COAST_MS    200
-#define DISCARD_OFF_N     5
+#define BRAKE_PER_MS     14
 
-#define SAMPLE_TIME_INIT   5
-
-/* obtained empirically through calibration */
-#define BRAKE_PER_MS 14
-
-#define BRAKE_PERCENTAGE_PER_ITERATION 50
-static uint8_t constexpr brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
-
+/* hardware pins */
 #define SHUTTER1 PD2
 #define SHUTTER2 PD3
 #define MOTOR1   PD4
 #define MOTOR2   PD5
 #define FLASH    PB4
 #define FILM     PC5
+#define ADC_PIN  PC0
 
-// TODO add motor current sensor to:
+/* config */
+#define SHUTTER_TIME                   33
+#define FLASH_TIME                      5
+#define N_ENGAGE                        2
+#define N_FILMALL                      10
+#define SENSOR_THRESHOLD               32
+#define DISCARD_OFF_N                   5
+#define BRAKE_TIME_INIT                 5
+#define BRAKE_PERCENTAGE_PER_ITERATION 50
+
+static uint8_t constexpr brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
+
+// TODO:
 // - check for end of film (stuck motor)
-// - more precisely calculate braking time
-// TODO use PWM for motor out so that I can do active dynamic braking with a PID controller
 
 // F = 16000000
 // ADC_prescaler = 128
@@ -38,8 +37,6 @@ static uint16_t ms_to_sample_count(uint16_t ms)
   /* fast rounded division by 104 */
   return ((us + 52) * 20165u) >> 21;
 }
-
-#define ADC_PIN 0
 
 static uint8_t frame_counter = 0;
 static uint16_t bwd_time;
@@ -225,11 +222,11 @@ static void motor_brake(void)
     motor_off();
   } else {
     uint32_t t = millis();
-    uint16_t last_sample = motor_tick(SAMPLE_TIME_INIT, 5);
+    uint16_t last_sample = motor_tick(BRAKE_TIME_INIT, DISCARD_OFF_N);
     while (last_sample > SENSOR_THRESHOLD) {
       last_brake_count++;
       bwd_time = last_sample / brake_factor_per_ms;
-      last_sample = motor_tick(bwd_time, 5);
+      last_sample = motor_tick(bwd_time, DISCARD_OFF_N);
     }
     last_brake_time = millis() - t;
   }
@@ -302,7 +299,7 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
   }
   action_start_time = millis();
   action_last_time = action_start_time;
-  for (int8_t photo_idx = 0; photo_idx < n; photo_idx++) {
+  for (int8_t action_idx = 0; action_idx < n; action_idx++) {
     uint32_t watchdog_start_time = millis();
     uint8_t state_change = 0;
     if (go_forward) {
@@ -333,6 +330,12 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       if (state_change < TICKS_PER_FRAME)
         continue;
 
+      /* increase/decrease frame_counter */
+      if (go_forward)
+        frame_counter++;
+      else
+        frame_counter--;
+
       /* perform action */
       switch (action) {
       case DO_NOTHING:
@@ -350,10 +353,8 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       case DO_CALIBRATE:
         {
           uint32_t t0 = millis();
-
-          /* turn motor off and discard discard_off_n readings */
           uint16_t val = motor_tick(bwd_time, DISCARD_OFF_N);
-          if (photo_idx > 0) {
+          if (action_idx > 0) {
             calibrate_avg += val;
             calibrate_n++;
           }
@@ -366,10 +367,6 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         }
         break;
       }
-      if (go_forward)
-        frame_counter++;
-      else
-        frame_counter--;
       break;
     }
   }
@@ -381,6 +378,8 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
   }
   return true;
 }
+
+/**********************************************************************/
 
 void loop()
 {
