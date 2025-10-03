@@ -5,10 +5,15 @@
 #define TICKS_PER_FRAME   2
 #define SENSOR_THRESHOLD 32
 #define MAX_COAST_MS    200
-#define DISCARD_OFF_N    16
+#define DISCARD_OFF_N     5
+
+#define SAMPLE_TIME_INIT   5
 
 /* obtained empirically through calibration */
-#define BRAKE_PER_MS 14.35
+#define BRAKE_PER_MS 14
+
+#define BRAKE_PERCENTAGE_PER_ITERATION 50
+static uint8_t constexpr brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
 
 #define SHUTTER1 PD2
 #define SHUTTER2 PD3
@@ -29,7 +34,7 @@
 // or, 104 us per ADC sample
 static uint16_t ms_to_sample_count(uint16_t ms)
 {
-  uint32_t us = 1000 * ms;
+  uint32_t us = 1000 * (uint32_t) ms;
   /* fast rounded division by 104 */
   return ((us + 52) * 20165u) >> 21;
 }
@@ -38,6 +43,8 @@ static uint16_t ms_to_sample_count(uint16_t ms)
 
 static uint8_t frame_counter = 0;
 static uint16_t bwd_time;
+static uint8_t last_brake_count = 0;
+static uint8_t last_brake_time = 0;
 
 static float calibrate_avg;
 
@@ -185,14 +192,8 @@ static void gpio_setup(void)
 }
 
 /**********************************************************************/
-static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
+static uint16_t motor_off_and_read_bemf(uint8_t discard_off_n)
 {
-  uint16_t discard_bwd_n = ms_to_sample_count(discard_bwd_ms);
-  /* bwd for discard_bwd_n readings */
-  motor_bwd();
-  while (discard_bwd_n)
-    if (adc_drop())
-      discard_bwd_n--;
   /* turn it off and discard discard_off_n readings */
   motor_off();
   while (discard_off_n)
@@ -203,25 +204,42 @@ static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
   return adc_read();
 }
 
+static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
+{
+  uint16_t discard_bwd_n = ms_to_sample_count(discard_bwd_ms);
+  /* bwd for discard_bwd_n readings */
+  if (discard_bwd_n > 0) {
+    motor_bwd();
+    while (discard_bwd_n)
+      if (adc_drop())
+        discard_bwd_n--;
+  }
+  /* turn it off and discard discard_off_n readings */
+  return motor_off_and_read_bemf(discard_off_n);
+}
+
+static void motor_coast(void)
+{
+  while (!adc_available() || (adc_read() > SENSOR_THRESHOLD));
+}
+
 static void motor_brake(void)
 {
-  if (motor_direction() == MOTOR_FWD) {
-    uint16_t sample_at_05 = motor_tick(5, 5);
-    uint16_t sample_at_10 = motor_tick(5, 5);
-    /* TODO calculate based on calibration data and bwd for more x ms */
-  }
-
-  /* turn motor off */
-  motor_off();
-
-  /* coast until back-emf < threshold */
-  uint16_t coast_max_adc_ticks = ms_to_sample_count(MAX_COAST_MS);
-  while (coast_max_adc_ticks) {
-    if (adc_available()) {
-      if (adc_read() < SENSOR_THRESHOLD)
-        break;
-      coast_max_adc_ticks--;
+  if (motor_direction() == MOTOR_BWD) {
+    /* brake for a while */
+    motor_fwd();
+    delay(30);
+    /* turn motor off */
+    motor_off();
+  } else {
+    uint32_t t = millis();
+    uint16_t last_sample = motor_tick(SAMPLE_TIME_INIT, 5);
+    while (last_sample > SENSOR_THRESHOLD) {
+      last_brake_count++;
+      bwd_time = last_sample / brake_factor_per_ms;
+      last_sample = motor_tick(bwd_time, 5);
     }
+    last_brake_time = millis() - t;
   }
 }
 
@@ -262,6 +280,17 @@ static void action_taken(char c)
   Serial.print(' ');
   Serial.print(t - action_last_time);
   Serial.print(' ');
+  if (last_brake_time != 0) {
+    Serial.print('[');
+    Serial.print('b');
+    Serial.print(last_brake_count);
+    Serial.print(' ');
+    Serial.print(last_brake_time);
+    Serial.print(']');
+    Serial.print(' ');
+    last_brake_count = 0;
+    last_brake_time = 0;
+  }
   Serial.println(t - action_start_time);
   action_last_time = t;
 }
@@ -327,35 +356,17 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         break;
       case DO_CALIBRATE:
         {
-          uint16_t bwd_adc_ticks = ms_to_sample_count(bwd_time);
           uint32_t t0 = millis();
 
-          /* bwd if requested */
-          if (bwd_adc_ticks > 0) {
-            motor_bwd();
-            while (bwd_adc_ticks) {
-              if (adc_drop())
-                bwd_adc_ticks--;
-            }
-          }
-
           /* turn motor off and discard discard_off_n readings */
-          motor_off();
-          uint8_t discard_off_n = DISCARD_OFF_N;
-          while (discard_off_n)
-            if (adc_drop())
-              discard_off_n--;
-
-          /* read 1 value */
-          while (!adc_available());
-          uint16_t val = adc_read();
+          uint16_t val = motor_tick(bwd_time, DISCARD_OFF_N);
           if (photo_idx > 0) {
             calibrate_avg += val;
             calibrate_n++;
           }
 
           /* coast until sensor threshold */
-          while (!adc_available() || (adc_read() > SENSOR_THRESHOLD));
+          motor_coast();
 
           action_taken('P');
           photo();
@@ -475,13 +486,6 @@ calibrate:
         Serial.println(" frames");
         action(-frame_counter, DO_NOTHING, 1500);
       }
-// probable result: -80.30
-// TODO in photo():
-//  - drop 4 ADCs, read 1
-//  - using "probable result", calculate how long to reach half, delay for that amount
-//  - drop 4 ADCs, read 1
-//  - using "probable result", calculate how long to reach half, delay for that amount
-//  - do this X times until error is low, and just let it coast
     }
       break;
 
