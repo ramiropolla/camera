@@ -3,10 +3,9 @@
 #define N_ENGAGE          2
 #define N_FILMALL        10
 #define TICKS_PER_FRAME   2
-#define DEBOUNCE_MS       2
 #define SENSOR_THRESHOLD 32
 #define MAX_COAST_MS    200
-#define LLS_START         8
+#define LLS_START        16
 #define MAX_LLS_COUNT    32
 #define LLS_SENSOR_THRESHOLD 8
 
@@ -312,11 +311,6 @@ static void flash(void)
 #define DO_FLASH     2
 #define DO_CALIBRATE 3
 
-static void debounce(void)
-{
-  delay(DEBOUNCE_MS);
-}
-
 #if 0
 static void lls(float *pa, float *pb)
 {
@@ -380,12 +374,8 @@ static void action_taken(char c)
 
 static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 {
-#if 0
-  uint8_t last_film = film_state();
-#else
   uint16_t last_film = film_state() ? 0xFFFF : 0x0000;
-  uint16_t cur_film = 0;
-#endif
+  uint16_t cur_film = ~last_film;
   uint8_t calibrate_n;
   uint8_t go_forward = (n > 0);
   if (!go_forward)
@@ -397,11 +387,8 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
   }
   action_start_time = millis();
   action_last_time = action_start_time;
-  uint32_t last_state_change = action_start_time;
   for (int8_t i = 0; i < n; i++) {
     uint32_t watchdog_start_time = millis();
-    uint32_t debounce_start_time;
-    bool debounce_ing = false;
     uint8_t state_change = 0;
     if (go_forward) {
       motor_fwd();
@@ -418,58 +405,19 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         Serial.println("watchdog");
         return false;
       }
-      /* debounce state change */
-#if 0
-      uint8_t film = film_state();
-      if (film == last_film) {
-        /* debounce failed. reset */
-        debounce_ing = false;
-        continue;
-      } else {
-        if (!debounce_ing) {
-          /* start debounce */
-          debounce_start_time = t;
-          debounce_ing = true;
-#ifdef DEBUG_STATE_CHANGE
-          Serial.print('~');
-#endif
-          continue;
-        } else {
-          if ((t - debounce_start_time) < DEBOUNCE_MS) {
-            /* keep waiting for state change end */
-            continue;
-          } else {
-#ifdef DEBUG_STATE_CHANGE
-            if (state_change == 0) {
-              Serial.print('[');
-              Serial.print(' ');
-            }
-            Serial.print(film);
-            Serial.print(' ');
-            Serial.print(t - last_state_change);
-            Serial.print(' ');
-#endif
-            state_change++;
-            last_state_change = t;
-            last_film = film;
-            /* break out */
-          }
-        }
-      }
-#else
-      /* wait for 1 ADC sample (104 us) */
+
+      /* debounce state change using adc ticks (16 different in a row) */
       while (!adc_available());
       cur_film = (cur_film << 1) | (film_state() ? 1 : 0);
       if ((last_film ^ cur_film) != 0xFFFF)
         continue;
       state_change++;
-#endif
+      last_film = cur_film;
+
       /* ticks_per_frame */
       if (state_change < TICKS_PER_FRAME)
         continue;
-#ifdef DEBUG_STATE_CHANGE
-      Serial.println(']');
-#endif
+
       /* perform action */
       switch (action) {
       case DO_NOTHING:
