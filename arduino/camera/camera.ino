@@ -46,8 +46,6 @@ static uint16_t bwd_time;
 static uint8_t last_brake_count = 0;
 static uint8_t last_brake_time = 0;
 
-static float calibrate_avg;
-
 /******************************** ADC *********************************/
 
 static void adc_setup(void)
@@ -289,6 +287,7 @@ static void action_taken(char c)
   action_last_time = t;
 }
 
+static float calibrate_avg;
 static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 {
   uint16_t last_film = film_state() ? 0xFFFF : 0x0000;
@@ -385,72 +384,26 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 
 void loop()
 {
+  float calibrate_per_10ms;
   while (Serial.available() > 0) {
     uint8_t c = Serial.read();
     switch (c) {
-    case '+':
-      Serial.println("fwd 1");
-      action(+1,         DO_NOTHING, 1000);
-      break;
-    case '-':
-      Serial.println("back 1");
-      action(-1,         DO_NOTHING, 1000);
-      break;
 
+    /* engage */
     case 'e':
       Serial.println("engaging");
       action(+N_ENGAGE,  DO_NOTHING, 2000);
       frame_counter = 0;
       break;
+
+    /* disengage */
     case 'd':
       Serial.println("disengaging");
       action(-N_ENGAGE,  DO_NOTHING, 2000);
       break;
 
-    case 'x':
-      Serial.println("flash");
-      action(+N_FILMALL, DO_FLASH,   1000);
-      break;
-    case 'p':
-      Serial.println("photo");
-      action(+N_FILMALL, DO_PHOTO,   1000);
-      break;
-
-    case 'r':
-      Serial.print("rewinding ");
-      Serial.print(frame_counter);
-      Serial.println(" frames");
-      if (frame_counter > 0)
-        action(-frame_counter, DO_NOTHING, 1000);
-      break;
-
+    /* calibrate */
     case 'C':
-      bwd_time = 0;
-calibrate:
-      Serial.print("calibrating ");
-      Serial.println(bwd_time);
-      action(+8, DO_CALIBRATE, 1000);
-      break;
-    case 'D':
-      bwd_time = 10;
-      goto calibrate;
-    case 'E':
-      bwd_time = 20;
-      goto calibrate;
-    case 'F':
-      bwd_time = 25;
-      goto calibrate;
-    case 'G':
-      bwd_time = 30;
-      goto calibrate;
-    case 'H':
-      bwd_time = 35;
-      goto calibrate;
-
-    case 'J':
-    {
-      float calibrate_per_10ms;
-
       /* informative */
       Serial.println("calibrating 0");
       bwd_time = 0;
@@ -471,18 +424,46 @@ calibrate:
         break;
       calibrate_per_10ms -= calibrate_avg;
 
-      float result_per_ms = calibrate_per_10ms / 10.;
-      Serial.print("probable result: ");
-      Serial.println(result_per_ms);
-      if (frame_counter > 0) {
-        Serial.print("rewinding ");
-        Serial.print(frame_counter);
-        Serial.println(" frames");
-        action(-frame_counter, DO_NOTHING, 1500);
-      }
-    }
+      Serial.print("brake_per_ms: ");
+      Serial.println(calibrate_per_10ms / 10.);
+
+      goto rewind;
+
+    /* take N_FILMALL photos */
+    case 'p':
+      Serial.println("photo");
+      action(+N_FILMALL, DO_PHOTO,   1000);
       break;
 
+    /* take N_FILMALL flashes */
+    case 'x':
+      Serial.println("flash");
+      action(+N_FILMALL, DO_FLASH,   1000);
+      break;
+
+    /* rewind */
+    case 'r':
+rewind:
+      Serial.print("rewinding ");
+      Serial.print(frame_counter);
+      Serial.println(" frames");
+      if (frame_counter > 0)
+        action(-frame_counter, DO_NOTHING, 1000);
+      break;
+
+    /* forward 1 */
+    case '+':
+      Serial.println("fwd 1");
+      action(+1,         DO_NOTHING, 1000);
+      break;
+
+    /* rewind 1 */
+    case '-':
+      Serial.println("back 1");
+      action(-1,         DO_NOTHING, 1000);
+      break;
+
+    /* debug */
     case '0':
       shutter_off();
       Serial.println("SHUTTER OFF");
