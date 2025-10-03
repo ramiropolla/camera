@@ -215,13 +215,14 @@ static void motor_coast(void)
 
 static void motor_brake(void)
 {
-  if (motor_direction() == MOTOR_BWD) {
-    /* brake for a while */
+  uint8_t dir = motor_direction();
+  if (dir == MOTOR_BWD) {
+    /* brake for a while, open loop, no worries... */
     motor_fwd();
     delay(BWD_BRAKE_TIME);
     /* turn motor off */
     motor_off();
-  } else {
+  } else if (dir == MOTOR_FWD) {
     uint32_t t = millis();
     uint16_t last_sample = motor_tick(BRAKE_TIME_INIT, DISCARD_OFF_N);
     while (last_sample > SENSOR_THRESHOLD) {
