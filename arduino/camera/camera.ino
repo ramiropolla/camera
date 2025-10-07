@@ -21,6 +21,7 @@
 #define BRAKE_TIME_INIT                 5
 #define BRAKE_PERCENTAGE_PER_ITERATION 50
 #define BWD_BRAKE_TIME                 30
+#define LONG_DEBOUNCE_MS               10
 
 static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
 
@@ -89,13 +90,20 @@ static uint16_t adc_read(void)
   return ret;
 }
 
-static uint8_t adc_drop(void)
+static void adc_delay_n(uint16_t discard_n)
 {
-  if (adc_available()) {
-    adc_read();
-    return 1;
+  while (discard_n) {
+    if (adc_available()) {
+      adc_read();
+      discard_n--;
+    }
   }
-  return 0;
+}
+
+static void adc_delay_ms(uint16_t discard_ms)
+{
+  uint16_t discard_n = ms_to_sample_count(discard_ms);
+  adc_delay_n(discard_n);
 }
 
 static void adc_stop(void)
@@ -190,19 +198,14 @@ static void gpio_setup(void)
 /**********************************************************************/
 static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
 {
-  uint16_t discard_bwd_n = ms_to_sample_count(discard_bwd_ms);
   /* bwd for discard_bwd_n readings */
-  if (discard_bwd_n > 0) {
+  if (discard_bwd_ms > 0) {
     motor_bwd();
-    while (discard_bwd_n)
-      if (adc_drop())
-        discard_bwd_n--;
+    adc_delay_ms(discard_bwd_ms);
   }
   /* turn it off and discard discard_off_n readings */
   motor_off();
-  while (discard_off_n)
-    if (adc_drop())
-      discard_off_n--;
+  adc_delay_n(discard_off_n);
   /* read 1 value */
   while (!adc_available());
   return adc_read();
@@ -255,6 +258,11 @@ static void flash(void)
 #define DO_PHOTO     1
 #define DO_FLASH     2
 #define DO_CALIBRATE 3
+
+static void long_debounce(void)
+{
+  adc_delay_ms(LONG_DEBOUNCE_MS);
+}
 
 static uint32_t action_start_time;
 static uint32_t action_last_time;
@@ -329,8 +337,10 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       last_film = cur_film;
 
       /* ticks_per_frame */
-      if (state_change < TICKS_PER_FRAME)
+      if (state_change < TICKS_PER_FRAME) {
+        long_debounce();
         continue;
+      }
 
       /* increase/decrease frame_counter */
       if (go_forward)
@@ -342,6 +352,7 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       switch (action) {
       case DO_NOTHING:
         action_taken('N');
+        long_debounce();
         break;
       case DO_PHOTO:
         motor_brake();
@@ -351,6 +362,7 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       case DO_FLASH:
         action_taken('F');
         flash();
+        long_debounce();
         break;
       case DO_CALIBRATE:
         {
