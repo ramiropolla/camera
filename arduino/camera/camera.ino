@@ -1,12 +1,12 @@
 /* camera constants */
 #define TICKS_PER_FRAME   2
-#define BRAKE_PER_MS     14
+#define BRAKE_PER_MS     30
 
 /* hardware pins */
-#define SHUTTER1 PD2
-#define SHUTTER2 PD3
-#define MOTOR1   PD4
-#define MOTOR2   PD5
+#define SHUTTER1 PD5
+#define SHUTTER2 PD4
+#define MOTOR1   PD3
+#define MOTOR2   PD2
 #define FLASH    PB4
 #define FILM     PC5
 #define ADC_PIN  PC0
