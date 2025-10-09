@@ -450,7 +450,9 @@ void loop()
     /* take N_FILMALL flashes */
     case 'x':
       Serial.println("flash");
+      shutter_on();
       action(+N_FILMALL, DO_FLASH,   1000);
+      shutter_off();
       break;
 
     /* rewind */
