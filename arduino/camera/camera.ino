@@ -5,8 +5,8 @@
 /* hardware pins */
 #define SHUTTER1 PD5
 #define SHUTTER2 PD4
-#define MOTOR1   PD3
-#define MOTOR2   PD2
+#define MOTOR1   PD2
+#define MOTOR2   PD3
 #define FLASH    PB4
 #define FILM     PC5
 #define ADC_PIN  PC0
