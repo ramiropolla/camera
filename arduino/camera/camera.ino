@@ -2,6 +2,35 @@
 #define TICKS_PER_FRAME   2
 #define BRAKE_PER_MS     30
 
+#if 0
+// NOTE using 20W USB-C UGREEN power supply
+
+// Olympus Trip 301
+#define BRAKE_PER_MS 30
+// SENSOR 0: 3000
+// SENSOR 1: 1000
+// FULL-FRAME
+#define INITIAL_GUESSTIMATE 440
+// ^^ first few frames with x (flash)
+
+// Canon Prima BF-800
+#define BRAKE_PER_MS 28
+// SENSOR 0: 1300
+// SENSOR 1: 3300
+// FULL-FRAME
+#define INITIAL_GUESSTIMATE 500
+// ^^ first few frames with x (flash)
+
+// Canon Prima BF-80
+#define BRAKE_PER_MS 30
+// SENSOR 0: 1400
+// SENSOR 1: 1200
+// HALF-FRAME
+#define INITIAL_GUESSTIMATE 280
+// ^^ first few frames with x (flash)
+
+#endif
+
 /* hardware pins */
 #define SHUTTER1 PD5
 #define SHUTTER2 PD4
@@ -21,7 +50,7 @@
 #define BRAKE_TIME_INIT                 5
 #define BRAKE_PERCENTAGE_PER_ITERATION 50
 #define BWD_BRAKE_TIME                 30
-#define LONG_DEBOUNCE_MS               10
+#define REWIND_TIMEOUT_MS            5000
 
 static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
 
@@ -258,11 +287,7 @@ static void flash(void)
 #define DO_PHOTO     1
 #define DO_FLASH     2
 #define DO_CALIBRATE 3
-
-static void long_debounce(void)
-{
-  adc_delay_ms(LONG_DEBOUNCE_MS);
-}
+#define DO_SENSOR    4
 
 static uint32_t action_start_time;
 static uint32_t action_last_time;
@@ -294,6 +319,9 @@ static void action_taken(char c)
   action_last_time = t;
 }
 
+#define SENSOR_READINGS 6
+static uint16_t sensor_count[SENSOR_READINGS][2];
+
 static float calibrate_avg;
 static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 {
@@ -306,6 +334,11 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
   if (action == DO_CALIBRATE) {
     calibrate_avg = 0;
     calibrate_n = 0;
+  } else if (action == DO_SENSOR) {
+    for (uint8_t i = 0; i < SENSOR_READINGS; i++) {
+      sensor_count[i][0] = 0;
+      sensor_count[i][1] = 0;
+    }
   }
   action_start_time = millis();
   action_last_time = action_start_time;
@@ -330,17 +363,19 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 
       /* debounce state change using adc ticks (16 different in a row) */
       while (!adc_available());
-      cur_film = (cur_film << 1) | (film_state() ? 1 : 0);
+      adc_read();
+      uint8_t cur_state = film_state() ? 1 : 0;
+      if (action == DO_SENSOR)
+        sensor_count[action_idx][cur_state]++;
+      cur_film = (cur_film << 1) | cur_state;
       if ((last_film ^ cur_film) != 0xFFFF)
         continue;
       state_change++;
       last_film = cur_film;
 
       /* ticks_per_frame */
-      if (state_change < TICKS_PER_FRAME) {
-        long_debounce();
+      if (state_change < TICKS_PER_FRAME)
         continue;
-      }
 
       /* increase/decrease frame_counter */
       if (go_forward)
@@ -352,7 +387,6 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       switch (action) {
       case DO_NOTHING:
         action_taken('N');
-        long_debounce();
         break;
       case DO_PHOTO:
         motor_brake();
@@ -362,7 +396,6 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       case DO_FLASH:
         action_taken('F');
         flash();
-        long_debounce();
         break;
       case DO_CALIBRATE:
         {
@@ -379,6 +412,9 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
           photo();
         }
         break;
+      case DO_SENSOR:
+        // nothing, not even Serial.print()
+        break;
       }
       break;
     }
@@ -388,6 +424,13 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
     calibrate_avg /= (float) calibrate_n;
     Serial.print("A: ");
     Serial.println(calibrate_avg);
+  } else if (action == DO_SENSOR) {
+    for (uint8_t i = 0; i < SENSOR_READINGS; i++) {
+      Serial.print(" 0: ");
+      Serial.print(sensor_count[i][0]);
+      Serial.print(" 1: ");
+      Serial.println(sensor_count[i][1]);
+    }
   }
   return true;
 }
@@ -412,6 +455,12 @@ void loop()
     case 'd':
       Serial.println("disengaging");
       action(-N_ENGAGE,  DO_NOTHING, 2000);
+      break;
+
+    /* read film sensor */
+    case 'S':
+      Serial.println("film sensor");
+      action(+SENSOR_READINGS, DO_SENSOR, 2000);
       break;
 
     /* calibrate */
@@ -462,7 +511,7 @@ rewind:
       Serial.print(frame_counter);
       Serial.println(" frames");
       if (frame_counter > 0)
-        action(-frame_counter, DO_NOTHING, 1000);
+        action(-frame_counter, DO_NOTHING, REWIND_TIMEOUT_MS);
       break;
 
     /* forward 1 */
@@ -501,14 +550,6 @@ rewind:
     case '5':
       flash();
       Serial.println("FLASH");
-      break;
-    case 's':
-      // strobe
-      while ( 42 )
-      {
-        flash();
-        _delay_ms(150);
-      }
       break;
     }
   }
