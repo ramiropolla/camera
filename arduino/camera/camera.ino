@@ -352,6 +352,7 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
     }
     while ( 42 ) {
       uint32_t t = millis();
+
       /* watchdog */
       if ((t - watchdog_start_time) >= watchdog_time) {
         motor_off();
