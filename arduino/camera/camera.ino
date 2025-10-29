@@ -1,6 +1,6 @@
 /* camera constants */
-#define TICKS_PER_FRAME   2
-#define BRAKE_PER_MS     36
+#define BRAKE_PER_MS     28
+#define INTERPOLATE_FRAME
 
 #if 0
 // NOTE using 20W USB-C UGREEN power supply
@@ -10,24 +10,21 @@
 // SENSOR 0: 3200
 // SENSOR 1: 1100
 // FULL-FRAME
-#define INITIAL_GUESSTIMATE 440
-// ^^ first few frames with x (flash)
+#define INTERPOLATE_FRAME
 
 // Canon Prima BF-800
 #define BRAKE_PER_MS 28
 // SENSOR 0: 1300
 // SENSOR 1: 3300
 // FULL-FRAME
-#define INITIAL_GUESSTIMATE 500
-// ^^ first few frames with x (flash)
+#define INTERPOLATE_FRAME
 
 // Canon Prima BF-80
 #define BRAKE_PER_MS 30
 // SENSOR 0: 1400
 // SENSOR 1: 1200
 // HALF-FRAME
-#define INITIAL_GUESSTIMATE 280
-// ^^ first few frames with x (flash)
+// #define INTERPOLATE_FRAME
 
 #endif
 
@@ -44,18 +41,15 @@
 #define SHUTTER_TIME                   33
 #define FLASH_TIME                      5
 #define N_ENGAGE                        2
-#define N_FILMALL                      10
+#define N_FILMALL                      16
 #define SENSOR_THRESHOLD               32
 #define DISCARD_OFF_N                   5
 #define BRAKE_TIME_INIT                 5
-#define BRAKE_PERCENTAGE_PER_ITERATION 50
+#define BRAKE_PERCENTAGE_PER_ITERATION 60
 #define BWD_BRAKE_TIME                 30
 #define REWIND_TIMEOUT_MS            5000
 
 static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
-
-// TODO:
-// - check for end of film (stuck motor)
 
 // F = 16000000
 // ADC_prescaler = 128
@@ -69,7 +63,8 @@ static uint16_t ms_to_sample_count(uint16_t ms)
   return ((us + 52) * 20165u) >> 21;
 }
 
-static uint8_t frame_counter = 0;
+static uint8_t full_frame_counter = 0;
+static int8_t frame_counter = 0;
 static uint16_t bwd_time;
 static uint8_t last_brake_count = 0;
 static uint8_t last_brake_time = 0;
@@ -88,8 +83,8 @@ static void adc_setup(void)
   DIDR0  |=  (1 << ADC_PIN);
   /* select internal 1.1V voltage reference and mux on ADC pin */
   ADMUX   =  (1 << REFS1) | (1 << REFS0) | ADC_PIN;
-  /* ADC enable, prescaler 128 */
-  ADCSRA  =  (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
+  /* ADC enable, prescaler 128, with interrupt */
+  ADCSRA  =  (1 << ADEN) | (1 << ADIE) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
   /* free-running mode */
   ADCSRB  =  0x00;
   /* disable analog comparator */
@@ -102,47 +97,6 @@ static void adc_start(void)
   ADCSRA |= (1 << ADATE);
   /* start free-running conversion */
   ADCSRA |= (1 << ADSC);
-}
-
-static uint8_t adc_available(void)
-{
-  /* check ADC interrupt flag */
-  return (ADCSRA & (1 << ADIF)) != 0;
-}
-
-static uint16_t adc_read(void)
-{
-  /* read ADC value */
-  uint16_t ret = ADCW;
-  /* clear ADC interrupt flag */
-  ADCSRA |= (1 << ADIF);
-  return ret;
-}
-
-static void adc_delay_n(uint16_t discard_n)
-{
-  while (discard_n) {
-    if (adc_available()) {
-      adc_read();
-      discard_n--;
-    }
-  }
-}
-
-static void adc_delay_ms(uint16_t discard_ms)
-{
-  uint16_t discard_n = ms_to_sample_count(discard_ms);
-  adc_delay_n(discard_n);
-}
-
-static void adc_stop(void)
-{
-  /* unset auto trigger */
-  ADCSRA &= ~(1 << ADATE);
-  /* wait until there are no more conversions in progress */
-  while ((ADCSRA & (1 << ADSC)) != 0);
-  /* clear ADC interrupt flag */
-  ADCSRA |= (1 << ADIF);
 }
 
 /******************************** GPIO ********************************/
@@ -177,7 +131,7 @@ static void motor_off(void)
   PORTD = cur_pd;
 }
 
-static uint8_t motor_direction(void)
+static uint8_t get_motor_direction(void)
 {
   return (cur_pd & MOTOR_MASK);
 }
@@ -194,7 +148,7 @@ static void shutter_off(void)
   PORTD = cur_pd;
 }
 
-static uint8_t film_state(void)
+static uint8_t get_film_state(void)
 {
   return PINC & FILM_MASK;
 }
@@ -224,43 +178,154 @@ static void gpio_setup(void)
   DDRD  |=  (SHUTTER_MASK | MOTOR_MASK);
 }
 
+/******************************** ISR *********************************/
+
+static volatile uint16_t adc_value;
+static volatile uint16_t adc_tick_count;
+static volatile uint16_t film_state_16_last;
+static volatile uint16_t film_state_next_change_at;
+#define SENSOR_READINGS      8
+#define SENSOR_READINGS_MASK 7
+static uint16_t sensor_count[SENSOR_READINGS][2];
+static uint8_t sensor_count_i;
+static volatile uint8_t new_frame;
+static uint16_t new_frame_adc_tick_count;
+#ifdef INTERPOLATE_FRAME
+static bool do_interpolate_frame;
+static uint16_t interpolate_down_counter;
+#endif
+
+static void clear_sensor_count(void)
+{
+  for (uint8_t i = 0; i < SENSOR_READINGS; i++) {
+    sensor_count[i][0] = 0;
+    sensor_count[i][1] = 0;
+  }
+  sensor_count_i = 0;
+}
+
+static void init_film_state(void)
+{
+  adc_value = 0;
+  adc_tick_count = 0;
+  film_state_16_last = get_film_state() ? 0xFFFF : 0x0000;
+  film_state_next_change_at = ~film_state_16_last;
+  new_frame = 0;
+  new_frame_adc_tick_count = 0;
+#ifdef INTERPOLATE_FRAME
+  interpolate_down_counter = 0;
+#endif
+}
+
+ISR(ADC_vect)
+{
+  /* read ADCW and clear ADIF. */
+  adc_value = ADCW;
+
+  /* increase adc_tick_count */
+  adc_tick_count++;
+
+  /* update sensor count */
+  uint8_t film_state_new_reading = (get_film_state() ? 1 : 0);
+  sensor_count[sensor_count_i][film_state_new_reading]++;
+
+#ifdef INTERPOLATE_FRAME
+  /* check for interpolated frame */
+  if (interpolate_down_counter && --interpolate_down_counter == 0)
+    new_frame = 2; /* INTERPOLATED FRAME */
+#endif
+
+  /* debounce state change using adc ticks (16 different in a row) */
+  uint16_t film_state_16_new = (film_state_16_last << 1) | film_state_new_reading;
+  if (film_state_16_new == film_state_next_change_at) {
+
+    /* update debouncing variable */
+    film_state_next_change_at = ~film_state_next_change_at;
+
+    if (film_state_new_reading) {
+#ifdef INTERPOLATE_FRAME
+      /* update interpolated frame counter */
+      if (do_interpolate_frame) {
+        interpolate_down_counter = (adc_tick_count - new_frame_adc_tick_count) >> 1;
+        /* at least 50ms (50 / 0.104 = 480) */
+        if (interpolate_down_counter < 480)
+          interpolate_down_counter = 0;
+      }
+#endif
+
+      /* update sensor count index */
+      sensor_count_i = (sensor_count_i + 1) & SENSOR_READINGS_MASK;
+
+      /* set new frame */
+      new_frame = 1; /* real frame */
+      new_frame_adc_tick_count = adc_tick_count;
+    }
+  }
+  film_state_16_last = film_state_16_new;
+}
+
+static void adc_isr_delay_n(uint16_t discard_n)
+{
+  cli();
+  uint16_t count_to = adc_tick_count + discard_n;
+  sei();
+  uint16_t local_adc_tick_count;
+  do {
+    cli();
+    local_adc_tick_count = adc_tick_count;
+    sei();
+  } while (local_adc_tick_count != count_to);
+}
+
+static void adc_isr_delay_ms(uint16_t discard_ms)
+{
+  uint16_t discard_n = ms_to_sample_count(discard_ms);
+  adc_isr_delay_n(discard_n);
+}
+
+static uint16_t get_adc_value(void)
+{
+  uint16_t ret;
+  cli();
+  ret = adc_value;
+  sei();
+  return ret;
+}
+
 /**********************************************************************/
-static uint16_t motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
+static void motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
 {
   /* bwd for discard_bwd_n readings */
   if (discard_bwd_ms > 0) {
     motor_bwd();
-    adc_delay_ms(discard_bwd_ms);
+    adc_isr_delay_ms(discard_bwd_ms);
   }
-  /* turn it off and discard discard_off_n readings */
+  /* turn it off, discard discard_off_n readings, and read 1 value */
   motor_off();
-  adc_delay_n(discard_off_n);
-  /* read 1 value */
-  while (!adc_available());
-  return adc_read();
+  adc_isr_delay_n(discard_off_n + 1);
 }
 
 static void motor_coast(void)
 {
-  while (!adc_available() || (adc_read() > SENSOR_THRESHOLD));
+  while (get_adc_value() > SENSOR_THRESHOLD);
 }
 
 static void motor_brake(void)
 {
-  uint8_t dir = motor_direction();
+  uint8_t dir = get_motor_direction();
   if (dir == MOTOR_BWD) {
     /* brake for a while, open loop, no worries... */
     motor_fwd();
-    _delay_ms(BWD_BRAKE_TIME);
+    adc_isr_delay_ms(BWD_BRAKE_TIME);
     /* turn motor off */
     motor_off();
   } else if (dir == MOTOR_FWD) {
     uint32_t t = millis();
-    uint16_t last_sample = motor_tick(BRAKE_TIME_INIT, DISCARD_OFF_N);
-    while (last_sample > SENSOR_THRESHOLD) {
+    motor_tick(BRAKE_TIME_INIT, DISCARD_OFF_N);
+    while (get_adc_value() > SENSOR_THRESHOLD) {
       last_brake_count++;
-      bwd_time = last_sample / brake_factor_per_ms;
-      last_sample = motor_tick(bwd_time, DISCARD_OFF_N);
+      bwd_time = get_adc_value() / brake_factor_per_ms;
+      motor_tick(bwd_time, DISCARD_OFF_N);
     }
     last_brake_time = millis() - t;
   }
@@ -270,7 +335,7 @@ static void motor_brake(void)
 static void photo(void)
 {
   shutter_on();
-  _delay_ms(SHUTTER_TIME);
+  adc_isr_delay_ms(SHUTTER_TIME);
   shutter_off();
 }
 
@@ -278,7 +343,7 @@ static void photo(void)
 static void flash(void)
 {
   flash_on();
-  _delay_ms(FLASH_TIME);
+  adc_isr_delay_ms(FLASH_TIME);
   flash_off();
 }
 
@@ -297,7 +362,7 @@ static void action_taken(char c)
   uint32_t t = millis();
   Serial.print(c);
   Serial.print(' ');
-  if (frame_counter < 10) {
+  if (frame_counter >= 0 && frame_counter <= 9) {
     Serial.print(' ');
   }
   Serial.print(frame_counter);
@@ -319,14 +384,9 @@ static void action_taken(char c)
   action_last_time = t;
 }
 
-#define SENSOR_READINGS 6
-static uint16_t sensor_count[SENSOR_READINGS][2];
-
 static float calibrate_avg;
 static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
 {
-  uint16_t last_film = film_state() ? 0xFFFF : 0x0000;
-  uint16_t cur_film = ~last_film;
   uint8_t calibrate_n;
   uint8_t go_forward = (n > 0);
   if (!go_forward)
@@ -335,16 +395,13 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
     calibrate_avg = 0;
     calibrate_n = 0;
   } else if (action == DO_SENSOR) {
-    for (uint8_t i = 0; i < SENSOR_READINGS; i++) {
-      sensor_count[i][0] = 0;
-      sensor_count[i][1] = 0;
-    }
+    clear_sensor_count();
   }
   action_start_time = millis();
   action_last_time = action_start_time;
+  frame_counter = 0;
   for (int8_t action_idx = 0; action_idx < n; action_idx++) {
     uint32_t watchdog_start_time = millis();
-    uint8_t state_change = 0;
     if (go_forward) {
       motor_fwd();
     } else {
@@ -362,27 +419,23 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         return false;
       }
 
-      /* debounce state change using adc ticks (16 different in a row) */
-      while (!adc_available());
-      adc_read();
-      uint8_t cur_state = film_state() ? 1 : 0;
-      if (action == DO_SENSOR)
-        sensor_count[action_idx][cur_state]++;
-      cur_film = (cur_film << 1) | cur_state;
-      if ((last_film ^ cur_film) != 0xFFFF)
-        continue;
-      state_change++;
-      last_film = cur_film;
-
-      /* ticks_per_frame */
-      if (state_change < TICKS_PER_FRAME)
+      /* wait for new frame */
+      if (!new_frame)
         continue;
 
       /* increase/decrease frame_counter */
-      if (go_forward)
+      if (go_forward) {
+        if (new_frame == 1)
+          full_frame_counter++;
         frame_counter++;
-      else
+      } else {
+        if (new_frame == 1)
+          full_frame_counter--;
         frame_counter--;
+      }
+
+      /* consume frame */
+      new_frame = 0;
 
       /* perform action */
       switch (action) {
@@ -400,9 +453,9 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
         break;
       case DO_CALIBRATE:
         {
-          uint16_t val = motor_tick(bwd_time, DISCARD_OFF_N);
+          motor_tick(bwd_time, DISCARD_OFF_N);
           if (action_idx > 0) {
-            calibrate_avg += val;
+            calibrate_avg += get_adc_value();
             calibrate_n++;
           }
 
@@ -430,7 +483,9 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       Serial.print(" 0: ");
       Serial.print(sensor_count[i][0]);
       Serial.print(" 1: ");
-      Serial.println(sensor_count[i][1]);
+      Serial.print(sensor_count[i][1]);
+      Serial.print(" total: ");
+      Serial.println(sensor_count[i][0] + sensor_count[i][1]);
     }
   }
   return true;
@@ -442,6 +497,10 @@ void loop()
 {
   float calibrate_per_10ms;
   while (Serial.available() > 0) {
+#ifdef INTERPOLATE_FRAME
+    do_interpolate_frame = false;
+#endif
+
     uint8_t c = Serial.read();
     switch (c) {
 
@@ -449,7 +508,7 @@ void loop()
     case 'e':
       Serial.println("engaging");
       action(+N_ENGAGE,  DO_NOTHING, 2000);
-      frame_counter = 0;
+      full_frame_counter = 0;
       break;
 
     /* disengage */
@@ -493,12 +552,18 @@ void loop()
 
     /* take N_FILMALL photos */
     case 'p':
+#ifdef INTERPOLATE_FRAME
+      do_interpolate_frame = true;
+#endif
       Serial.println("photo");
       action(+N_FILMALL, DO_PHOTO,   1000);
       break;
 
     /* take N_FILMALL flashes */
     case 'x':
+#ifdef INTERPOLATE_FRAME
+      do_interpolate_frame = true;
+#endif
       Serial.println("flash");
       shutter_on();
       action(+N_FILMALL, DO_FLASH,   1000);
@@ -509,10 +574,10 @@ void loop()
     case 'r':
 rewind:
       Serial.print("rewinding ");
-      Serial.print(frame_counter);
-      Serial.println(" frames");
-      if (frame_counter > 0)
-        action(-frame_counter, DO_NOTHING, REWIND_TIMEOUT_MS);
+      Serial.print(full_frame_counter);
+      Serial.println(" full frames");
+      if (full_frame_counter > 0)
+        action(-full_frame_counter, DO_NOTHING, REWIND_TIMEOUT_MS);
       break;
 
     /* forward 1 */
@@ -562,6 +627,11 @@ void setup()
 
   adc_setup();
   adc_start();
+
+  init_film_state();
+
+  /* enable interrupts */
+  sei();
 
   Serial.begin(115200);
   Serial.println("hi");
