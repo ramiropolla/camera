@@ -36,7 +36,7 @@
 #define SHUTTER2 PD4
 #define MOTOR1   PD2
 #define MOTOR2   PD3
-#define FLASH    PB4
+#define FLASH    PC2
 #define FILM     PC5
 #define ADC_PIN  PC0
 
@@ -201,19 +201,19 @@ static uint8_t film_state(void)
 
 static void flash_on(void)
 {
-  PORTB |= FLASH_MASK;
+  PORTC |= FLASH_MASK;
 }
 
 static void flash_off(void)
 {
-  PORTB &= ~FLASH_MASK;
+  PORTC &= ~FLASH_MASK;
 }
 
 static void gpio_setup(void)
 {
   /* Set flash pin as output */
-  PORTB &= ~(1 << FLASH);
-  DDRB  |=  (1 << FLASH);
+  PORTC &= ~(1 << FLASH);
+  DDRC  |=  (1 << FLASH);
 
   /* Set film sensor as input with internal pull-up */
   DDRC  &= ~(1 << FILM);
