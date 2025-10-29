@@ -1,6 +1,6 @@
 /* camera constants */
 #define TICKS_PER_FRAME   2
-#define BRAKE_PER_MS     30
+#define BRAKE_PER_MS     36
 
 #if 0
 // NOTE using 20W USB-C UGREEN power supply
