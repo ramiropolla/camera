@@ -354,7 +354,7 @@ static bool action(int8_t n, uint8_t action, uint16_t watchdog_time)
       uint32_t t = millis();
       /* watchdog */
       if ((t - watchdog_start_time) >= watchdog_time) {
-        motor_brake();
+        motor_off();
         Serial.print(t - action_start_time);
         Serial.print(' ');
         Serial.println("watchdog");
