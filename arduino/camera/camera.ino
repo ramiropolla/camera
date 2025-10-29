@@ -7,8 +7,8 @@
 
 // Olympus Trip 301
 #define BRAKE_PER_MS 30
-// SENSOR 0: 3000
-// SENSOR 1: 1000
+// SENSOR 0: 3200
+// SENSOR 1: 1100
 // FULL-FRAME
 #define INITIAL_GUESSTIMATE 440
 // ^^ first few frames with x (flash)
