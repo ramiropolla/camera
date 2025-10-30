@@ -196,6 +196,7 @@ static uint16_t new_frame_adc_tick_count;
 #if EXTRAPOLATE_FRAME
 /* extrapolation */
 static bool do_extrapolate_frame;
+static uint16_t extrapolate_initial_extra_ticks;
 static uint16_t extrapolate_counter;
 #endif
 
@@ -261,7 +262,8 @@ ISR(ADC_vect)
 #if EXTRAPOLATE_FRAME
       /* extrapolation */
       if (do_extrapolate_frame) {
-        extrapolate_counter = (adc_tick_count - new_frame_adc_tick_count) >> 1;
+        extrapolate_counter = (extrapolate_initial_extra_ticks + adc_tick_count - new_frame_adc_tick_count) >> 1;
+        extrapolate_initial_extra_ticks = 0;
         /* at least 100ms (100 / 0.104 = 962) */
         if (extrapolate_counter < 962)
           extrapolate_counter = 0;
@@ -455,10 +457,20 @@ static bool action(int8_t signed_n, uint8_t action, uint16_t watchdog_time)
         motor_brake();
         action_taken(action_idx, 'P', extrapolated);
         photo();
+#if EXTRAPOLATE_FRAME
+        if (action_idx == 0) {
+          extrapolate_initial_extra_ticks = ms_to_sample_count(SHUTTER_TIME_MS + BRAKE_TIME_BWD);
+          do_extrapolate_frame = true;
+        }
+#endif
         break;
       case DO_FLASH:
         action_taken(action_idx, 'F', extrapolated);
         flash();
+#if EXTRAPOLATE_FRAME
+        extrapolate_initial_extra_ticks = 0;
+        do_extrapolate_frame = true;
+#endif
         break;
       case DO_CALIBRATE:
         motor_tick(bwd_time);
@@ -596,18 +608,12 @@ print_full_frame_counter:
 
     /* take N_FILMALL photos */
     case 'p':
-#if EXTRAPOLATE_FRAME
-      do_extrapolate_frame = true;
-#endif
       Serial.println("photo");
       action(+N_FILMALL, DO_PHOTO,   1000);
       goto print_full_frame_counter;
 
     /* take N_FILMALL flashes */
     case 'x':
-#if EXTRAPOLATE_FRAME
-      do_extrapolate_frame = true;
-#endif
       Serial.println("flash");
       shutter_on();
       action(+N_FILMALL, DO_FLASH,   1000);
