@@ -12,16 +12,26 @@
 #define BRAKE_PER_MS      34
 #define EXTRAPOLATE_FRAME  1
 //  0: 1131 1: 3260 total: 4391
+// FULL FRAME = 456.66ms
+// HALF FRAME = 228.33ms
+// with flash: 4 to 5+ fps
 
 // Canon Prima BF-800
 #define BRAKE_PER_MS      28
 #define EXTRAPOLATE_FRAME  1
 //  0: 3118 1: 1262 total: 4380
+// FULL FRAME = 455.52ms
+// HALF FRAME = 227.76ms
+// with flash: 4 to 5+ fps
 
 // Canon Prima BF-80
 #define BRAKE_PER_MS      30
 #define EXTRAPOLATE_FRAME  0
 // 0: 1661 1: 1849 total: 3510
+// HALF FRAME = 365.04
+// with flash: 3 to 4- fps
+// This one is too slow, but the motion sensor is half-frame, so it could
+// be used for stop motion or multiple exposure.
 
 #endif
 
