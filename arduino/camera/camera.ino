@@ -1,30 +1,27 @@
 /* camera constants */
-#define BRAKE_PER_MS      28
+#define BRAKE_PER_MS      34
 #define EXTRAPOLATE_FRAME  1
 
 #if 0
-// NOTE using 20W USB-C UGREEN power supply
+// Same results with:
+//  - 20W USB-C UGREEN power supply
+//  - my iniu power bank
+//  - my laptop
 
 // Olympus Trip 301
-#define BRAKE_PER_MS 30
-// SENSOR 0: 3200
-// SENSOR 1: 1100
-// FULL-FRAME
+#define BRAKE_PER_MS      34
 #define EXTRAPOLATE_FRAME  1
+//  0: 1131 1: 3260 total: 4391
 
 // Canon Prima BF-800
-#define BRAKE_PER_MS 28
-// SENSOR 0: 1300
-// SENSOR 1: 3300
-// FULL-FRAME
+#define BRAKE_PER_MS      28
 #define EXTRAPOLATE_FRAME  1
+//  0: 3118 1: 1262 total: 4380
 
 // Canon Prima BF-80
-#define BRAKE_PER_MS 30
-// SENSOR 0: 1400
-// SENSOR 1: 1200
-// HALF-FRAME
+#define BRAKE_PER_MS      30
 #define EXTRAPOLATE_FRAME  0
+// 0: 1661 1: 1849 total: 3510
 
 #endif
 
