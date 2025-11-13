@@ -2,6 +2,19 @@
 #define BRAKE_PER_MS      34
 #define EXTRAPOLATE_FRAME  1
 
+/* config */
+#define SHUTTER_TIME_MS                  16
+#define FLASH_TIME_MS                     5
+#define N_ENGAGE                          2
+#define N_MOTION_SENSOR                   6
+#define N_FILMALL                        70
+#define N_DISCARD_ADC_FOR_BACKEMF         5
+#define BACKEMF_THRESHOLD                24
+#define BRAKE_TIME_INIT                   5
+#define BRAKE_PERCENTAGE_PER_ITERATION   60
+#define BRAKE_TIME_BWD                   30
+#define REWIND_TIMEOUT_MS              5000
+
 #if 0
 // Same results with:
 //  - 20W USB-C UGREEN power supply
@@ -23,6 +36,9 @@
 // FULL FRAME = 455.52ms
 // HALF FRAME = 227.76ms
 // with flash: 4 to 5+ fps
+/* focal length: 28mm */
+/* effective aperture: (measured) ~3.75mm */
+#define APERTURE         7.467
 
 // Canon Prima BF-80
 #define BRAKE_PER_MS      30
@@ -43,19 +59,6 @@
 #define FLASH    PC2
 #define FILM     PC5
 #define ADC_PIN  PC0
-
-/* config */
-#define SHUTTER_TIME_MS                  33
-#define FLASH_TIME_MS                     5
-#define N_ENGAGE                          2
-#define N_MOTION_SENSOR                   6
-#define N_FILMALL                        16
-#define N_DISCARD_ADC_FOR_BACKEMF         5
-#define BACKEMF_THRESHOLD                32
-#define BRAKE_TIME_INIT                   5
-#define BRAKE_PERCENTAGE_PER_ITERATION   60
-#define BRAKE_TIME_BWD                   30
-#define REWIND_TIMEOUT_MS              5000
 
 static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
 
