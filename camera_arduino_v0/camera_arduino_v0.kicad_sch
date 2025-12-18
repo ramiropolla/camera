@@ -899,6 +899,156 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:1N5819"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N5819"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/88525/1n5817.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "40V 1A Schottky Barrier Rectifier Diode, DO-41"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?41*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "1N5819_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N5819_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "MCU_Module:Arduino_Nano_v3.x"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2625,12 +2775,6 @@
 		(uuid "03d0f019-0715-48da-9265-14363b1b84ec")
 	)
 	(junction
-		(at 168.91 105.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "05070571-b40b-4d0c-af07-3d386365fcf6")
-	)
-	(junction
 		(at 80.01 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2647,6 +2791,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2d17f715-87ef-43d2-87a7-80002dce028c")
+	)
+	(junction
+		(at 158.75 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2fa25dcf-d4af-4fa6-b11b-284a80b56caa")
 	)
 	(junction
 		(at 76.2 143.51)
@@ -2691,6 +2841,12 @@
 		(uuid "98b89d03-362f-49c7-a295-db7fde16e132")
 	)
 	(junction
+		(at 180.34 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "999979bd-6b93-4268-b030-25e1e268d32d")
+	)
+	(junction
 		(at 114.3 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2701,6 +2857,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ac22dc69-e73d-4b25-b6d7-5802ba39b63e")
+	)
+	(junction
+		(at 168.91 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b729ac29-a7f2-4d6f-a681-f9fc2d791752")
 	)
 	(junction
 		(at 168.91 127)
@@ -2719,6 +2881,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c3abb98e-27ca-4a85-96fe-de83e93bc8b2")
+	)
+	(junction
+		(at 168.91 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d29a9797-85d4-42ea-912b-6d0a879fdd89")
 	)
 	(junction
 		(at 127 105.41)
@@ -2765,6 +2933,16 @@
 			(type default)
 		)
 		(uuid "008a68c9-95b5-48af-8581-f38c2866d9bd")
+	)
+	(wire
+		(pts
+			(xy 158.75 152.4) (xy 152.4 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04c473c7-50e3-4f2e-a042-611341474cd4")
 	)
 	(wire
 		(pts
@@ -2988,13 +3166,23 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 105.41) (xy 177.8 105.41)
+			(xy 163.83 105.41) (xy 177.8 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "455fe0c5-dd4a-4bf1-8893-23dce1921f43")
+	)
+	(wire
+		(pts
+			(xy 158.75 130.81) (xy 158.75 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48e98c29-2159-47b5-b139-96240be2c6bb")
 	)
 	(wire
 		(pts
@@ -3005,6 +3193,16 @@
 			(type default)
 		)
 		(uuid "49d0592a-9081-41d5-8302-db9a1edefe9b")
+	)
+	(wire
+		(pts
+			(xy 168.91 127) (xy 180.34 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d41bd43-b0a4-4c94-9a95-c715e166b50a")
 	)
 	(wire
 		(pts
@@ -3088,6 +3286,16 @@
 	)
 	(wire
 		(pts
+			(xy 168.91 107.95) (xy 168.91 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "692b0f03-3cb3-4fa4-a848-fbf4034e126d")
+	)
+	(wire
+		(pts
 			(xy 76.2 143.51) (xy 76.2 146.05)
 		)
 		(stroke
@@ -3118,13 +3326,13 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 105.41) (xy 168.91 105.41)
+			(xy 168.91 107.95) (xy 177.8 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "764a2ac7-680e-482e-8b9c-5ef516e92192")
+		(uuid "74c8b0fc-5c00-41e0-b085-574918e24d7b")
 	)
 	(wire
 		(pts
@@ -3155,16 +3363,6 @@
 			(type default)
 		)
 		(uuid "7ab8901a-a41a-4a0a-9def-db7c073f209c")
-	)
-	(wire
-		(pts
-			(xy 168.91 127) (xy 177.8 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7fbeb2aa-6e9d-43a9-bd8c-b32f6d898a5b")
 	)
 	(wire
 		(pts
@@ -3228,6 +3426,16 @@
 	)
 	(wire
 		(pts
+			(xy 180.34 127) (xy 184.15 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89514611-3903-4e76-b23f-23dad2fdf1f4")
+	)
+	(wire
+		(pts
 			(xy 87.63 109.22) (xy 92.71 109.22)
 		)
 		(stroke
@@ -3238,13 +3446,13 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 105.41) (xy 168.91 115.57)
+			(xy 180.34 127) (xy 180.34 130.81)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8bb85302-c4c8-4d5b-96a1-9ff49dc2e097")
+		(uuid "8b1668ad-6af4-4cba-aef4-54e02cd4e131")
 	)
 	(wire
 		(pts
@@ -3298,6 +3506,16 @@
 	)
 	(wire
 		(pts
+			(xy 158.75 127) (xy 168.91 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d4be506-fc44-40d0-8012-ee20f53a4f06")
+	)
+	(wire
+		(pts
 			(xy 76.2 134.62) (xy 76.2 140.97)
 		)
 		(stroke
@@ -3348,7 +3566,7 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 107.95) (xy 177.8 107.95)
+			(xy 163.83 107.95) (xy 168.91 107.95)
 		)
 		(stroke
 			(width 0)
@@ -3375,6 +3593,16 @@
 			(type default)
 		)
 		(uuid "b5ba9d4d-0798-4d67-9ac8-8a135733b081")
+	)
+	(wire
+		(pts
+			(xy 180.34 152.4) (xy 168.91 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b74a8db8-4cda-4d72-8cc4-5d2efaab9fbf")
 	)
 	(wire
 		(pts
@@ -3518,7 +3746,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 152.4) (xy 152.4 152.4)
+			(xy 168.91 152.4) (xy 158.75 152.4)
 		)
 		(stroke
 			(width 0)
@@ -3535,6 +3763,16 @@
 			(type default)
 		)
 		(uuid "ee4934eb-6b57-452f-88d1-29f08ed512aa")
+	)
+	(wire
+		(pts
+			(xy 180.34 138.43) (xy 180.34 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efae8e17-d5ca-4031-9c50-d9b381a39bf9")
 	)
 	(wire
 		(pts
@@ -3575,6 +3813,16 @@
 			(type default)
 		)
 		(uuid "f2392f14-32fe-4b00-9ec8-2a79dadf7e57")
+	)
+	(wire
+		(pts
+			(xy 158.75 138.43) (xy 158.75 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f358794b-c22c-4a57-ac78-4103df797fb0")
 	)
 	(wire
 		(pts
@@ -3928,7 +4176,7 @@
 	)
 	(global_label "A0"
 		(shape input)
-		(at 177.8 127 0)
+		(at 184.15 127 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3938,7 +4186,7 @@
 		)
 		(uuid "8a687cb5-bfb1-44e6-badf-fa443f2b5dc9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 183.0833 127 0)
+			(at 189.4333 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5441,6 +5689,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 180.34 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6546e8f5-1de0-45f4-a543-4a48b4128a92")
+		(property "Reference" "C3"
+			(at 184.15 133.3499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10 nF"
+			(at 184.15 135.8899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+			(at 181.3052 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 180.34 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 180.34 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "d8e964a6-9216-4c10-ad5d-9b464dd2b5a7")
+		)
+		(pin "1"
+			(uuid "bdd3e3e1-73f5-451d-b75e-b3b3541682b5")
+		)
+		(instances
+			(project "camera_arduino_v0"
+				(path "/06af43f4-ef05-4006-97ef-7ab8d638c4f3"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 30.48 143.51 0)
 		(unit 1)
@@ -5709,6 +6027,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:1N5819")
+		(at 158.75 134.62 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8c433212-cbce-4454-8419-aeccadb9276d")
+		(property "Reference" "D5"
+			(at 161.29 133.0324 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1N5819"
+			(at 161.29 135.5724 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal"
+			(at 154.305 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/88525/1n5817.pdf"
+			(at 158.75 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "40V 1A Schottky Barrier Rectifier Diode, DO-41"
+			(at 158.75 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3d4ea431-6eb9-4584-af39-9707b7fdbe22")
+		)
+		(pin "1"
+			(uuid "b9246131-092d-4c90-9368-e9020ec1f075")
+		)
+		(instances
+			(project ""
+				(path "/06af43f4-ef05-4006-97ef-7ab8d638c4f3"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 119.38 115.57 90)
 		(unit 1)
@@ -5954,8 +6342,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Socket")
-		(at 182.88 107.95 0)
-		(mirror x)
+		(at 182.88 105.41 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5963,7 +6350,7 @@
 		(dnp no)
 		(uuid "9dbc95be-461a-4d57-aefc-5a8de3176f9c")
 		(property "Reference" "J1"
-			(at 184.15 107.9501 0)
+			(at 184.15 105.4099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5972,7 +6359,7 @@
 			)
 		)
 		(property "Value" "MOTOR"
-			(at 184.15 105.4101 0)
+			(at 184.15 107.9499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5981,7 +6368,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 182.88 107.95 0)
+			(at 182.88 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5990,7 +6377,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 182.88 107.95 0)
+			(at 182.88 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5999,7 +6386,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 182.88 107.95 0)
+			(at 182.88 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
