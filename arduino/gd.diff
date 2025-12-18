@@ -1,0 +1,108 @@
+diff --git a/arduino/camera/camera.ino b/arduino/camera/camera.ino
+index 2a0c56a..bdd2ae9 100644
+--- a/arduino/camera/camera.ino
++++ b/arduino/camera/camera.ino
+@@ -2,11 +2,15 @@
+ #define TICKS_PER_FRAME   2
+ #define BRAKE_PER_MS     30
+ 
++// one photo at every 1/2 full frame (2 sensor changes)
++#define DO_INTERPOLATE        1
++#define INITIAL_GUESSTIMATE 300
++
+ /* hardware pins */
+ #define SHUTTER1 PD5
+ #define SHUTTER2 PD4
+-#define MOTOR1   PD3
+-#define MOTOR2   PD2
++#define MOTOR1   PD2
++#define MOTOR2   PD3
+ #define FLASH    PB4
+ #define FILM     PC5
+ #define ADC_PIN  PC0
+@@ -21,7 +25,6 @@
+ #define BRAKE_TIME_INIT                 5
+ #define BRAKE_PERCENTAGE_PER_ITERATION 50
+ #define BWD_BRAKE_TIME                 30
+-#define LONG_DEBOUNCE_MS               10
+ 
+ static constexpr uint8_t brake_factor_per_ms = (100 * BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION;
+ 
+@@ -75,6 +78,7 @@ static void adc_start(void)
+   ADCSRA |= (1 << ADSC);
+ }
+ 
++#if 0
+ static uint8_t adc_available(void)
+ {
+   /* check ADC interrupt flag */
+@@ -115,6 +103,7 @@ static void adc_stop(void)
+   /* clear ADC interrupt flag */
+   ADCSRA |= (1 << ADIF);
+ }
++#endif
+ 
+ /******************************** GPIO ********************************/
+ 
+@@ -195,25 +184,75 @@ static void gpio_setup(void)
+   DDRD  |=  (SHUTTER_MASK | MOTOR_MASK);
+ }
+ 
++/******************************** ISR *********************************/
++
++static volatile uint16_t adc_value;
++static volatile uint16_t adc_down_counter;
++static volatile uint16_t film_state_last;
++static volatile uint16_t film_state_cur;
++static volatile uint8_t film_state_change;
++
++ISR(ADC_vect)
++{
++  /* read ADCW and clear ADIF. */
++  adc_value = ADCW;
++
++  /* decrease adc counter tick */
++  adc_down_counter--;
++
++  /* debounce state change using adc ticks (16 different in a row) */
++  uint16_t film_state_local = (film_state_cur << 1) | (film_state() ? 1 : 0);
++  if ((film_state_local ^ film_state_last) == 0xFFFF) {
++    film_state_last = film_state_local;
++    film_state_change++;
++    if (film_state_change >= TICKS_PER_FRAME) {
++      film_state_change = 0;
++#if 1
++      /* if 2 ticks is half frame (good for me) */
++      
++#else
++      /* TODO frame_change */
++      /* if 2 ticks is full frame (bad for me, must guesstimate) */
++#endif
++    }
++  }
++}
++
++static void adc_isr_delay_n(uint16_t discard_n)
++{
++  cli();
++  adc_down_counter = discard_n;
++  sei();
++  uint16_t local_down_counter;
++  do {
++    cli();
++    local_down_counter = adc_down_counter;
++    sei();
++  } while (local_down_counter);
++}
++
++static void adc_isr_delay_ms(uint16_t discard_ms)
++{
++  uint16_t discard_n = ms_to_sample_count(discard_ms);
++  adc_isr_delay_n(discard_n);
++}
++
+ /**********************************************************************/
+ static void motor_tick(uint8_t discard_bwd_ms, uint8_t discard_off_n)
+ {
+   /* bwd for discard_bwd_n readings */
+   if (discard_bwd_ms > 0) {
