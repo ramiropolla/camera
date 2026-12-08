@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "type": "stdio",
+      "command": "/usr/bin/node",
+      "args": [
+        "/home/ramiro/code/KiCAD-MCP-Server/dist/index.js"
+      ],
+      "env": {
+        "KICAD_PYTHON": "/home/ramiro/code/KiCAD-MCP-Server/.venv/bin/python",
+        "PYTHONPATH": "/home/ramiro/code/KiCAD-MCP-Server/.venv/lib/python3.13/site-packages:/usr/lib/python3/dist-packages",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
