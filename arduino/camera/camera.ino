@@ -11,9 +11,9 @@
 #include <avr/sleep.h>
 
 /* number of frames to take for an entire recording */
-#define N_FRAMES          20
+#define N_FRAMES          60
 /* exposure time (in ms) */
-#define EXPOSURE_TIME_MS  16
+#define EXPOSURE_TIME_MS  10
 /* flash duration (in ms) */
 #define FLASH_DURATION_MS  5
 /* number of full frames to engage/disengage film */
@@ -162,7 +162,7 @@
 #define MOTOR2   PD3
 #define FLASH    PC2
 #define FILM     PC5
-#define ADC_PIN  PC0
+#define ADC_PIN  PC4 /* A0 */
 
 #define BRAKE_FACTOR_PER_MS ((100 * ACTIVE_BRAKE_PER_MS) / BRAKE_PERCENTAGE_PER_ITERATION)
 
@@ -184,6 +184,8 @@ static uint16_t adc_values[N_ADC_VALUES];
 static uint16_t adc_value_idx;
 static uint8_t last_brake_count = 0;
 static uint8_t last_brake_time = 0;
+
+#define N_READ_ADC_Z N_ADC_VALUES
 
 /******************************** GPIO ********************************/
 
@@ -603,13 +605,14 @@ typedef enum {
   DO_CALIBRATE_BACK_EMF,
   DO_CALIBRATE_ACTIVE_BRAKING,
   DO_CALIBRATE_PASSIVE_BRAKING,
+  DO_CALIBRATE_Z,
   DO_NOTHING,
   DO_PHOTO,
   DO_FLASH,
   NB_ACTIONS,
 } ActionType;
 
-static const char action_c[NB_ACTIONS] = { 'A', 'B', 'C', 'D', 'N', 'P', 'F' };
+static const char action_c[NB_ACTIONS] = { 'A', 'B', 'C', 'D', 'Z', 'N', 'P', 'F' };
 static uint32_t action_start_time;
 static uint32_t action_last_time;
 static void action_taken(uint8_t which, uint8_t action_idx, bool extrapolated)
@@ -643,6 +646,13 @@ static void action_taken(uint8_t which, uint8_t action_idx, bool extrapolated)
       if (i != 0)
         serial_print(", ");
       serial_print("%u: %4u", i, adc_values[i]);
+    }
+    serial_print("]");
+    break;
+  case DO_CALIBRATE_Z:
+    serial_print(" [");
+    for (uint16_t i = 0; i < N_READ_ADC_Z; i++) {
+      serial_print("%3u: %4u\n", i, adc_values[i]);
     }
     serial_print("]");
     break;
@@ -731,6 +741,19 @@ static bool action(int8_t signed_n, uint8_t which, uint16_t watchdog_time)
           adc_isr_delay_n(1);
           adc_values[i] = get_adc_value();
         }
+        action_taken(which, action_idx, extrapolated);
+        break;
+      case DO_CALIBRATE_Z:
+        /* bwd for discard_bwd_n readings */
+        motor_bwd();
+        if (bwd_time > 0) {
+          adc_isr_delay_ms(bwd_time);
+        }
+        for (uint16_t i = 0; i < N_READ_ADC_Z; i++) {
+          adc_isr_delay_n(1);
+          adc_values[i] = get_adc_value();
+        }
+        motor_off();
         action_taken(which, action_idx, extrapolated);
         break;
       case DO_CALIBRATE_ACTIVE_BRAKING:
@@ -872,6 +895,19 @@ print_full_frame_counter:
         bwd_time = bwd_times[i];
         serial_print("setting bwd_time to %d\n", bwd_time);
         if (!action(n[i], DO_CALIBRATE_BACK_EMF, 1000))
+          goto print_full_frame_counter;
+      }
+      goto rewind;
+
+    /* calibrate Z */
+    case 'Z':
+      serial_print("[calibrate] Z\n");
+      for (uint8_t i = 0; i < 3; i++) {
+        static const uint16_t bwd_times[3] = { 0, 5, 15 };
+        static const uint8_t n[3] = { +4, +4, +4 };
+        bwd_time = bwd_times[i];
+        serial_print("setting bwd_time to %d\n", bwd_time);
+        if (!action(n[i], DO_CALIBRATE_Z, 1000))
           goto print_full_frame_counter;
       }
       goto rewind;
