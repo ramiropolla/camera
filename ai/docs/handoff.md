@@ -1,6 +1,7 @@
 # Handoff — start of the drive & power test board
 
-Written 2026-12-08 at the end of the first AI session. Read `CLAUDE.md`,
+Written 2026-12-08, updated 2026-12-09 (second session: fixture changed to
+the RP2040-Zero, sourcing moved to Europe). Read `CLAUDE.md`,
 `docs/decisions.md` and `docs/todo.md` first. This file holds the agreed spec
 and where to start.
 
@@ -10,8 +11,10 @@ and where to start.
   (`datasheets/`: DRV8411A, DRV8833, ATmega328P, AP61300, AP7362, MCP1727,
   TPS63020, CH340C, CH342, CH32V003, HK4100F).
 - KiCad MCP server works (SWIG backend, configured in `ai/.mcp.json`). The
-  JLCPCB parts DB is **not downloaded**. Don't run `download_jlcpcb_database`
-  until the user says they are on wifi.
+  JLCPCB parts DB (in-stock subset, 2026-12-08) is downloaded to
+  `~/.local/share/kicad-mcp/jlcpcb_parts.db`.
+- No parts ordered yet. Chinese imports now carry a tariff: source in
+  Europe (Mouser) where possible. Sourcing plan: `docs/todo.md`.
 - No KiCad project exists yet. Next step: create it in `ai/` (suggested name
   `drive_test`), then schematic.
 - The user is away from the bench for a few days: no hardware tests yet.
@@ -37,11 +40,26 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 
 - **Input:** 14500 cell, SM-2P pigtail soldered to pads (VBAT 3.0–4.2 V),
   plus a parallel header for a bench supply. No cell protection on board.
-- **MCU:** ATmega328P TQFP-32 on VBAT, 8 MHz crystal. ISP header (fallback),
-  serial bootloader via the USB bridge. UART at 76800 baud (0.2 % error with
+- **MCU:** ATmega328P TQFP-32, 8 MHz crystal. Supply by 3-position jumper:
+  VBAT, VM (brown-out test), or its own 3.0 V LDO from VBAT. Programmed by
+  the fixture over ISP, or by the serial bootloader through the fixture's
+  UART passthrough; 2×3 ISP header on the same nets. UART at 76800 baud (0.2 % error with
   U2X), or 38400. ADC on the internal 1.1 V reference, prescaler 64 (104 µs
-  per sample, as in the current firmware). Jumper to feed the MCU from VM
-  instead of VBAT (brown-out test). RESET pulled up to the MCU supply.
+  per sample, as in the current firmware). RESET pulled up to the MCU
+  supply.
+- **ATmega pin plan (proposed):** AIN1/AIN2 on OC0A/OC0B (PD6/PD5),
+  BIN1/BIN2 on OC1A/OC1B (PB1/PB2). Keep the DRV inputs off PB3–PB5 (ISP
+  lines), or programming toggles the bridges. Timer0 then can't pace the ADC
+  as in the current firmware. Film sensor on ICP1 (PB0). nFAULT to a GPIO
+  with pull-up (the DRV8411A has no nSLEEP). UART on PD0/PD1. ADC: IPROPI A/B,
+  VBAT and VM dividers, back-EMF on ADC6/ADC7.
+- **Trigger marker:** a spare ATmega pin on a test loop, toggled at events
+  (brake start, solenoid on) for repeatable scope triggering.
+- **VBAT current sense (optional):** shunt (~20 mΩ) in the VBAT input with
+  INA181A2 (50 V/V → ~1 V/A), REF to GND by default with a footprint for a
+  mid-scale divider. Supplied from the fixture 3V3 so its output stays inside
+  the RP2040 ADC range. Output to a test loop and an RP2040 ADC pin. When
+  unpopulated, a 0 Ω/jumper bridges the shunt.
 - **DRV8411A** (HTSSOP-16): bridge A = motor, bridge B = solenoid, each on
   its own JST-XH B2B-XH-A 2-pin connector.
   - RIPROPI per bridge selectable by jumper (2–3 values) + 10 nF footprint.
@@ -91,29 +109,40 @@ Sense point for VM right at the DRV8411A VM pin.
 
 ### Fixture (USB domain, 3.3 V)
 
-- **USB-C** (5 V bus power, device only, CC pulldowns 5.1 kΩ).
-- **CH342F** (QFN-24, proposed): UART0 → ATmega328P, UART1 → CH32V003.
-  VDD5 = VBUS = 5 V, VIO = 3.3 V LDO rail, V3 = 0.1 µF. Series resistors
-  (1–4.7 kΩ) on both lines to/from the ATmega (it runs at up to 4.2 V; the
-  CH342 pins are limited to 3.8 V and it must not back-power the ATmega).
-- **3.3 V LDO** from USB 5 V for CH342 VIO and the CH32V003 (AP7362-33 or
-  similar; CH342's V3 can only supply 10 mA).
-- **CH32V003F4P6** (TSSOP-20):
-  - USART on PD5 (TX) / PD6 (RX). PD1 = SWIO only (header with 3V3, GND,
-    SWIO for WCH-LinkE). No remaps that touch PD1.
-  - 5 relay drivers: AO3400A low-side + flyback diode per coil (2N7002 is
-    marginal at 2.9 V gate drive).
-  - ATmega RESET: open-drain from a 5 V-tolerant pin (PC1/PC2/PC5/PC6).
-  - 2–3 ADC inputs (VBAT, VM) through dividers keeping pins < 3.3 V, 100 nF at
-    the pin. Rough cross-check only (reference = VDD).
-  - NRST/PD7: set the option byte explicitly.
-- Grounds shared between the domains. USB 5 V never reaches VBAT/VM.
+- **Waveshare RP2040-Zero** on female 2.54 mm headers (1×9 + 1×9 + 1×5;
+  removable, the user solders male pins on it). USB-C end at the board edge.
+  The underside pads (GP17–25) are not used.
+- Firmware: TinyUSB composite, two CDC-ACM ports. Port 1 = DUT UART
+  passthrough, DTR pulses the DUT reset (Arduino bootloader works). Port 2 =
+  fixture commands: relays, DUT reset, ADC, AVR ISP programming.
+- Pin plan (proposed):
+
+  | Pin | Function |
+  |---|---|
+  | GP0 / GP1 | UART0 ↔ DUT RXD/TXD, 4.7 kΩ series |
+  | GP2 / GP3 / GP4 | SPI0 SCK / MOSI / MISO → DUT ISP, series resistors |
+  | GP5 | DUT RESET through a small N-MOSFET (open drain; RESET pull-up is on the DUT supply, up to 4.2 V) |
+  | GP6–GP10 | 5 relay drivers: low-side MOSFET + flyback diode, coils from the module's 5V pin |
+  | GP12 / GP13 | spare (I2C0 if an INA226 is ever added) |
+  | GP26 / GP27 | VBAT, VM through dividers (cross-check only) |
+  | GP28 | INA181 output |
+  | GP29, GP11, GP14, GP15 | spare (e.g. taps of film sensor / flash trigger through resistors) |
+  | GP16 | on-module WS2812 status LED |
+
+- RP2040 pins are not 5 V tolerant (~3.8 V abs max): every DUT-facing line
+  has a series resistor. With VBAT absent, the firmware sets DUT-facing pins
+  to input or low so they don't back-power the ATmega through its clamps.
+- Grounds shared between the domains. USB 5 V only feeds the relay coils;
+  the module's 3V3 feeds only fixture-side parts (and the INA181).
 
 ### Test access
 
-Test points or loops for the scope: VBAT, VM (at the DRV), each regulator
-in/out, IPROPI A/B, both motor terminals, the back-EMF ADC node, film sensor,
-flash trigger, and several GND hooks.
+Keystone test loops (colour-coded) for the scope: VBAT, VM (at the DRV),
+each regulator in/out, IPROPI A/B, both motor terminals, the back-EMF ADC
+node, film sensor, flash trigger, trigger marker, INA181 output, and several
+GND loops. A GND pad next to each regulator output for a short probe ground
+(ripple). Space the loops so four probes fit at once, away from tall parts.
+Board GND is earthed through USB: probe grounds go only to GND.
 
 ### Mechanics and assembly
 
@@ -121,7 +150,8 @@ flash trigger, and several GND hooks.
 - Preferably everything within 50 × 50 mm (MINIWARE MHP50 hot plate).
   Fallback: all SMD parts within one 50 × 50 mm zone, with the relays, XH
   connectors and headers in a strip outside it, soldered by iron afterwards.
-- Hand-solderable passives (0805 or 1206), LCSC-available parts.
+- Hand-solderable passives (0805 or 1206), Mouser-available parts where
+  possible.
 
 ## Next steps
 
@@ -129,14 +159,16 @@ flash trigger, and several GND hooks.
 2. Make the custom TPS63020 DSJ footprint, and check the relay footprint
    mapping.
 3. Schematic in sections: power input, VM sources + relays, DRV8411A +
-   sensing, ATmega328P, fixture (USB-C, CH342F, LDO, CH32V003), connectors and
+   sensing, ATmega328P + MCU supply jumper/LDO, VBAT current sense, fixture
+   (RP2040-Zero sockets, relay drivers, series resistors), connectors and
    test points. ERC with `kicad-cli`.
 4. Pick values: dividers, RIPROPI set, VREF trimmer, regulator feedback
    networks, bulk caps.
-5. When the user is on wifi: download the JLCPCB DB and assign LCSC numbers.
+5. Assign Mouser numbers (see the parts order in `docs/todo.md`).
 
 ## Still open (ask the user)
 
-- Confirm CH342F as the USB bridge.
-- Solenoid current: measure (estimates 500–800 mA).
-- Bench supply choice (see `docs/todo.md`).
+- Bench supply choice (the user is looking at the options in
+  `docs/todo.md`).
+- Solenoid coil resistance and HK4100F pinout: bench measurements, in
+  `docs/todo.md`. Neither blocks the schematic.

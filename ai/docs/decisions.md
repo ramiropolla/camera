@@ -2,6 +2,37 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-09
+
+- **Fixture controller: Waveshare RP2040-Zero on female headers**
+  (removable; the user has two). It replaces the CH342 bridge, the CH32V003,
+  the fixture 3.3 V LDO and the USB-C connector. Why: Chinese imports now
+  carry a tariff that makes small orders impractical, and the CH342K and
+  CH32V003 are China-only. One USB cable gives two CDC-ACM ports (TinyUSB
+  composite): DUT UART passthrough (DTR pulses the DUT reset) and fixture
+  commands. 3.3 V logic needs only series resistors toward the DUT, no level
+  shifters. The RISC-V fixture project moves off this board. An Arduino Nano
+  was rejected: one serial port and 5 V logic.
+- **The fixture is also the DUT's ISP programmer** (SPI0 through series
+  resistors). The 2×3 ISP header stays on the same nets.
+- **VM relay: HK4100F-DC5V-SHG for now.** Its pinout still needs the
+  multimeter check.
+- **ATmega328P supply: three-position jumper, VBAT / VM / 3.0 V LDO from
+  VBAT.** The LDO keeps the MCU regulated down to about 3.1 V VBAT and gives
+  the ADC a stable VDD.
+- **Scope access: Keystone test loops** on every signal in the test access
+  list, several GND loops, and a GND pad next to each regulator output for a
+  short probe ground.
+- **Trigger marker:** a spare ATmega pin on a test loop, toggled by the
+  firmware at events (brake start, solenoid on) so scope captures trigger at
+  the same point.
+- **VBAT current sense: INA181 + shunt, optional** (unpopulated = shunt
+  bridged). Analog output to a test loop and an RP2040 ADC pin. INA181 over
+  INA180 because its REF pin allows a mid-scale offset if reverse current
+  ever needs to be seen; REF to GND by default. The user's ACS712 is too
+  noisy, and the INA219/INA226/INA3221 modules are I²C-only with 0.1 Ω
+  shunts.
+
 ## 2026-12-08
 
 - **`ai/` is the new working tree; the repo root stays as-is.**
@@ -28,7 +59,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
 - **Test board programming: ATmega328P through a serial bootloader over the
   on-board USB bridge**, reset by the CH32V003 fixture MCU. An ISP header stays
   as a fallback (the user has an ISP programmer; it must not drive 5 V into the
-  board). CH32V003 through SWIO with the user's WCH-LinkE.
+  board). CH32V003 through SWIO with the user's WCH-LinkE. (Fixture changed
+  to the RP2040-Zero on 2026-12-09; it resets and ISP-programs the ATmega.)
 - **Battery: the cell's SM-2P pigtail is soldered straight to pads** on the
   test board.
 - **Current sensing: IPROPI (DRV8411A) is the preferred path.** The DRV8833 +
@@ -39,9 +71,10 @@ Newest first. Each entry: what was decided, why, and what is still open.
   USB 5 V, with a jumper across each relay's contacts.** All jumpers come out
   before automated runs. No MOSFET power switching.
 - **A RISC-V MCU (CH32V003) on the test board is the test-fixture
-  controller**, separate from the ATmega328P under test. It switches the
-  relays and controls the ATmega's RESET, and is the user's first RISC-V
-  project. Claude drives it over USB.
+  controller** (replaced by the RP2040-Zero on 2026-12-09), separate from
+  the ATmega328P under test. It switches the relays and controls the
+  ATmega's RESET, and is the user's first RISC-V project. Claude drives it
+  over USB.
 - **Test board size: preferably within 50 × 50 mm** so it reflows on the
   MHP50 in one go. Otherwise all SMD parts sit within 50 × 50 mm, and the
   relays and connectors are hand-soldered.
@@ -63,11 +96,12 @@ Newest first. Each entry: what was decided, why, and what is still open.
     load lasts < 15 s);
   - VBAT direct, with PWM duty scaled by measured battery voltage.
   
-  The MCU stays on VBAT so it is not a variable, with a jumper to feed it
-  from VM to test brown-out.
-- **USB bridge for two UARTs** (one to the ATmega328P, one to the fixture
-  MCU). Proposed: CH342F (QFN-24, CDC-ACM on Linux, no driver). The user did
-  not object, but did not explicitly confirm.
+  On the test board the MCU supply is a jumper choice (VBAT, VM, or its
+  own 3.0 V LDO), so the shared-rail question is tested directly.
+- **VM relay for later boards.** The HK4100F's silver contacts are switched
+  dry here, which can raise contact resistance over time. Gold-clad
+  alternatives: Omron G5V-1 DC5 (KiCad footprint exists, Mouser) or
+  Panasonic TQ2-5V.
 - **Solenoid drive.** Peak-and-hold (full current to pull in, then PWM or
   DRV8411A current regulation to hold) would cut most of the ~800 mA hold
   load in flash mode. Untested.
