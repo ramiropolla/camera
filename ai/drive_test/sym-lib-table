@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "drive_test")(type "KiCad")(uri "${KIPRJMOD}/drive_test.kicad_sym")(options "")(descr "Project symbols"))
+)

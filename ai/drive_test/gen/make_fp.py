@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Generate drive_test.pretty footprints missing from the KiCad libraries."""
+import os
+import sys
+import uuid
+
+
+def u():
+    return str(uuid.uuid4())
+
+
+def line(layer, x1, y1, x2, y2, w):
+    return (f'\t(fp_line (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f})\n'
+            f'\t\t(stroke (width {w}) (type solid)) (layer "{layer}") (uuid "{u()}"))\n')
+
+
+def rect(layer, x1, y1, x2, y2, w):
+    return (line(layer, x1, y1, x2, y1, w) + line(layer, x2, y1, x2, y2, w) +
+            line(layer, x2, y2, x1, y2, w) + line(layer, x1, y2, x1, y1, w))
+
+
+def text(kind, value, x, y, layer, hide=False):
+    h = " (hide yes)" if hide else ""
+    return (f'\t(property "{kind}" "{value}" (at {x:.3f} {y:.3f} 0) (layer "{layer}")'
+            f' (uuid "{u()}")\n\t\t(effects (font (size 1 1) (thickness 0.15))){h})\n')
+
+
+def smd(num, x, y, w, h, shape="roundrect", paste=True):
+    layers = '"F.Cu" "F.Mask"' + (' "F.Paste"' if paste else "")
+    rr = " (roundrect_rratio 0.25)" if shape == "roundrect" else ""
+    return (f'\t(pad "{num}" smd {shape} (at {x:.3f} {y:.3f}) (size {w:.3f} {h:.3f})'
+            f' (layers {layers}){rr} (uuid "{u()}"))\n')
+
+
+def tht(num, x, y, size, drill, shape="circle"):
+    return (f'\t(pad "{num}" thru_hole {shape} (at {x:.3f} {y:.3f}) (size {size} {size})'
+            f' (drill {drill}) (layers "*.Cu" "*.Mask") (uuid "{u()}"))\n')
+
+
+def footprint(name, descr, attr, body):
+    return (f'(footprint "{name}"\n\t(version 20241229)\n\t(generator "make_fp.py")\n'
+            f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(attr {attr})\n' + body +
+            '\t(embedded_fonts no)\n)\n')
+
+
+def tps63020_dsj():
+    # TI DSJ (R-PVSON-N14) land pattern, TPS63020 datasheet SLVS916I p. 33.
+    # Pins 1-7 down the left side, 8-14 up the right side, top view.
+    b = text("Reference", "REF**", 0, -3.2, "F.SilkS")
+    b += text("Value", "TI_DSJ_VSON-14_3x4mm_P0.5mm", 0, 3.2, "F.Fab")
+    for i in range(7):
+        y = -1.5 + 0.5 * i
+        b += smd(i + 1, -1.4, y, 0.6, 0.24)
+        b += smd(14 - i, 1.4, y, 0.6, 0.24)
+    # Exposed pad (PGND) 1.58 x 2.85 with three 0.23 mm fingers out to 4.4 mm.
+    b += smd(15, 0, 0, 1.58, 2.85, "rect", paste=False)
+    b += smd(15, 0, 0, 1.2, 2.3, "rect", paste=True).replace('"F.Cu" "F.Mask" ', "")
+    for x in (-0.675, 0, 0.675):
+        for s in (-1, 1):
+            b += smd(15, x, s * (1.425 + 0.3875), 0.23, 0.775, "rect", paste=False)
+    b += rect("F.Fab", -1.5, -2.0, 1.5, 2.0, 0.1)
+    b += rect("F.CrtYd", -1.95, -2.45, 1.95, 2.45, 0.05)
+    b += line("F.SilkS", -2.1, -1.5, -2.1, -1.0, 0.12)
+    b += line("F.SilkS", -1.6, -2.15, -0.9, -2.15, 0.12)
+    b += line("F.SilkS", 0.9, 2.15, 1.6, 2.15, 0.12)
+    b += line("F.SilkS", 0.9, -2.15, 1.6, -2.15, 0.12)
+    b += line("F.SilkS", -1.6, 2.15, -0.9, 2.15, 0.12)
+    return footprint("TI_DSJ_VSON-14_3x4mm_P0.5mm",
+                     "TI DSJ VSON-14 3x4 mm, 0.5 mm pitch, EP with fingers (TPS63020)",
+                     "smd", b)
+
+
+def rp2040_zero_socket():
+    # Waveshare RP2040-Zero: side columns 15.24 mm apart, 1.38 mm in from the
+    # edges, first pin 1.59 mm below the USB edge. Bottom row not used.
+    b = text("Reference", "REF**", 7.62, -3.5, "F.SilkS")
+    b += text("Value", "RP2040-Zero_Socket", 7.62, 24.5, "F.Fab")
+    for i in range(9):
+        y = 2.54 * i
+        b += tht(i + 1, 0, y, 1.7, 1.0, "rect" if i == 0 else "circle")
+        b += tht(10 + i, 15.24, y, 1.7, 1.0)
+    # Module outline (USB-C end at the top, y < 0).
+    x0 = -1.38
+    y0 = -1.59
+    b += rect("F.Fab", x0, y0, x0 + 18.0, y0 + 23.5, 0.1)
+    b += rect("F.SilkS", x0 - 0.1, y0 - 0.1, x0 + 18.1, y0 + 23.6, 0.12)
+    b += line("F.SilkS", 3.2, -0.5, 12.0, -0.5, 0.12)
+    b += (f'\t(fp_text user "USB" (at 7.62 0.8 0) (layer "F.SilkS") (uuid "{u()}")\n'
+          '\t\t(effects (font (size 1 1) (thickness 0.15))))\n')
+    b += rect("F.CrtYd", x0 - 0.5, y0 - 0.5, x0 + 18.5, y0 + 24.0, 0.05)
+    return footprint("RP2040-Zero_Socket",
+                     "Waveshare RP2040-Zero on two 1x9 2.54 mm female headers", "through_hole", b)
+
+
+out = sys.argv[1]
+os.makedirs(out, exist_ok=True)
+for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
+                 ("RP2040-Zero_Socket", rp2040_zero_socket)):
+    with open(os.path.join(out, name + ".kicad_mod"), "w") as f:
+        f.write(fn())
