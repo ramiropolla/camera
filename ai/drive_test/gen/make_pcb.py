@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Build drive_test.kicad_pcb from the schematic netlist: footprints, nets,
+placement, outline, rules and ground pours. Routing is done afterwards.
+
+Usage: make_pcb.py <netlist.net> <out.kicad_pcb>
+"""
+import os
+import sys
+
+import pcbnew
+
+sys.path.insert(0, os.path.dirname(__file__))
+from sexp import find, find1, parse  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PRJ = os.path.dirname(HERE)
+FPDIR = "/usr/share/kicad/footprints"
+
+# Board: 100 x 80 mm. Relays along the top, SMD hot-plate zone x 0..50,
+# y 19..69 (local mm), headers/connectors/test loops on the right and bottom.
+OX = 100.0
+OY = 50.0
+BW = 100.0
+BH = 80.0
+ZONE = (0.0, 19.0, 50.0, 69.0)
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def pt(x, y):
+    return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+
+
+def shift(d, dx, dy):
+    return {k: (x + dx, y + dy, r) for k, (x, y, r) in d.items()}
+
+
+# --------------------------------------------------------------------------
+# Hand placement: ref -> (x, y, rotation). Local board mm, y down.
+# --------------------------------------------------------------------------
+TPS = {
+    # L2 pins left-bottom, L1 pins right-bottom of U3.
+    "U3": (8.0, 17.0, 0), "L1": (8.0, 21.8, 180),
+    "C5": (11.3, 17.6, 90), "C6": (13.5, 17.6, 90), "C7": (8.0, 13.4, 0),
+    "C8": (4.9, 17.4, 90), "C9": (2.8, 17.4, 90), "C10": (3.6, 21.6, 0),
+    "R5": (3.6, 13.9, 0), "R6": (3.6, 11.9, 0),
+    "R7": (13.0, 11.9, 0), "R8": (13.0, 14.0, 0),
+}
+AP61 = {
+    "U4": (23.5, 16.0, 0), "L2": (27.6, 16.4, 90),
+    "C11": (21.0, 16.4, 90), "C12": (31.2, 15.2, 90), "C13": (33.3, 15.2, 90),
+    "C14": (31.2, 19.0, 90), "C15": (27.6, 21.6, 0),
+    "R9": (23.5, 12.0, 0), "R10": (23.5, 19.6, 0),
+    "R11": (19.6, 12.0, 90), "R12": (21.0, 21.6, 0), "R13": (21.0, 23.7, 0),
+}
+MANUAL = {
+    **shift(TPS, 0, 9.0), **shift(AP61, 0, 9.0),
+    # Relays along the top above their regulators (COM pins at the bottom),
+    # each with its bypass jumper on the right. K5 = VBAT direct.
+    **{f"K{i}": (2.0 + (i - 1) * 16.0, 2.0, 0) for i in range(1, 6)},
+    **{f"J{8 + i}": (14.0 + (i - 1) * 16.0, 7.0, 0) for i in range(1, 6)},
+    # RP2040-Zero, top right, USB-C at the top edge.
+    "A1": (82.6, 3.2, 0),
+    # Right strip: regulator jumpers, MCU/ISP/DRV headers, connectors.
+    "J4": (54.0, 31.0, 90), "J5": (63.0, 31.0, 90), "J6": (72.0, 31.0, 90),
+    "J7": (82.0, 31.0, 90), "J8": (90.0, 31.0, 90),
+    "J3": (54.0, 37.0, 0), "J21": (62.0, 37.0, 0), "J14": (70.0, 37.0, 0),
+    "J15": (77.0, 37.0, 0), "J16": (84.0, 37.0, 0),
+    "J1": (54.0, 51.0, 0), "J2": (66.0, 51.0, 0), "J17": (75.0, 51.0, 0),
+    "J18": (84.0, 51.0, 0), "J19": (93.0, 51.0, 0), "J20": (54.0, 59.0, 0),
+}
+
+# Test loops packed into strips, in this order.
+TP_ROWS = [
+    ((60.5, 56.5, 99.5, 61.0), ["TP1", "TP5", "TP4", "TP6", "TP2", "TP3",
+                                "TP7", "TP8"]),
+    ((52.0, 63.5, 99.5, 79.5), ["TP9", "TP10", "TP11", "TP16", "TP17", "TP13", "TP14",
+                                "TP15", "TP20", "TP21", "TP12", "TP18", "TP19",
+                                "TP22", "TP23", "TP24", "TP25", "TP26", "TP27"]),
+]
+
+# Remaining SMD parts packed into zone regions, in this order.
+REGIONS = [
+    ((34.5, 19.5, 49.7, 39.5), ["U5", "C16", "C17", "C18", "R14", "R15", "R16",
+                                "U6", "C19", "C20", "C21", "R17"]),
+    ((0.3, 35.0, 14.5, 53.0), ["R1", "U1", "C1", "R2", "R3", "R4", "C2",
+                               "U2", "C3", "C4"]),
+    ((14.5, 35.0, 33.5, 53.0), ["C24", "C23", "U7", "C22", "RV1", "R27", "C28", "R28",
+                                "C29", "R18", "R19", "R20", "C25", "C26", "C27", "R21",
+                                "R22", "R23", "R24", "R25", "R26"]),
+    ((33.5, 39.5, 49.7, 53.0), ["Q2", "Q3", "Q4", "Q5", "Q6", "R44", "R45", "R46",
+                                "R47", "R48", "D1", "D2", "D3", "D4", "D5"]),
+    ((0.3, 53.0, 21.0, 68.7), ["U8", "Y1", "C38", "C39", "C33", "C34", "C35", "C36",
+                               "C37", "R35", "C40", "R36", "R37"]),
+    ((21.0, 53.0, 49.7, 68.7), ["R38", "R39", "R40", "R41", "R42", "Q1", "R43",
+                                "R49", "R50", "C43", "R51", "R52", "C44", "C41", "C42",
+                                "R29", "R30", "C30", "R31", "R32", "C31", "D6",
+                                "R33", "R34", "C32", "D7"]),
+]
+
+NET_CLASSES = {
+    "Power": (0.8, ["BAT_IN", "VBAT", "VM", "SRC_TPS", "SRC_AP61", "SRC_AP73",
+                    "SRC_MCP", "LX1_TPS", "LX2_TPS", "LX_AP61", "AOUT1", "AOUT2",
+                    "BOUT1", "BOUT2"]),
+    "Supply": (0.4, ["VMCU", "V3V0_MCU", "5V_USB", "3V3_FIX"] +
+               [f"RLY{i}_N" for i in range(1, 6)]),
+}
+
+
+def load_netlist(path):
+    t = parse(open(path).read())[0]
+    comps = []
+    for c in find(find1(t, "components"), "comp"):
+        sp = find1(c, "sheetpath")
+        props = {find1(p, "name")[1]: (find1(p, "value") or [None, ""])[1]
+                 for p in find(c, "property")}
+        comps.append({
+            "ref": find1(c, "ref")[1],
+            "value": find1(c, "value")[1],
+            "fp": find1(c, "footprint")[1],
+            "path": find1(sp, "tstamps")[1] + find1(c, "tstamps")[1],
+            "dnp": "dnp" in props,
+        })
+    pins = {}
+    for n in find(find1(t, "nets"), "net"):
+        name = find1(n, "name")[1]
+        for x in find(n, "node"):
+            pins[(find1(x, "ref")[1], find1(x, "pin")[1])] = name
+    return comps, pins
+
+
+def load_fp(fpid):
+    lib, name = fpid.split(":")
+    path = os.path.join(PRJ, "drive_test.pretty") if lib == "drive_test" \
+        else os.path.join(FPDIR, lib + ".pretty")
+    fp = pcbnew.FootprintLoad(path, name)
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    return fp
+
+
+def courtyard(fp):
+    """Courtyard bbox in local board mm at the footprint's current pose."""
+    shp = fp.GetCourtyard(pcbnew.F_CrtYd)
+    bb = shp.BBox() if shp.OutlineCount() else fp.GetBoundingBox(False)
+    return (bb.GetLeft() / 1e6 - OX, bb.GetTop() / 1e6 - OY,
+            bb.GetRight() / 1e6 - OX, bb.GetBottom() / 1e6 - OY)
+
+
+def place(fp, x, y, r):
+    fp.SetPosition(pt(x, y))
+    fp.SetOrientationDegrees(r)
+
+
+def pack(fps, region, refs, gap=0.3):
+    x0, y0, x1, y1 = region
+    cx = x0
+    cy = y0
+    shelf = 0.0
+    for ref in refs:
+        fp = fps[ref]
+        best = None
+        for r in (0, 90):
+            place(fp, 0, 0, r)
+            l, t, rr, b = courtyard(fp)
+            w = rr - l
+            h = b - t
+            fits = cx + w <= x1
+            if best is None or (fits and not best[0]) or (fits == best[0] and w < best[2]):
+                best = (fits, r, w, h, l, t)
+        fits, r, w, h, l, t = best
+        if not fits:
+            cx = x0
+            cy += shelf + gap
+            shelf = 0.0
+        place(fp, cx - l, cy - t, r)
+        if cy + h > y1:
+            print(f"overflow: {ref} in region {region}")
+        cx += w + gap
+        shelf = max(shelf, h)
+
+
+def main(netfile, out):
+    comps, pins = load_netlist(netfile)
+    board = pcbnew.CreateEmptyBoard()
+    ds = board.GetDesignSettings()
+    ds.SetCopperLayerCount(2)
+    # JLCPCB 2-layer capabilities with margin.
+    ds.m_TrackMinWidth = mm(0.15)
+    ds.m_MinClearance = mm(0.15)
+    ds.m_ViasMinSize = mm(0.5)
+    ds.m_MinThroughDrill = mm(0.3)
+    ds.m_HoleToHoleMin = mm(0.25)
+    ds.m_CopperEdgeClearance = mm(0.3)
+    ns = ds.m_NetSettings
+    dflt = ns.GetDefaultNetclass()
+    dflt.SetTrackWidth(mm(0.25))
+    dflt.SetClearance(mm(0.15))
+    dflt.SetViaDiameter(mm(0.6))
+    dflt.SetViaDrill(mm(0.3))
+    for cname, (width, nets) in NET_CLASSES.items():
+        nc = pcbnew.NETCLASS(cname)
+        nc.SetTrackWidth(mm(width))
+        nc.SetClearance(mm(0.15))
+        nc.SetViaDiameter(mm(0.8))
+        nc.SetViaDrill(mm(0.4))
+        ns.SetNetclass(cname, nc)
+        for n in nets:
+            ns.SetNetclassPatternAssignment(n, cname)
+
+    netinfo = {}
+    for name in sorted(set(pins.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        netinfo[name] = ni
+
+    fps = {}
+    for c in comps:
+        fp = load_fp(c["fp"])
+        fp.SetReference(c["ref"])
+        fp.SetValue(c["value"])
+        fp.SetPath(pcbnew.KIID_PATH(c["path"]))
+        if c["dnp"]:
+            fp.SetDNP(True)
+        fp.SetExcludedFromBOM(False)
+        ref = fp.Reference()
+        ref.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        ref.SetTextThickness(mm(0.12))
+        for pad in fp.Pads():
+            net = pins.get((c["ref"], pad.GetNumber()))
+            if net:
+                pad.SetNet(netinfo[net])
+        board.Add(fp)
+        fps[c["ref"]] = fp
+
+    for ref, (x, y, r) in MANUAL.items():
+        place(fps[ref], x, y, r)
+    for region, refs in TP_ROWS + REGIONS:
+        pack(fps, region, refs)
+    placed = set(MANUAL) | {r for _, refs in TP_ROWS + REGIONS for r in refs}
+    missing = sorted(set(fps) - placed)
+    if missing:
+        print("not placed:", missing)
+
+    # Outline with rounded corners left to the fab: plain rectangle.
+    edge = pcbnew.PCB_SHAPE(board)
+    edge.SetShape(pcbnew.SHAPE_T_RECT)
+    edge.SetStart(pt(0, 0))
+    edge.SetEnd(pt(BW, BH))
+    edge.SetLayer(pcbnew.Edge_Cuts)
+    edge.SetWidth(mm(0.1))
+    board.Add(edge)
+    # Hot-plate zone marker on the silkscreen.
+    zm = pcbnew.PCB_SHAPE(board)
+    zm.SetShape(pcbnew.SHAPE_T_RECT)
+    zm.SetStart(pt(ZONE[0] + 0.2, ZONE[1]))
+    zm.SetEnd(pt(ZONE[2], ZONE[3]))
+    zm.SetLayer(pcbnew.User_1)
+    zm.SetWidth(mm(0.15))
+    board.Add(zm)
+
+    # GND pours on both layers.
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        z = pcbnew.ZONE(board)
+        z.SetLayer(layer)
+        z.SetNet(netinfo["GND"])
+        z.SetLocalClearance(mm(0.25))
+        z.SetMinThickness(mm(0.25))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetThermalReliefGap(mm(0.3))
+        z.SetThermalReliefSpokeWidth(mm(0.5))
+        poly = z.Outline()
+        poly.NewOutline()
+        for x, y in ((0.3, 0.3), (BW - 0.3, 0.3), (BW - 0.3, BH - 0.3), (0.3, BH - 0.3)):
+            poly.Append(mm(OX + x), mm(OY + y))
+        board.Add(z)
+
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText("SMD zone 50x50 (hot plate)")
+    t.SetPosition(pt(25.0, 70.5))
+    t.SetLayer(pcbnew.User_1)
+    board.Add(t)
+
+    board.Save(out)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

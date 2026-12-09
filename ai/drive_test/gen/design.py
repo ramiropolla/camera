@@ -171,7 +171,7 @@ sheets.append(sh)
 sh = Sheet("drive", "Motor/solenoid driver and camera connectors", lib)
 sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
     Part(ref("U"), "drive_test:DRV8411A", "DRV8411APWPR",
-         "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias",
+         "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm",
          {"AIN1": "AIN1", "AIN2": "AIN2", "BIN1": "BIN1", "BIN2": "BIN2", "VREF": "VREF",
           "nFAULT": "NFAULT", "AOUT1": "AOUT1", "AOUT2": "AOUT2", "BOUT1": "BOUT1",
           "BOUT2": "BOUT2", "AIPROPI": "IPROPI_A", "BIPROPI": "IPROPI_B", "VM": "VM",

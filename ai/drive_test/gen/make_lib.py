@@ -59,7 +59,7 @@ syms = []
 
 syms.append(symbol(
     "DRV8411A", "U",
-    "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias",
+    "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm",
     "Dual H-bridge, 4 A, current sense/regulation (IPROPI), HTSSOP-16 PWP", 5,
     left=[("AIN1", 16, "input"), ("AIN2", 15, "input"), None,
           ("BIN1", 9, "input"), ("BIN2", 10, "input"), None,
