@@ -15,8 +15,19 @@ and where to start.
   `~/.local/share/kicad-mcp/jlcpcb_parts.db`.
 - No parts ordered yet. Chinese imports now carry a tariff: source in
   Europe (Mouser) where possible. Sourcing plan: `docs/todo.md`.
-- No KiCad project exists yet. Next step: create it in `ai/` (suggested name
-  `drive_test`), then schematic.
+- **KiCad project `drive_test/` exists, schematic first draft done** (ERC
+  clean with KiCad 9.0.2, 175 parts, 5 sheets). The sheets are **generated**
+  by `drive_test/gen/design.py` (netlist-style: every pin gets a global label
+  with its net name). Edit `design.py` and rerun it; don't hand-edit the
+  `.kicad_sch` files. UUIDs are deterministic so the PCB links survive a
+  regeneration. Custom symbols: `gen/make_lib.py` → `drive_test.kicad_sym`;
+  custom footprints (TPS63020 DSJ, RP2040-Zero socket): `gen/make_fp.py` →
+  `drive_test.pretty`.
+- **The KiCad MCP server writes KiCad 10 files** (`version 20260101`), which
+  KiCad 9.0.2 refuses to open. Don't use its schematic/PCB writing tools;
+  read-only queries are fine. Use kicad-cli and the generator scripts (or
+  pcbnew's Python API) instead.
+- No PCB layout yet.
 - The user is away from the bench for a few days: no hardware tests yet.
   Earlier DRV8411A captures are lost and must be redone on the new board.
 
@@ -155,16 +166,12 @@ Board GND is earthed through USB: probe grounds go only to GND.
 
 ## Next steps
 
-1. Create the KiCad project `ai/drive_test/` (KiCad 9).
-2. Make the custom TPS63020 DSJ footprint, and check the relay footprint
-   mapping.
-3. Schematic in sections: power input, VM sources + relays, DRV8411A +
-   sensing, ATmega328P + MCU supply jumper/LDO, VBAT current sense, fixture
-   (RP2040-Zero sockets, relay drivers, series resistors), connectors and
-   test points. ERC with `kicad-cli`.
-4. Pick values: dividers, RIPROPI set, VREF trimmer, regulator feedback
-   networks, bulk caps.
-5. Assign Mouser numbers (see the parts order in `docs/todo.md`).
+1. User review of the schematic draft (open it in KiCad 9).
+2. PCB: load the netlist into `drive_test.kicad_pcb` (pcbnew Python API or
+   the KiCad GUI), board outline, placement within the 50 x 50 mm SMD zone
+   plus the outer strip, routing, DRC. Decide 2 vs 4 layers.
+3. Assign Mouser numbers (see the parts order in `docs/todo.md`), including
+   the crystal (its load capacitance sets the 15 pF caps).
 
 ## Still open (ask the user)
 
