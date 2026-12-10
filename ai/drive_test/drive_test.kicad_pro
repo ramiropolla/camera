@@ -591,6 +591,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "SRC_802"
+      },
+      {
+        "netclass": "Power",
         "pattern": "LX1_TPS"
       },
       {
@@ -600,6 +604,14 @@
       {
         "netclass": "Power",
         "pattern": "LX_AP61"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "LX1_802"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "LX2_802"
       },
       {
         "netclass": "Power",
@@ -652,6 +664,10 @@
       {
         "netclass": "Supply",
         "pattern": "RLY5_N"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "RLY6_N"
       }
     ]
   },

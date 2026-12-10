@@ -77,6 +77,15 @@ MANUAL = {
     # DRV8411A turned so its outputs face J17/J18, VM caps in a row at pin 12.
     "U7": (43.5, 43.0, 180),
     "C22": (38.0, 43.625, 270), "C23": (35.8, 43.625, 270), "C24": (33.3, 43.6, 270),
+    # TPS63802: inductor right of the IC, input cap above, output caps below
+    # and right, FB divider left (as in TI's layout example).
+    "U10": (22.0, 49.3, 0), "L3": (26.0, 49.3, 270), "C46": (23.0, 45.6, 0),
+    "C47": (21.9, 52.0, 180), "C48": (29.5, 49.3, 90),
+    "R48": (18.3, 47.9, 0), "R49": (18.3, 49.8, 180),
+    # Bottom strip: K6 (TPS63802 relay), its bypass and the EN/MODE jumpers.
+    "K6": (20.0, 78.2, 90), "J24": (36.5, 72.0, 0),
+    "J22": (45.1, 71.0, 90), "J23": (45.1, 77.5, 90),
+    "R50": (41.5, 74.25, 0), "R51": (45.0, 74.25, 0),
 }
 
 # Test loops packed into strips, in this order.
@@ -85,7 +94,7 @@ TP_ROWS = [
                                 "TP7", "TP8"]),
     ((52.0, 63.5, 99.5, 79.5), ["TP9", "TP10", "TP11", "TP16", "TP17", "TP13", "TP14",
                                 "TP15", "TP20", "TP21", "TP12", "TP18", "TP19",
-                                "TP22", "TP23", "TP24", "TP25", "TP26", "TP27"]),
+                                "TP22", "TP23", "TP24", "TP25", "TP28", "TP27"]),
 ]
 
 # Remaining SMD parts packed into zone regions, in this order.
@@ -93,10 +102,9 @@ REGIONS = [
     ((34.5, 19.5, 49.7, 39.5), ["U5", "C16", "C17", "C18", "R14", "R15", "R16",
                                 "U6", "C19", "C20", "C21", "R17"]),
     ((0.3, 35.0, 14.5, 53.0), ["R1", "U1", "C1", "R2", "R3", "R4", "C2",
-                               "U2", "C3", "C4"]),
-    ((14.5, 35.0, 31.8, 53.0), ["RV1", "R27", "C28", "R19", "R20", "C25", "C26", "C27",
-                                "R21", "R22", "R23", "R24", "R25", "R26"]),
-    ((33.0, 47.0, 49.7, 53.0), ["R28", "C29", "R18"]),
+                               "U2", "C3", "C4", "R25", "R26"]),
+    ((14.5, 35.0, 31.8, 45.5), ["RV1", "R27", "C28", "C26", "C27", "R21", "R22", "R23"]),
+    ((33.0, 47.0, 49.7, 53.0), ["R28", "C29", "R18", "R19", "R20", "C25", "R24"]),
     ((0.3, 53.0, 21.0, 68.7), ["U8", "Y1", "C38", "C39", "C33", "C34", "C35", "C36",
                                "C37", "R35", "C40", "R36", "R37"]),
     ((21.0, 53.0, 49.7, 68.7), ["R38", "R39", "R40", "R41", "R42", "Q1", "R43",
@@ -107,10 +115,11 @@ REGIONS = [
 
 NET_CLASSES = {
     "Power": (0.8, ["BAT_IN", "VBAT", "VM", "SRC_TPS", "SRC_AP61", "SRC_AP73",
-                    "SRC_MCP", "LX1_TPS", "LX2_TPS", "LX_AP61", "AOUT1", "AOUT2",
+                    "SRC_MCP", "SRC_802", "LX1_TPS", "LX2_TPS", "LX_AP61", "LX1_802",
+                    "LX2_802", "AOUT1", "AOUT2",
                     "BOUT1", "BOUT2"]),
     "Supply": (0.4, ["VMCU", "V3V0_MCU", "5V_USB", "3V3_FIX"] +
-               [f"RLY{i}_N" for i in range(1, 6)]),
+               [f"RLY{i}_N" for i in range(1, 7)]),
 }
 
 
