@@ -207,7 +207,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0b01dae4-3157-5523-b3e1-38b6025766a3")
+		(uuid "cdac4038-8496-5bfd-9a3e-d5bd536db7c0")
 	)
 	(text "Nets connect by global label name across sheets."
 		(exclude_from_sim no)
@@ -218,7 +218,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8cad3c7d-e957-5b48-b7a3-0f2e8fe544d4")
+		(uuid "2c885332-1094-546e-9bd7-707ccb47d731")
 	)
 	(sheet_instances
 		(path "/"

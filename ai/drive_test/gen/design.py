@@ -156,8 +156,6 @@ for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT"], 
         Part(ref("K"), "drive_test:HK4100F", "HK4100F-DC5V-SHG",
              "Relay_THT:Relay_SPDT_HJR-4102",
              {"COM": src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
-        Part(ref("D"), "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123",
-             {1: "5V_USB", 2: f"RLY{i}_N"}),
         HDR([src, "VM"], "bypass", H1x2),
     ]
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
@@ -267,14 +265,14 @@ sh.block("RP2040-Zero on 2x 1x9 female headers. 3.3 V logic: series resistors to
     R("FIX_RST", "GND", "100k"),
     TP("FIX_SPARE"), TP("GND"),
 ])
-drivers = []
-for i in range(1, 6):
-    drivers += [
-        Part(ref("Q"), "Transistor_FET:AO3400A", "AO3400A", SOT23,
-             {1: f"RLYG{i}", 2: "GND", 3: f"RLY{i}_N"}),
-        R(f"RLYG{i}", "GND", "100k"),
-    ]
-sh.block("Relay coil drivers (coils from the module's 5V pin)", drivers)
+sh.block("Relay coil drivers (coils from the module's 5V pin; flyback diodes and "
+         "input pull-downs inside the ULN2003LV)", [
+    Part(ref("U"), "Transistor_Array:ULN2003A", "ULN2003LV",
+         "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+         {**{i: f"RLYG{i}" for i in range(1, 6)}, 8: "GND", 9: "5V_USB",
+          **{17 - i: f"RLY{i}_N" for i in range(1, 6)}}),
+    C("5V_USB", "100n"),
+])
 sh.block("VBAT / VM cross-check dividers (max 2.9 V at 4.2 V)", [
     R("VBAT", "FIX_VBAT_ADC", "100k 1%"), R("FIX_VBAT_ADC", "GND", "220k 1%"),
     C("FIX_VBAT_ADC", "100n"),
