@@ -180,7 +180,7 @@ Sense point for VM right at the DRV8411A VM pin.
 
 ### Fixture (USB domain, 3.3 V)
 
-- **Waveshare RP2040-Zero** on female 2.54 mm headers (1×9 + 1×9 + 1×5;
+- **Waveshare RP2040-Zero** on female 2.54 mm headers (1×9 + 1×9 + 1×5, all used;
   removable, the user solders male pins on it). USB-C end at the board edge.
   The underside pads (GP17–25) are not used.
 - Firmware: TinyUSB composite, two CDC-ACM ports. Port 1 = DUT UART
@@ -196,7 +196,7 @@ Sense point for VM right at the DRV8411A VM pin.
   | GP6–GP8, GP14, GP15, GP29 | relays K1–K6 through the ULN2003LV, coils from the module's 5V pin |
   | GP26 / GP27 | VBAT, VM through dividers (cross-check only) |
   | GP28 | INA181 output |
-  | GP9–GP13 | bottom-row pads, not used |
+  | GP9–GP13 | bottom row (1×5 header): EN of TPS63020, AP61300 (forced PWM via R12/R13), AP7362, MCP1727, TPS63802, each through 100 kΩ to its EN jumper (1-2 fixture, 2-3 on, open off) |
   | GP16 | on-module WS2812 status LED |
 
 - RP2040 pins are not 5 V tolerant (~3.8 V abs max): every DUT-facing line
