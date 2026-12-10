@@ -301,8 +301,13 @@ def main(netfile, out):
     comps, pins = load_netlist(netfile)
     board = pcbnew.CreateEmptyBoard()
     ds = board.GetDesignSettings()
-    ds.SetCopperLayerCount(2)
-    # JLCPCB 2-layer capabilities with margin.
+    ds.SetCopperLayerCount(4)
+    board.SetCopperLayerCount(4)
+    board.SetLayerName(pcbnew.In1_Cu, "In1.GND")
+    board.SetLayerName(pcbnew.In2_Cu, "In2.VBAT")
+    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
+    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
+    # JLCPCB capabilities with margin.
     ds.m_TrackMinWidth = mm(0.15)
     ds.m_MinClearance = mm(0.15)
     ds.m_ViasMinSize = mm(0.5)
@@ -376,11 +381,12 @@ def main(netfile, out):
     zm.SetWidth(mm(0.15))
     board.Add(zm)
 
-    # GND pours on both layers.
-    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+    # GND plane on In1, VBAT plane on In2, GND pours on the outer layers.
+    for layer, net in ((pcbnew.F_Cu, "GND"), (pcbnew.B_Cu, "GND"),
+                       (pcbnew.In1_Cu, "GND"), (pcbnew.In2_Cu, "VBAT")):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
-        z.SetNet(netinfo["GND"])
+        z.SetNet(netinfo[net])
         z.SetLocalClearance(mm(0.25))
         z.SetMinThickness(mm(0.25))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
