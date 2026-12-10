@@ -58,10 +58,6 @@ TRACKS = [
     # EN (pin 5) drops to a via.
     ("EN_AP61", 0.25, [(24.21, 25.0), (25.4, 25.05)]),
 
-    # DRV8411A (U7): GND pins 3, 6, 13 into the exposed pad.
-    ("GND", 0.3, [(21.36, 41.81), (21.36, 40.4)]),
-    ("GND", 0.3, [(23.31, 41.81), (23.31, 40.4)]),
-    ("GND", 0.3, [(22.01, 36.08), (22.01, 37.5)]),
 ]
 
 VIAS = [
@@ -69,8 +65,6 @@ VIAS = [
     ("EN_AP61", 25.4, 25.05),
     # TPS63020 exposed pad.
     *[("GND", x, y) for x in (7.6, 8.4) for y in (25.2, 26.0, 26.8)],
-    # DRV8411A exposed pad.
-    *[("GND", x, y) for x in (20.6, 21.8, 23.0, 24.1) for y in (38.2, 39.7)],
 ]
 
 # Pads of these parts join the pours solidly (switcher and bridge currents;
@@ -160,6 +154,54 @@ def plane_via(board, items, ref, num, ic):
     print(f"no plane via for {ref} pad {num}")
 
 
+def pad(board, ref, num):
+    return next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num)
+
+
+def add_track(board, net, w, a, b):
+    t = pcbnew.PCB_TRACK(board)
+    t.SetStart(a)
+    t.SetEnd(b)
+    t.SetWidth(mm(w))
+    t.SetLayer(F)
+    t.SetNet(net)
+    t.SetLocked(True)
+    board.Add(t)
+
+
+def drv8411a(board):
+    """U7: GND pins into the exposed pad, a via grid in it, and VM from pin 12
+    through C22, C23, C24."""
+    ep = max((p for p in board.FindFootprintByReference("U7").Pads() if p.GetNumber() == "17"),
+             key=lambda p: p.GetSize(F).x * p.GetSize(F).y)
+    bb = ep.GetBoundingBox()
+    gnd = ep.GetNet()
+    for num in ("3", "6", "13"):
+        p = pad(board, "U7", num)
+        c = p.GetPosition()
+        edge = bb.GetLeft() if c.x < bb.GetLeft() else bb.GetRight()
+        x = edge + (mm(0.3) if c.x < bb.GetLeft() else -mm(0.3))
+        add_track(board, gnd, 0.3, c, pcbnew.VECTOR2I(x, c.y))
+    nx = 3
+    ny = 4
+    for i in range(nx):
+        for j in range(ny):
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(
+                bb.GetLeft() + (bb.GetWidth() * (2 * i + 1)) // (2 * nx),
+                bb.GetTop() + (bb.GetHeight() * (2 * j + 1)) // (2 * ny)))
+            v.SetWidth(mm(VIA_D))
+            v.SetDrill(mm(VIA_DRILL))
+            v.SetNet(gnd)
+            v.SetLocked(True)
+            board.Add(v)
+    vm = pad(board, "U7", "12")
+    caps = [pad(board, c, "1") for c in ("C22", "C23", "C24")]
+    add_track(board, vm.GetNet(), 0.4, vm.GetPosition(), caps[0].GetPosition())
+    for a, b in zip(caps, caps[1:]):
+        add_track(board, vm.GetNet(), 0.8, a.GetPosition(), b.GetPosition())
+
+
 def main(src, out):
     # Deterministic UUIDs, so regenerating gives identical files.
     pcbnew.KIID.SeedGenerator(2)
@@ -186,6 +228,7 @@ def main(src, out):
         v.SetLocked(True)
         board.Add(v)
 
+    drv8411a(board)
     items = copper_items(board)
     for ref, num, ic in PLANE_VIAS:
         plane_via(board, items, ref, num, ic)
