@@ -14,7 +14,7 @@ from sexp import find, find1, parse  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
-FPDIR = "/usr/share/kicad/footprints"
+FPDIR = os.environ["KICAD10_FOOTPRINT_DIR"]
 
 # Board: 100 x 80 mm. Relays along the top, SMD hot-plate zone x 0..50,
 # y 19..69 (local mm), headers/connectors/test loops on the right and bottom.

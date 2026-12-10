@@ -38,7 +38,8 @@ def tht(num, x, y, size, drill, shape="circle"):
 
 
 def footprint(name, descr, attr, body):
-    return (f'(footprint "{name}"\n\t(version 20241229)\n\t(generator "make_fp.py")\n'
+    return (f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "make_fp.py")\n'
+            f'\t(generator_version "10.0")\n'
             f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(attr {attr})\n' + body +
             '\t(embedded_fonts no)\n)\n')
 

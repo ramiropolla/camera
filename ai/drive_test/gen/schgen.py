@@ -1,4 +1,4 @@
-"""Generate KiCad 9 hierarchical schematics from a netlist-style description.
+"""Generate KiCad 10 hierarchical schematics from a netlist-style description.
 
 Every pin gets a global label with its net name (GND gets a power symbol), so
 the drawing is a readable netlist. Unconnected pins get no-connect flags.
@@ -9,7 +9,7 @@ import uuid
 
 from sexp import Str, dump, find, find1, parse
 
-KICAD_SYM = "/usr/share/kicad/symbols"
+KICAD_SYM = os.environ["KICAD10_SYMBOL_DIR"]
 G = 2.54
 PROJECT = "drive_test"
 
@@ -38,11 +38,18 @@ class Library:
 
     def _lib(self, name):
         if name not in self.files:
-            path = (self.project_lib if name == PROJECT
-                    else os.path.join(KICAD_SYM, name + ".kicad_sym"))
-            with open(path) as f:
-                tree = parse(f.read())[0]
-            self.files[name] = {x[1]: x for x in find(tree, "symbol")}
+            if name == PROJECT:
+                paths = [self.project_lib]
+            else:
+                # Stock libraries are directories with one file per symbol.
+                d = os.path.join(KICAD_SYM, name + ".kicad_symdir")
+                paths = [os.path.join(d, f) for f in sorted(os.listdir(d))]
+            syms = {}
+            for path in paths:
+                with open(path) as f:
+                    tree = parse(f.read())[0]
+                syms.update({x[1]: x for x in find(tree, "symbol")})
+            self.files[name] = syms
         return self.files[name]
 
     def get(self, lib_id):
@@ -323,8 +330,8 @@ def text_item(s, x, y, size):
 
 def write_sheet(path, sheet_uuid, items, lib, lib_ids, paper, title):
     libsyms = ["lib_symbols"] + [lib.get(i) for i in lib_ids]
-    tree = ["kicad_sch", ["version", 20250114], ["generator", Str("eeschema")],
-            ["generator_version", Str("9.0")], ["uuid", Str(sheet_uuid)],
+    tree = ["kicad_sch", ["version", 20260306], ["generator", Str("eeschema")],
+            ["generator_version", Str("10.0")], ["uuid", Str(sheet_uuid)],
             ["paper", Str(paper)],
             ["title_block", ["title", Str(title)]],
             libsyms] + items + [["embedded_fonts", "no"]]
@@ -356,8 +363,8 @@ def build(outdir, sheets, lib, root_title, notes=()):
     for n in notes:
         root_items.append(text_item(n, 25.4, ny, 1.27))
         ny += 4.5
-    tree = ["kicad_sch", ["version", 20250114], ["generator", Str("eeschema")],
-            ["generator_version", Str("9.0")], ["uuid", Str(root_uuid)],
+    tree = ["kicad_sch", ["version", 20260306], ["generator", Str("eeschema")],
+            ["generator_version", Str("10.0")], ["uuid", Str(root_uuid)],
             ["paper", Str("A3")], ["title_block", ["title", Str(root_title)]],
             ["lib_symbols"]] + root_items + [
         ["sheet_instances", ["path", Str("/"), ["page", Str("1")]]],

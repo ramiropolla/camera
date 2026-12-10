@@ -1,7 +1,7 @@
 (kicad_symbol_lib
-	(version 20241209)
+	(version 20251024)
 	(generator "make_lib.py")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(symbol "DRV8411A"
 		(exclude_from_sim no) (in_bom yes) (on_board yes)
 		(property "Reference" "U"

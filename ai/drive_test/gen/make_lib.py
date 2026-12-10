@@ -120,7 +120,7 @@ syms.append(symbol(
     datasheet="https://www.waveshare.com/wiki/RP2040-Zero"))
 
 with open(sys.argv[1], "w") as f:
-    f.write('(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "make_lib.py")\n'
-            '\t(generator_version "9.0")\n')
+    f.write('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "make_lib.py")\n'
+            '\t(generator_version "10.0")\n')
     f.write("".join(syms))
     f.write(")\n")
