@@ -55,18 +55,21 @@ and Freerouting before that session.
     headers, XH connectors, battery pads. Keystone loops in rows bottom
     right. Bottom-left strip is empty: the board can shrink to ~100 x 72 mm
     once routing shows the space needed.
-  - DRC: no clearance/courtyard errors, schematic parity OK. Left: 376
-    unrouted connections and silkscreen overlaps (reference text), to clean
-    up after routing.
-  - DRV8411A footprint changed to the variant without thermal vias (that one
-    has 0.2 mm drills); add 0.3 mm GND vias under its pad when routing.
-- **Routing plan:** Freerouting was not installed (Java 21 is). The user was
-  going to download it to `~/.kicad-mcp/freerouting.jar` (latest jar from
-  github.com/freerouting/freerouting/releases). Route the critical paths
-  first by script: switcher loops (VIN cap → IC → inductor → output caps),
-  DRV8411A VM and outputs, the VM bus. Then Freerouting for the rest, via
-  pcbnew's own Specctra export/import (`pcbnew.ExportSpecctraDSN`,
-  `pcbnew.ImportSpecctraSES`), then refill pours and DRC.
+  - References are placed clear of pads/silk by `make_pcb.py`; 11 that fit
+    nowhere at 0.8 mm sit on F.Fab. DRC clean apart from unrouted nets.
+  - DRV8411A footprint is the variant without thermal vias (that one has
+    0.2 mm drills); `route.py` adds 0.3 mm GND vias under its pad.
+  - Board stays 100 x 80 mm: JLCPCB charges the same up to 100 x 100.
+- **Routing pipeline** (all in `gen/build.sh`): `route.py` hand-routes the
+  critical copper (TPS63020/AP61300 loops, FB/EN/PS pins, DRV8411A GND pins,
+  exposed-pad vias; committed). `autoroute.py` (written, not yet run, not
+  committed): DSN export with Power/Supply narrowed to 0.4/0.3 mm, Freerouting
+  2.6.0 with the GND class skipped (pours carry GND), SES import, widen
+  power tracks to their class width where clearance allows, GND vias for
+  isolated GND pads, 5 mm stitching, refill. **Blocked: Freerouting 2.6.0
+  needs Java 25**; the user was asked to `sudo apt install
+  openjdk-25-jre-headless` (`autoroute.py` uses
+  `/usr/lib/jvm/java-25-openjdk-amd64/bin/java`).
 - The user is away from the bench for a few days: no hardware tests yet.
   Earlier DRV8411A captures are lost and must be redone on the new board.
 
@@ -205,9 +208,9 @@ Board GND is earthed through USB: probe grounds go only to GND.
 
 ## Next steps
 
-1. User review of the schematic and placement drafts.
-2. Routing (plan above), GND vias, silkscreen cleanup, shrink the board,
-   DRC, Gerbers.
+1. Run the full `gen/build.sh` once Java 25 is installed, fix what DRC
+   reports, commit. Then the user reviews schematic and PCB in KiCad.
+2. Gerbers.
 3. Assign Mouser numbers (see the parts order in `docs/todo.md`), including
    the crystal (its load capacitance sets the 15 pF caps).
 
