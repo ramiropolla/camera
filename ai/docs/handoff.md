@@ -23,7 +23,7 @@ and Freerouting before that session.
 - No parts ordered yet. Chinese imports now carry a tariff: source in
   Europe (Mouser) where possible. Sourcing plan: `docs/todo.md`.
 - **KiCad project `drive_test/` exists, schematic first draft done** (ERC
-  clean, 175 parts, 5 sheets). The sheets are **generated**
+  clean, 162 parts, 5 sheets). The sheets are **generated**
   by `drive_test/gen/design.py` (netlist-style: every pin gets a global label
   with its net name). Edit `design.py` and rerun it; don't hand-edit the
   `.kicad_sch` files. UUIDs are deterministic so the PCB links survive a
@@ -68,10 +68,13 @@ and Freerouting before that session.
   FB/EN/PS pins, DRV8411A GND pins, exposed-pad vias, and a plane via at
   every switcher/bridge capacitor GND pad and switcher input cap. The EN_TPS
   and EN_AP61 vias are left for the user to route on.
-- **Relay drivers to replace:** ULN2003LV (TI, SOIC-16; COM/outputs to 8 V,
-  3.3 V inputs, ~0.2 V drop at 50 mA, built-in flyback diodes) instead of
-  Q2–Q6, D1–D5, R44–R48. Still being discussed with the user; TPL7407L/LA
-  rejected (COM needs ≥ 8.5 / 6.5 V).
+- **Relay drivers:** one ULN2003LV (U9, SOIC-16, `datasheets/uln2003lv.md`)
+  under K4/K5, outside the hot-plate zone (iron). It replaces the discrete
+  MOSFETs, pull-downs and flyback diodes; references after them were
+  renumbered (162 parts now).
+- **DRV8411A** (U7) is hand-placed, turned 180° so its outputs face J17/J18
+  (free band around y 43–48 mm under the header row); C22–C24 in a row at the
+  VM pin, routed by `route.py`.
 - The user is away from the bench for a few days: no hardware tests yet.
   Earlier DRV8411A captures are lost and must be redone on the new board.
 
@@ -210,9 +213,9 @@ Board GND is earthed through USB: probe grounds go only to GND.
 
 ## Next steps
 
-1. Settle the relay driver (ULN2003LV), update schematic and placement,
-   give the DRV8411A outputs a clear path to J17/J18. Then the user
-   reviews and routes the board in KiCad.
+1. The user reviews schematic and PCB and routes the board in KiCad
+   (`build.sh` would overwrite the routing: from then on the PCB is edited
+   by hand).
 2. Gerbers.
 3. Assign Mouser numbers (see the parts order in `docs/todo.md`), including
    the crystal (its load capacitance sets the 15 pF caps).
