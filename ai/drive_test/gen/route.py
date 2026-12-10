@@ -166,7 +166,6 @@ def plane_via(board, items, ref, num, ic):
                    tsh.Collide(it.GetEffectiveShape(F), mm(CLEARANCE)) for it in items):
                 continue
             for item in (v, t):
-                item.SetLocked(True)
                 board.Add(item)
                 items.append(item)
             return
@@ -184,7 +183,6 @@ def add_track(board, net, w, a, b):
     t.SetWidth(mm(w))
     t.SetLayer(F)
     t.SetNet(net)
-    t.SetLocked(True)
     board.Add(t)
 
 
@@ -212,7 +210,6 @@ def drv8411a(board):
             v.SetWidth(mm(VIA_D))
             v.SetDrill(mm(VIA_DRILL))
             v.SetNet(gnd)
-            v.SetLocked(True)
             board.Add(v)
     vm = pad(board, "U7", "12")
     caps = [pad(board, c, "1") for c in ("C22", "C23", "C24")]
@@ -235,7 +232,6 @@ def main(src, out):
             t.SetWidth(mm(w))
             t.SetLayer(F)
             t.SetNet(nets[net])
-            t.SetLocked(True)
             board.Add(t)
 
     for net, x, y in VIAS:
@@ -244,7 +240,6 @@ def main(src, out):
         v.SetWidth(mm(0.6))
         v.SetDrill(mm(0.3))
         v.SetNet(nets[net])
-        v.SetLocked(True)
         board.Add(v)
 
     drv8411a(board)
