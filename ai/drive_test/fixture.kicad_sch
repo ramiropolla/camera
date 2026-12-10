@@ -5118,7 +5118,7 @@
 			)
 		)
 	)
-	(text "Converter enables to the EN jumpers (100k limits the current into EN clamps while VBAT is absent; the AP61300 goes through its R12/R13 divider)"
+	(text "Converter enables (100k limits the current into EN clamps while VBAT is absent; the AP61300 goes through its R12/R13 divider and jumper J6). Unfitted 0R from VBAT forces a converter on without the fixture."
 		(exclude_from_sim no)
 		(at 15.24 211.18 0)
 		(effects
@@ -5127,7 +5127,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "eee97a45-8f64-5cbf-82b9-8aa1757b09f0")
+		(uuid "25373355-6570-5c29-80e9-29dff2f9d55e")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5210,7 +5210,7 @@
 			)
 		)
 	)
-	(global_label "ENF_TPS"
+	(global_label "EN_TPS"
 		(shape passive)
 		(at 20.32 240.03 270)
 		(fields_autoplaced yes)
@@ -5312,7 +5312,7 @@
 			)
 		)
 	)
-	(global_label "ENF_AP73"
+	(global_label "EN_AP73"
 		(shape passive)
 		(at 35.56 240.03 270)
 		(fields_autoplaced yes)
@@ -5414,7 +5414,7 @@
 			)
 		)
 	)
-	(global_label "ENF_MCP"
+	(global_label "EN_MCP"
 		(shape passive)
 		(at 50.8 240.03 270)
 		(fields_autoplaced yes)
@@ -5516,7 +5516,7 @@
 			)
 		)
 	)
-	(global_label "ENF_802"
+	(global_label "EN_802"
 		(shape passive)
 		(at 66.04 240.03 270)
 		(fields_autoplaced yes)
