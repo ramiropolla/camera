@@ -25,6 +25,9 @@ charges the user ~€25 per order.
   direct): the 1.5 A LDOs current-limit with the solenoid held, so hold by
   PWM or ITRIP. Real pull-in/hold currents get measured on the board
   (IPROPI B).
+- On the test board: each converter's idle input current in forced PWM
+  (multimeter on µA in series with the cell; the INA181 can't resolve µA),
+  and the delay/droop from EN to motor start.
 - HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
   NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7
   (see `datasheets/hk4100f.md`).

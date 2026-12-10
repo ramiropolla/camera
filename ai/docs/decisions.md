@@ -2,6 +2,45 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-10
+
+- **KiCad 10.0.8** (AppImage) replaces KiCad 9 for all work. The generators
+  write KiCad 10 files and take stock libraries from the AppImage.
+- **drive_test board: 4 layers, routed by hand.** In1 GND plane, In2 VBAT
+  plane, GND pours on F/B. Freerouting (2.6.0, Java 25) was tried on 2
+  layers and dropped: it split the ground into ~40 islands and could not
+  route around the DRV8411A. The user routes the board manually; Claude
+  pre-routed only the switcher loops and exposed-pad/plane vias.
+- **Relay drivers: one ULN2003LV** (COM/outputs to 8 V, 3.3 V inputs,
+  ~0.2 V drop, flyback diodes and input pull-downs inside) instead of
+  discrete MOSFETs/diodes. TPL7407L/LA rejected: COM needs ≥ 8.5/6.5 V.
+- **HK4100F pinout from the tinytronics datasheet:** COM = pads 1/12,
+  coil = 5/8, NO = 6, NC = 7 of `Relay_SPDT_HJR-4102`. NO/NC to be checked
+  with a meter.
+- **Sixth VM source: TPS63802** (2 A buck-boost, 2 × 3 mm, no exposed pad):
+  the likely regulator for the final AA-slot board if buck-boost wins, so
+  the test board tests it directly. Relay K6 on RP2040 GP29.
+- **Converter enables from the fixture:** RP2040 GP9–GP13 (bottom row,
+  1×5 header) through 100 kΩ straight to each EN, 1 MΩ pull-downs, unfitted
+  0 Ω from VBAT as a manual fallback. 100 kΩ keeps the current into EN
+  clamps (rated VIN + 0.3 V) small when VBAT is absent. EN jumpers dropped.
+- **Converters in forced PWM, no PFM tests.** On the final board the
+  camera's lens switch (two wires added by the user; the original camera
+  electronics are removed entirely) drives the converter EN: lens closed =
+  everything off, nothing else on VBAT before the switch. With the lens
+  open some idle draw is acceptable and fast response matters, so forced
+  PWM. Mode jumpers J5/J6/J23 dropped (0 Ω ties, unfitted 0 Ω back to
+  power save). The AP61300 EN sits on the fixture-driven R12/R13 divider at
+  2.2 V (its forced-PWM level). Closing the lens mid-burst is the user's
+  problem, not the board's. Measure each converter's idle input current in
+  forced PWM once (multimeter, µA range).
+- **Schematic as code.** `design.py` stays the source of the schematic,
+  with literal references and name-derived UUIDs so edits give small diffs;
+  the user may edit it too. The board is a hand-edited file once routing
+  starts: schematic changes reach it through KiCad's "Update PCB from
+  Schematic", never `build_pcb.sh`.
+- **Board stays 100 × 80 mm:** JLCPCB charges the same up to 100 × 100 mm.
+
 ## 2026-12-09
 
 - **Fixture controller: Waveshare RP2040-Zero on female headers**
@@ -103,21 +142,6 @@ Newest first. Each entry: what was decided, why, and what is still open.
   alternatives: Omron G5V-1 DC5 (KiCad footprint exists, Mouser) or
   Panasonic TQ2-5V.
 - **Solenoid drive.** Peak-and-hold (full current to pull in, then PWM or
-  DRV8411A current regulation to hold) would cut most of the ~800 mA hold
-  load in flash mode. Untested.
-- **drive_test board: 4 layers, routed by hand** (2026-12-10). In1 GND plane,
-  In2 VBAT plane. On 2 layers Freerouting split the ground into islands and
-  could not route around the DRV8411A; the user routes manually.
-- **Sixth VM source: TPS63802** (2026-12-10). 2 A buck-boost in a 2 × 3 mm
-  package without exposed pad: the likely regulator for the final AA-slot
-  board if buck-boost wins, so the test board tests it directly.
-- **Schematic as code** (2026-12-10). `design.py` stays the source of the
-  schematic, with literal references and name-derived UUIDs so edits give
-  small diffs; the board becomes a hand-edited file once routing starts.
-- **Converters in forced PWM, no PFM tests** (2026-12-10). On the final
-  board the camera's lens switch (two wires added by the user, original
-  electronics removed) drives the converter EN: lens closed = everything
-  off. With the lens open some idle draw is acceptable and fast response
-  matters, so forced PWM. Measure each converter's idle input current in
-  forced PWM once (multimeter, µA range) to know the cost of a lens left
-  open.
+  DRV8411A current regulation to hold) would cut most of the hold load in
+  flash mode. Coils measure 2.1–2.5 Ω (up to ~2 A from a full cell).
+  Untested.
