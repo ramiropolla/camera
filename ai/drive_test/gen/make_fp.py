@@ -6,13 +6,14 @@ import uuid
 
 
 _NS = uuid.UUID("3b8e5f0c-27d4-4c61-9a0e-6d2f4b7c1a95")
-_seq = [0]
+_seq = ["", 0]
 
 
 def u():
-    """Deterministic UUIDs, so regenerating gives identical files."""
-    _seq[0] += 1
-    return str(uuid.uuid5(_NS, f"#{_seq[0]}"))
+    """UUIDs numbered within the footprint being generated, so regenerating
+    gives identical files and editing one footprint leaves the others alone."""
+    _seq[1] += 1
+    return str(uuid.uuid5(_NS, f"{_seq[0]}#{_seq[1]}"))
 
 
 def line(layer, x1, y1, x2, y2, w):
@@ -127,5 +128,7 @@ os.makedirs(out, exist_ok=True)
 for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
                  ("RP2040-Zero_Socket", rp2040_zero_socket),
                  ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla)):
+    _seq[0] = name
+    _seq[1] = 0
     with open(os.path.join(out, name + ".kicad_mod"), "w") as f:
         f.write(fn())
