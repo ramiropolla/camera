@@ -12,20 +12,22 @@ charges the user ~€25 per order.
   INA181A2 + shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
   headers for the RP2040-Zero, 8 MHz crystal, low-side MOSFETs and flyback
   diodes for the relay coils, passives.
-- **China-only:** HK4100F-DC5V-SHG C12072 (chosen relay for now). Look for a
-  European distributor, or wait for a big order.
+- **Relays:** HK4100F 5 V, 5 needed, from tinytronics.nl.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
   pigtail's polarity with a multimeter before soldering (no reverse
   protection on board).
 
 ## Bench measurements (when the user is back)
 
-- Solenoid coil DC resistance on each camera (Trip 301, BF-800, BF-80),
-  leads nulled. Sets the worst-case solenoid current (V/R at up to 4.2 V
-  with VBAT direct) for the bridge B RIPROPI set and ITRIP. Estimates:
-  800 mA (user), 500 mA at 3 V (`../camera/camera.txt`). Pull-in and hold
-  minimums get measured on the test board itself.
-- HK4100F relay pinout, with a multimeter (see `datasheets/hk4100f.md`).
+- Solenoid coil, measured 2026-12-10: 2.1 Ω and 2.5 Ω (two cameras, BM235).
+  A cheap bench supply at 3.0 V showed 0.55–0.8 A, 0.9 A at 3.3 V (lead and
+  contact resistance included). Design for ~2 A worst case (4.2 V, VBAT
+  direct): the 1.5 A LDOs current-limit with the solenoid held, so hold by
+  PWM or ITRIP. Real pull-in/hold currents get measured on the board
+  (IPROPI B).
+- HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
+  NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7
+  (see `datasheets/hk4100f.md`).
 
 ## Flash (`../flash_smd`, built and working)
 

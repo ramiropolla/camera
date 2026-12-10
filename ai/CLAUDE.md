@@ -65,7 +65,8 @@ The regulator choice is open: see `docs/decisions.md`.
 
 ## Hardware workflow
 
-- KiCad 9.0.2, `kicad-cli` available for ERC/DRC/netlist/BOM/Gerbers/renders.
+- KiCad 10.0.8 (AppImage; `kicad`, `kicad-cli`, `kicad-python` in
+  `~/.local/bin`). `kicad-cli` for ERC/DRC/netlist/BOM/Gerbers/renders.
 - Boards are ordered bare from JLCPCB and **hand-soldered by the user**: no
   PCBA. Choose parts that are hand-solderable and available from LCSC.
 - Test boards come before the final board: one board per open question, with

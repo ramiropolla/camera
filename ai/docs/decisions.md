@@ -15,8 +15,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
   was rejected: one serial port and 5 V logic.
 - **The fixture is also the DUT's ISP programmer** (SPI0 through series
   resistors). The 2×3 ISP header stays on the same nets.
-- **VM relay: HK4100F-DC5V-SHG for now.** Its pinout still needs the
-  multimeter check.
+- **VM relay: HK4100F 5 V (tinytronics.nl).** Pinout from its datasheet;
+  NO/NC still needs the multimeter check.
 - **ATmega328P supply: three-position jumper, VBAT / VM / 3.0 V LDO from
   VBAT.** The LDO keeps the MCU regulated down to about 3.1 V VBAT and gives
   the ADC a stable VDD.
