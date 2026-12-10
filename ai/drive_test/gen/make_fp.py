@@ -80,13 +80,16 @@ def tps63020_dsj():
 
 def rp2040_zero_socket():
     # Waveshare RP2040-Zero: side columns 15.24 mm apart, 1.38 mm in from the
-    # edges, first pin 1.59 mm below the USB edge. Bottom row not used.
+    # edges, first pin 1.59 mm below the USB edge. The bottom row (GP9 on the
+    # right, 3.92 mm from the edge, to GP13) is in line with the last side pins.
     b = text("Reference", "REF**", 7.62, -3.5, "F.SilkS")
-    b += text("Value", "RP2040-Zero_Socket", 7.62, 24.5, "F.Fab")
+    b += text("Value", "RP2040-Zero_Socket_BottomRow", 7.62, 24.5, "F.Fab")
     for i in range(9):
         y = 2.54 * i
         b += tht(i + 1, 0, y, 1.7, 1.0, "rect" if i == 0 else "circle")
         b += tht(10 + i, 15.24, y, 1.7, 1.0)
+    for i in range(5):
+        b += tht(19 + i, 12.7 - 2.54 * i, 20.32, 1.7, 1.0)
     # Module outline (USB-C end at the top, y < 0).
     x0 = -1.38
     y0 = -1.59
@@ -96,8 +99,9 @@ def rp2040_zero_socket():
     b += (f'\t(fp_text user "USB" (at 7.62 0.8 0) (layer "F.SilkS") (uuid "{u()}")\n'
           '\t\t(effects (font (size 1 1) (thickness 0.15))))\n')
     b += rect("F.CrtYd", x0 - 0.5, y0 - 0.5, x0 + 18.5, y0 + 24.0, 0.05)
-    return footprint("RP2040-Zero_Socket",
-                     "Waveshare RP2040-Zero on two 1x9 2.54 mm female headers", "through_hole", b)
+    return footprint("RP2040-Zero_Socket_BottomRow",
+                     "Waveshare RP2040-Zero on 1x9 + 1x9 + 1x5 2.54 mm female headers",
+                     "through_hole", b)
 
 
 def tps63802_dla():
@@ -126,7 +130,7 @@ def tps63802_dla():
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
-                 ("RP2040-Zero_Socket", rp2040_zero_socket),
+                 ("RP2040-Zero_Socket_BottomRow", rp2040_zero_socket),
                  ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla)):
     _seq[0] = name
     _seq[1] = 0

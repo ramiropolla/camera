@@ -119,13 +119,14 @@ syms.append(symbol(
            ("NC", 7, "passive")]))
 
 syms.append(symbol(
-    "RP2040-Zero", "A", "drive_test:RP2040-Zero_Socket",
-    "Waveshare RP2040-Zero on two 1x9 female headers (bottom row unused)", 5,
+    "RP2040-Zero", "A", "drive_test:RP2040-Zero_Socket_BottomRow",
+    "Waveshare RP2040-Zero on 1x9 + 1x9 + 1x5 female headers", 5,
     left=[("5V", 1, "power_out"), ("GND", 2, "power_in"), ("3V3", 3, "power_out"),
           ("GP29", 4, "bidirectional"), ("GP28", 5, "bidirectional"),
           ("GP27", 6, "bidirectional"), ("GP26", 7, "bidirectional"),
           ("GP15", 8, "bidirectional"), ("GP14", 9, "bidirectional")],
     right=[(f"GP{i}", 10 + i, "bidirectional") for i in range(9)],
+    bottom=[(f"GP{9 + i}", 19 + i, "bidirectional") for i in range(5)],
     datasheet="https://www.waveshare.com/wiki/RP2040-Zero"))
 
 with open(sys.argv[1], "w") as f:
