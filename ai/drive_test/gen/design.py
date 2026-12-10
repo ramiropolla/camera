@@ -104,10 +104,11 @@ sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
     R("R56", "VBAT", "EN_TPS", "0R", dnp=True), R("R7", "EN_TPS", "GND", "1M"),
-    HDR("J5", ["VBAT", "PS_TPS", "GND"], "FPWM/PSAVE", H1x3), R("R8", "PS_TPS", "GND", "1M"),
+    R("R60", "PS_TPS", "GND", "0R", dnp=True), R("R8", "VBAT", "PS_TPS", "0R"),
     TP("TP7", "SRC_TPS"),
 ])
-sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM switched by the fixture", [
+sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13 (2.2 V, "
+         "below VIN - 0.2 V)", [
     Part("U4", "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
          {"VIN": "VBAT", "EN": "EN_AP61", "SW": "LX_AP61", "OUT": "SRC_AP61",
           "FB": "FB_AP61", "GND": "GND"}),
@@ -116,8 +117,8 @@ sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM switched b
     C("C12", "SRC_AP61", "22u"), C("C13", "SRC_AP61", "22u"), C("C14", "SRC_AP61", "22u"),
     C("C15", "SRC_AP61", "100u", fp=C1206),
     R("R9", "SRC_AP61", "FB_AP61", "200k 1%"), R("R10", "FB_AP61", "GND", "49.9k 1%"),
-    HDR("J6", ["VBAT", "EN_AP61", "EN_AP61_DIV"], "PFM/FPWM", H1x3), R("R11", "EN_AP61", "GND", "1M"),
-    R("R12", "FIX_EN_AP61", "EN_AP61_DIV", "100k"), R("R13", "EN_AP61_DIV", "GND", "200k"),
+    R("R62", "VBAT", "EN_AP61", "0R", dnp=True),
+    R("R12", "FIX_EN_AP61", "EN_AP61", "100k"), R("R13", "EN_AP61", "GND", "200k"),
     TP("TP8", "SRC_AP61"),
 ])
 sh.block("AP7362 LDO, 3.04 V", [
@@ -159,8 +160,8 @@ sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
     R("R59", "VBAT", "EN_802", "0R", dnp=True), R("R50", "EN_802", "GND", "1M"),
-    HDR("J23", ["VBAT", "MODE_802", "GND"], "FPWM/PSAVE", H1x3),
-    R("R51", "MODE_802", "GND", "1M"),
+    R("R61", "MODE_802", "GND", "0R", dnp=True),
+    R("R51", "VBAT", "MODE_802", "0R"),
     TP("TP28", "SRC_802"),
 ])
 sheets.append(sh)
@@ -285,7 +286,7 @@ sh.block("VBAT / VM cross-check dividers (max 2.9 V at 4.2 V)", [
     C("C45", "FIX_VM_ADC", "100n"),
 ])
 sh.block("Converter enables (100k limits the current into EN clamps while VBAT is "
-         "absent; the AP61300 goes through its R12/R13 divider and jumper J6). "
+         "absent; the AP61300 goes through its R12/R13 divider). "
          "Unfitted 0R from VBAT forces a converter on without the fixture.", [
     R("R52", "FIX_EN_TPS", "EN_TPS", "100k"),
     R("R53", "FIX_EN_AP73", "EN_AP73", "100k"),

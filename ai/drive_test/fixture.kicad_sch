@@ -5118,7 +5118,7 @@
 			)
 		)
 	)
-	(text "Converter enables (100k limits the current into EN clamps while VBAT is absent; the AP61300 goes through its R12/R13 divider and jumper J6). Unfitted 0R from VBAT forces a converter on without the fixture."
+	(text "Converter enables (100k limits the current into EN clamps while VBAT is absent; the AP61300 goes through its R12/R13 divider). Unfitted 0R from VBAT forces a converter on without the fixture."
 		(exclude_from_sim no)
 		(at 15.24 211.18 0)
 		(effects
@@ -5127,7 +5127,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "25373355-6570-5c29-80e9-29dff2f9d55e")
+		(uuid "cb7828b4-d633-59af-8c5d-ad68f5679665")
 	)
 	(symbol
 		(lib_id "Device:R")
