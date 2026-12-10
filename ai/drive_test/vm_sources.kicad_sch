@@ -10325,8 +10325,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2a80a633-3848-59c6-9c71-52bbda02b39a")
-		(property "Reference" "#FLG05"
+		(uuid "1654bd5c-2fbe-584d-9bb1-62eab61d9d99")
+		(property "Reference" "#FLG65728"
 			(at 49.53 269.24 0)
 			(effects
 				(font
@@ -10364,12 +10364,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d2b334b9-d13e-58f4-a0d2-c29f023fa58d")
+			(uuid "3af6a412-9c19-549c-92f8-dc37ba454a26")
 		)
 		(instances
 			(project "drive_test"
 				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
-					(reference "#FLG05")
+					(reference "#FLG65728")
 					(unit 1)
 				)
 			)
@@ -10385,7 +10385,7 @@
 			)
 			(justify right)
 		)
-		(uuid "463e32fc-1c1f-5404-8a69-55dd0ceb2575")
+		(uuid "36fab9d7-20ff-5579-b16a-538061811198")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 49.53 273.05 0)
 			(effects

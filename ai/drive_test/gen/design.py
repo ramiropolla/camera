@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from schgen import Library, Part, Sheet, build  # noqa: E402
+from schgen import Library, Part, Sheet, build, stable_number  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
@@ -22,49 +22,37 @@ H2x3 = "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 L4020 = "Inductor_SMD:L_Coilcraft_XxL4020"
 
-_count = {}
+def R(ref, a, b, value, fp=R0805, dnp=False):
+    return Part(ref, "Device:R", value, fp, {1: a, 2: b}, dnp)
 
 
-def ref(prefix):
-    _count[prefix] = _count.get(prefix, 0) + 1
-    return f"{prefix}{_count[prefix]}"
+def C(ref, a, value, b="GND", fp=C0805, dnp=False):
+    return Part(ref, "Device:C", value, fp, {1: a, 2: b}, dnp)
 
 
-def R(a, b, value, fp=R0805, dnp=False):
-    return Part(ref("R"), "Device:R", value, fp, {1: a, 2: b}, dnp)
-
-
-def C(a, value, b="GND", fp=C0805, dnp=False):
-    return Part(ref("C"), "Device:C", value, fp, {1: a, 2: b}, dnp)
-
-
-def TP(net, value=None):
-    return Part(ref("TP"), "Connector:TestPoint", value or net, TPFP, {1: net})
-
-
-_flags = [0]
+def TP(ref, net, value=None):
+    return Part(ref, "Connector:TestPoint", value or net, TPFP, {1: net})
 
 
 def PWRFLAG(net):
-    _flags[0] += 1
-    return Part(f"#FLG{_flags[0]:02d}", "power:PWR_FLAG", "PWR_FLAG", "", {1: net})
+    return Part(f"#FLG{stable_number(net)}", "power:PWR_FLAG", "PWR_FLAG", "", {1: net})
 
 
-def HDR(nets, value, fp):
+def HDR(ref, nets, value, fp):
     n = len(nets)
     sym = {2: "Connector_Generic:Conn_01x02", 3: "Connector_Generic:Conn_01x03"}[n]
-    return Part(ref("J"), sym, value, fp, {i + 1: x for i, x in enumerate(nets)})
+    return Part(ref, sym, value, fp, {i + 1: x for i, x in enumerate(nets)})
 
 
-def HDR2(nets, value, fp):
+def HDR2(ref, nets, value, fp):
     n = len(nets)
     sym = {4: "Connector_Generic:Conn_02x02_Odd_Even",
            6: "Connector_Generic:Conn_02x03_Odd_Even"}[n]
-    return Part(ref("J"), sym, value, fp, {i + 1: x for i, x in enumerate(nets)})
+    return Part(ref, sym, value, fp, {i + 1: x for i, x in enumerate(nets)})
 
 
-def XH(a, b, value):
-    return Part(ref("J"), "Connector_Generic:Conn_01x02", value, XH2, {1: a, 2: b})
+def XH(ref, a, b, value):
+    return Part(ref, "Connector_Generic:Conn_01x02", value, XH2, {1: a, 2: b})
 
 
 sheets = []
@@ -74,31 +62,31 @@ sheets = []
 # --------------------------------------------------------------------------
 sh = Sheet("power", "Power input and MCU supply", lib)
 sh.block("Battery input (14500 pigtail or bench supply). No reverse protection: check polarity.", [
-    Part(ref("J"), "Connector_Generic:Conn_01x02", "14500 cell",
+    Part("J1", "Connector_Generic:Conn_01x02", "14500 cell",
          "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm",
          {1: "BAT_IN", 2: "GND"}),
-    XH("BAT_IN", "GND", "Bench supply"),
+    XH("J2", "BAT_IN", "GND", "Bench supply"),
     PWRFLAG("BAT_IN"), PWRFLAG("GND"),
-    TP("BAT_IN"), TP("GND"), TP("GND"),
+    TP("TP1", "BAT_IN"), TP("TP2", "GND"), TP("TP3", "GND"),
 ])
 sh.block("VBAT current sense (optional). Without U1: fit R as 0R.", [
-    R("BAT_IN", "VBAT", "20m 1%", "Resistor_SMD:R_2512_6332Metric"),
-    Part(ref("U"), "Amplifier_Current:INA181", "INA181A2", "Package_TO_SOT_SMD:SOT-23-6",
+    R("R1", "BAT_IN", "VBAT", "20m 1%", "Resistor_SMD:R_2512_6332Metric"),
+    Part("U1", "Amplifier_Current:INA181", "INA181A2", "Package_TO_SOT_SMD:SOT-23-6",
          {1: "I_BAT", 2: "GND", 3: "BAT_IN", 4: "VBAT", 5: "INA_REF", 6: "3V3_FIX"}),
-    C("3V3_FIX", "100n"),
-    R("INA_REF", "GND", "0R"),
-    R("3V3_FIX", "INA_REF", "10k", dnp=True),
-    R("I_BAT", "I_BAT_ADC", "1k"),
-    C("I_BAT_ADC", "1n"),
-    TP("I_BAT"), TP("VBAT"),
+    C("C1", "3V3_FIX", "100n"),
+    R("R2", "INA_REF", "GND", "0R"),
+    R("R3", "3V3_FIX", "INA_REF", "10k", dnp=True),
+    R("R4", "I_BAT", "I_BAT_ADC", "1k"),
+    C("C2", "I_BAT_ADC", "1n"),
+    TP("TP4", "I_BAT"), TP("TP5", "VBAT"),
     PWRFLAG("VBAT"),
 ])
 sh.block("MCU supply: jumper selects VBAT, VM or the 3.0 V LDO", [
-    Part(ref("U"), "Regulator_Linear:TLV75530PDBV", "TLV75530PDBV",
+    Part("U2", "Regulator_Linear:TLV75530PDBV", "TLV75530PDBV",
          "Package_TO_SOT_SMD:SOT-23-5", {1: "VBAT", 2: "GND", 3: "VBAT", 5: "V3V0_MCU"}),
-    C("VBAT", "1u"), C("V3V0_MCU", "1u"),
-    HDR2(["VBAT", "VMCU", "VM", "VMCU", "V3V0_MCU", "VMCU"], "MCU supply", H2x3),
-    TP("VMCU"), PWRFLAG("VMCU"),
+    C("C3", "VBAT", "1u"), C("C4", "V3V0_MCU", "1u"),
+    HDR2("J3", ["VBAT", "VMCU", "VM", "VMCU", "V3V0_MCU", "VMCU"], "MCU supply", H2x3),
+    TP("TP6", "VMCU"), PWRFLAG("VMCU"),
 ])
 sheets.append(sh)
 
@@ -107,56 +95,56 @@ sheets.append(sh)
 # --------------------------------------------------------------------------
 sh = Sheet("vm_sources", "VM sources and relays", lib)
 sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
-    Part(ref("U"), "drive_test:TPS63020", "TPS63020DSJ", "drive_test:TI_DSJ_VSON-14_3x4mm_P0.5mm",
+    Part("U3", "drive_test:TPS63020", "TPS63020DSJ", "drive_test:TI_DSJ_VSON-14_3x4mm_P0.5mm",
          {"VIN": "VBAT", "VINA": "VBAT", "EN": "EN_TPS", "PS/SYNC": "PS_TPS",
           "L1": "LX1_TPS", "L2": "LX2_TPS", "VOUT": "SRC_TPS", "FB": "FB_TPS",
           "GND": "GND", "PGND": "GND"}),
-    Part(ref("L"), "Device:L", "1.5u XFL4020-152", L4020, {1: "LX1_TPS", 2: "LX2_TPS"}),
-    C("VBAT", "10u"), C("VBAT", "10u"), C("VBAT", "100n"),
-    C("SRC_TPS", "22u"), C("SRC_TPS", "22u"), C("SRC_TPS", "22u"),
-    R("SRC_TPS", "FB_TPS", "909k 1%"), R("FB_TPS", "GND", "180k 1%"),
-    HDR(["VBAT", "EN_TPS", "GND"], "EN on/off", H1x3), R("EN_TPS", "GND", "1M"),
-    HDR(["VBAT", "PS_TPS", "GND"], "FPWM/PSAVE", H1x3), R("PS_TPS", "GND", "1M"),
-    TP("SRC_TPS"),
+    Part("L1", "Device:L", "1.5u XFL4020-152", L4020, {1: "LX1_TPS", 2: "LX2_TPS"}),
+    C("C5", "VBAT", "10u"), C("C6", "VBAT", "10u"), C("C7", "VBAT", "100n"),
+    C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
+    R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
+    HDR("J4", ["VBAT", "EN_TPS", "GND"], "EN on/off", H1x3), R("R7", "EN_TPS", "GND", "1M"),
+    HDR("J5", ["VBAT", "PS_TPS", "GND"], "FPWM/PSAVE", H1x3), R("R8", "PS_TPS", "GND", "1M"),
+    TP("TP7", "SRC_TPS"),
 ])
 sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM", [
-    Part(ref("U"), "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
+    Part("U4", "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
          {"VIN": "VBAT", "EN": "EN_AP61", "SW": "LX_AP61", "OUT": "SRC_AP61",
           "FB": "FB_AP61", "GND": "GND"}),
-    Part(ref("L"), "Device:L", "1u XFL4020-102", L4020, {1: "LX_AP61", 2: "SRC_AP61"}),
-    C("VBAT", "22u"),
-    C("SRC_AP61", "22u"), C("SRC_AP61", "22u"), C("SRC_AP61", "22u"),
-    C("SRC_AP61", "100u", fp=C1206),
-    R("SRC_AP61", "FB_AP61", "200k 1%"), R("FB_AP61", "GND", "49.9k 1%"),
-    HDR(["VBAT", "EN_AP61", "EN_AP61_DIV"], "PFM/FPWM", H1x3), R("EN_AP61", "GND", "1M"),
-    R("VBAT", "EN_AP61_DIV", "100k"), R("EN_AP61_DIV", "GND", "200k"),
-    TP("SRC_AP61"),
+    Part("L2", "Device:L", "1u XFL4020-102", L4020, {1: "LX_AP61", 2: "SRC_AP61"}),
+    C("C11", "VBAT", "22u"),
+    C("C12", "SRC_AP61", "22u"), C("C13", "SRC_AP61", "22u"), C("C14", "SRC_AP61", "22u"),
+    C("C15", "SRC_AP61", "100u", fp=C1206),
+    R("R9", "SRC_AP61", "FB_AP61", "200k 1%"), R("R10", "FB_AP61", "GND", "49.9k 1%"),
+    HDR("J6", ["VBAT", "EN_AP61", "EN_AP61_DIV"], "PFM/FPWM", H1x3), R("R11", "EN_AP61", "GND", "1M"),
+    R("R12", "VBAT", "EN_AP61_DIV", "100k"), R("R13", "EN_AP61_DIV", "GND", "200k"),
+    TP("TP8", "SRC_AP61"),
 ])
 sh.block("AP7362 LDO, 3.04 V", [
-    Part(ref("U"), "drive_test:AP7362-ADJ", "AP7362-SP-13",
+    Part("U5", "drive_test:AP7362-ADJ", "AP7362-SP-13",
          "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm",
          {"IN": "VBAT", "EN": "EN_AP73", "OUT": "SRC_AP73", "ADJ": "FB_AP73",
           "GND": "GND", "EP": "GND"}),
-    C("VBAT", "10u"), C("SRC_AP73", "10u"), C("SRC_AP73", "22u"),
-    R("SRC_AP73", "FB_AP73", "40.2k 1%"), R("FB_AP73", "GND", "10k 1%"),
-    HDR(["VBAT", "EN_AP73"], "EN", H1x2), R("EN_AP73", "GND", "1M"),
-    TP("SRC_AP73"),
+    C("C16", "VBAT", "10u"), C("C17", "SRC_AP73", "10u"), C("C18", "SRC_AP73", "22u"),
+    R("R14", "SRC_AP73", "FB_AP73", "40.2k 1%"), R("R15", "FB_AP73", "GND", "10k 1%"),
+    HDR("J7", ["VBAT", "EN_AP73"], "EN", H1x2), R("R16", "EN_AP73", "GND", "1M"),
+    TP("TP9", "SRC_AP73"),
 ])
 sh.block("MCP1727 LDO, 3.0 V fixed", [
-    Part(ref("U"), "Regulator_Linear:MCP1727-3002xSN", "MCP1727-3002E/SN",
+    Part("U6", "Regulator_Linear:MCP1727-3002xSN", "MCP1727-3002E/SN",
          "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
          {1: "VBAT", 3: "EN_MCP", 4: "GND", 7: "SRC_MCP", 8: "SRC_MCP"}),
-    C("VBAT", "10u"), C("SRC_MCP", "10u"), C("SRC_MCP", "22u"),
-    HDR(["VBAT", "EN_MCP"], "EN", H1x2), R("EN_MCP", "GND", "1M"),
-    TP("SRC_MCP"),
+    C("C19", "VBAT", "10u"), C("C20", "SRC_MCP", "10u"), C("C21", "SRC_MCP", "22u"),
+    HDR("J8", ["VBAT", "EN_MCP"], "EN", H1x2), R("R17", "EN_MCP", "GND", "1M"),
+    TP("TP10", "SRC_MCP"),
 ])
 relay_parts = []
 for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT"], 1):
     relay_parts += [
-        Part(ref("K"), "drive_test:HK4100F", "HK4100F-DC5V-SHG",
+        Part(f"K{i}", "drive_test:HK4100F", "HK4100F-DC5V-SHG",
              "Relay_THT:Relay_SPDT_HJR-4102",
              {"COM": src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
-        HDR([src, "VM"], "bypass", H1x2),
+        HDR(f"J{8 + i}", [src, "VM"], "bypass", H1x2),
     ]
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
          "direct). Bypass jumpers for manual mode. Relay NO/NC pins unverified.",
@@ -168,52 +156,53 @@ sheets.append(sh)
 # --------------------------------------------------------------------------
 sh = Sheet("drive", "Motor/solenoid driver and camera connectors", lib)
 sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
-    Part(ref("U"), "drive_test:DRV8411A", "DRV8411APWPR",
+    Part("U7", "drive_test:DRV8411A", "DRV8411APWPR",
          "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm",
          {"AIN1": "AIN1", "AIN2": "AIN2", "BIN1": "BIN1", "BIN2": "BIN2", "VREF": "VREF",
           "nFAULT": "NFAULT", "AOUT1": "AOUT1", "AOUT2": "AOUT2", "BOUT1": "BOUT1",
           "BOUT2": "BOUT2", "AIPROPI": "IPROPI_A", "BIPROPI": "IPROPI_B", "VM": "VM",
           "GND": "GND", "PGNDA": "GND", "PGNDB": "GND", "PAD": "GND"}),
-    C("VM", "100n"), C("VM", "10u"), C("VM", "100u", fp=C1206),
-    R("NFAULT", "VMCU", "10k"),
-    TP("VM", "VM at DRV"), TP("GND"),
-    R("VM", "VM_ADC", "100k 1%"), R("VM_ADC", "GND", "27k 1%"), C("VM_ADC", "100n"),
+    C("C22", "VM", "100n"), C("C23", "VM", "10u"), C("C24", "VM", "100u", fp=C1206),
+    R("R18", "NFAULT", "VMCU", "10k"),
+    TP("TP11", "VM", "VM at DRV"), TP("TP12", "GND"),
+    R("R19", "VM", "VM_ADC", "100k 1%"), R("R20", "VM_ADC", "GND", "27k 1%"), C("C25", "VM_ADC", "100n"),
 ])
-for br in ("A", "B"):
+for br, (r1, j, r2, r3, c, tp) in (("A", ("R21", "J14", "R22", "R23", "C26", "TP13")),
+                                   ("B", ("R24", "J15", "R25", "R26", "C27", "TP14"))):
     n = f"IPROPI_{br}"
     sh.block(f"RIPROPI bridge {br}: 10k fitted, jumpers add 6.8k / 3.3k in parallel "
              "(10k, 4.05k, 2.48k, 2.0k)", [
-                 R(n, "GND", "10k 1%"),
-                 HDR2([n, f"IP{br}_R2", n, f"IP{br}_R3"], f"RIPROPI {br}", H2x2),
-                 R(f"IP{br}_R2", "GND", "6.8k 1%"), R(f"IP{br}_R3", "GND", "3.3k 1%"),
-                 C(n, "10n", dnp=True),
-                 TP(n),
+                 R(r1, n, "GND", "10k 1%"),
+                 HDR2(j, [n, f"IP{br}_R2", n, f"IP{br}_R3"], f"RIPROPI {br}", H2x2),
+                 R(r2, f"IP{br}_R2", "GND", "6.8k 1%"), R(r3, f"IP{br}_R3", "GND", "3.3k 1%"),
+                 C(c, n, "10n", dnp=True),
+                 TP(tp, n),
              ])
 sh.block("VREF: jumper selects trimmer, filtered MCU PWM, or VM", [
-    Part(ref("RV"), "Device:R_Potentiometer_Trim", "10k",
+    Part("RV1", "Device:R_Potentiometer_Trim", "10k",
          "Potentiometer_SMD:Potentiometer_Bourns_3314J_Vertical",
          {1: "VM", 2: "VREF_TRIM", 3: "GND"}),
-    R("VREF_PWM", "VREF_PWM_RC", "10k"), C("VREF_PWM_RC", "100n"),
-    HDR2(["VREF_TRIM", "VREF", "VREF_PWM_RC", "VREF", "VM", "VREF"], "VREF select", H2x3),
-    R("VREF", "GND", "100k"), C("VREF", "100n"),
-    TP("VREF"),
+    R("R27", "VREF_PWM", "VREF_PWM_RC", "10k"), C("C28", "VREF_PWM_RC", "100n"),
+    HDR2("J16", ["VREF_TRIM", "VREF", "VREF_PWM_RC", "VREF", "VM", "VREF"], "VREF select", H2x3),
+    R("R28", "VREF", "GND", "100k"), C("C29", "VREF", "100n"),
+    TP("TP15", "VREF"),
 ])
 sh.block("Camera connectors", [
-    XH("AOUT1", "AOUT2", "Motor"), TP("AOUT1"), TP("AOUT2"),
-    XH("BOUT1", "BOUT2", "Solenoid"),
-    XH("FILM_IN", "GND", "Film sensor"),
-    R("FILM_IN", "VMCU", "10k"), R("FILM_IN", "FILM", "1k"), C("FILM", "10n", dnp=True),
-    TP("FILM"),
-    XH("FLASH", "GND", "Flash trigger"), TP("FLASH"),
+    XH("J17", "AOUT1", "AOUT2", "Motor"), TP("TP16", "AOUT1"), TP("TP17", "AOUT2"),
+    XH("J18", "BOUT1", "BOUT2", "Solenoid"),
+    XH("J19", "FILM_IN", "GND", "Film sensor"),
+    R("R29", "FILM_IN", "VMCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
+    TP("TP18", "FILM"),
+    XH("J20", "FLASH", "GND", "Flash trigger"), TP("TP19", "FLASH"),
 ])
 sh.block("Terminal back-EMF dividers (may be left unpopulated)", [
-    R("AOUT1", "BEMF1", "22k"), R("BEMF1", "GND", "10k"), C("BEMF1", "10n"),
-    Part(ref("D"), "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323",
+    R("R31", "AOUT1", "BEMF1", "22k"), R("R32", "BEMF1", "GND", "10k"), C("C31", "BEMF1", "10n"),
+    Part("D1", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323",
          {1: "VMCU", 2: "BEMF1"}),
-    R("AOUT2", "BEMF2", "22k"), R("BEMF2", "GND", "10k"), C("BEMF2", "10n"),
-    Part(ref("D"), "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323",
+    R("R33", "AOUT2", "BEMF2", "22k"), R("R34", "BEMF2", "GND", "10k"), C("C32", "BEMF2", "10n"),
+    Part("D2", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323",
          {1: "VMCU", 2: "BEMF2"}),
-    TP("BEMF1"), TP("BEMF2"),
+    TP("TP20", "BEMF1"), TP("TP21", "BEMF2"),
 ])
 sheets.append(sh)
 
@@ -222,7 +211,7 @@ sheets.append(sh)
 # --------------------------------------------------------------------------
 sh = Sheet("mcu", "ATmega328P", lib)
 sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
-    Part(ref("U"), "MCU_Microchip_ATmega:ATmega328P-A", "ATmega328P-AU",
+    Part("U8", "MCU_Microchip_ATmega:ATmega328P-A", "ATmega328P-AU",
          "Package_QFP:TQFP-32_7x7mm_P0.8mm",
          {"VCC": "VMCU", "AVCC": "VMCU", "GND": "GND", "AREF": "AREF",
           "XTAL1/PB6": "XTAL1", "XTAL2/PB7": "XTAL2",
@@ -232,17 +221,17 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
           "PB5": "SCK", "PC0": "IPROPI_A", "PC1": "IPROPI_B", "PC2": "VBAT_ADC",
           "PC3": "VM_ADC", "PC4": "SPARE_PC4", "PC5": "SPARE_PC5",
           "~{RESET}/PC6": "RESET", "ADC6": "BEMF1", "ADC7": "BEMF2"}),
-    C("VMCU", "100n"), C("VMCU", "100n"), C("VMCU", "100n"), C("VMCU", "10u"),
-    C("AREF", "100n"),
-    Part(ref("Y"), "Device:Crystal_GND24", "8MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    C("C33", "VMCU", "100n"), C("C34", "VMCU", "100n"), C("C35", "VMCU", "100n"), C("C36", "VMCU", "10u"),
+    C("C37", "AREF", "100n"),
+    Part("Y1", "Device:Crystal_GND24", "8MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
          {1: "XTAL1", 3: "XTAL2", 2: "GND", 4: "GND"}),
-    C("XTAL1", "15p"), C("XTAL2", "15p"),
-    R("RESET", "VMCU", "10k"),
+    C("C38", "XTAL1", "15p"), C("C39", "XTAL2", "15p"),
+    R("R35", "RESET", "VMCU", "10k"),
 ])
 sh.block("ISP header (programmer must not drive 5 V), dividers, test points", [
-    HDR2(["MISO", "VMCU", "SCK", "MOSI", "RESET", "GND"], "ISP", H2x3),
-    R("VBAT", "VBAT_ADC", "100k 1%"), R("VBAT_ADC", "GND", "27k 1%"), C("VBAT_ADC", "100n"),
-    TP("TRIG", "TRIG marker"), TP("SPARE_PC4"), TP("SPARE_PC5"), TP("GND"),
+    HDR2("J21", ["MISO", "VMCU", "SCK", "MOSI", "RESET", "GND"], "ISP", H2x3),
+    R("R36", "VBAT", "VBAT_ADC", "100k 1%"), R("R37", "VBAT_ADC", "GND", "27k 1%"), C("C40", "VBAT_ADC", "100n"),
+    TP("TP22", "TRIG", "TRIG marker"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP25", "GND"),
 ])
 sheets.append(sh)
 
@@ -251,33 +240,33 @@ sheets.append(sh)
 # --------------------------------------------------------------------------
 sh = Sheet("fixture", "Fixture (RP2040-Zero)", lib)
 sh.block("RP2040-Zero on 2x 1x9 female headers. 3.3 V logic: series resistors to the DUT.", [
-    Part(ref("A"), "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket",
+    Part("A1", "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket",
          {"5V": "5V_USB", "GND": "GND", "3V3": "3V3_FIX", "GP29": "FIX_SPARE",
           "GP28": "I_BAT_ADC", "GP27": "FIX_VM_ADC", "GP26": "FIX_VBAT_ADC",
           "GP15": "RLYG5", "GP14": "RLYG4", "GP0": "FIX_TX", "GP1": "FIX_RX",
           "GP2": "FIX_SCK", "GP3": "FIX_MOSI", "GP4": "FIX_MISO", "GP5": "FIX_RST",
           "GP6": "RLYG1", "GP7": "RLYG2", "GP8": "RLYG3"}),
-    C("5V_USB", "10u"), C("3V3_FIX", "100n"),
-    R("FIX_TX", "DUT_RXD", "4.7k"), R("DUT_TXD", "FIX_RX", "4.7k"),
-    R("FIX_SCK", "SCK", "1k"), R("FIX_MOSI", "MOSI", "1k"), R("MISO", "FIX_MISO", "4.7k"),
-    Part(ref("Q"), "Transistor_FET:BSS138", "BSS138", SOT23,
+    C("C41", "5V_USB", "10u"), C("C42", "3V3_FIX", "100n"),
+    R("R38", "FIX_TX", "DUT_RXD", "4.7k"), R("R39", "DUT_TXD", "FIX_RX", "4.7k"),
+    R("R40", "FIX_SCK", "SCK", "1k"), R("R41", "FIX_MOSI", "MOSI", "1k"), R("R42", "MISO", "FIX_MISO", "4.7k"),
+    Part("Q1", "Transistor_FET:BSS138", "BSS138", SOT23,
          {1: "FIX_RST", 2: "GND", 3: "RESET"}),
-    R("FIX_RST", "GND", "100k"),
-    TP("FIX_SPARE"), TP("GND"),
+    R("R43", "FIX_RST", "GND", "100k"),
+    TP("TP26", "FIX_SPARE"), TP("TP27", "GND"),
 ])
 sh.block("Relay coil drivers (coils from the module's 5V pin; flyback diodes and "
          "input pull-downs inside the ULN2003LV)", [
-    Part(ref("U"), "Transistor_Array:ULN2003A", "ULN2003LV",
+    Part("U9", "Transistor_Array:ULN2003A", "ULN2003LV",
          "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
          {**{i: f"RLYG{i}" for i in range(1, 6)}, 8: "GND", 9: "5V_USB",
           **{17 - i: f"RLY{i}_N" for i in range(1, 6)}}),
-    C("5V_USB", "100n"),
+    C("C43", "5V_USB", "100n"),
 ])
 sh.block("VBAT / VM cross-check dividers (max 2.9 V at 4.2 V)", [
-    R("VBAT", "FIX_VBAT_ADC", "100k 1%"), R("FIX_VBAT_ADC", "GND", "220k 1%"),
-    C("FIX_VBAT_ADC", "100n"),
-    R("VM", "FIX_VM_ADC", "100k 1%"), R("FIX_VM_ADC", "GND", "220k 1%"),
-    C("FIX_VM_ADC", "100n"),
+    R("R44", "VBAT", "FIX_VBAT_ADC", "100k 1%"), R("R45", "FIX_VBAT_ADC", "GND", "220k 1%"),
+    C("C44", "FIX_VBAT_ADC", "100n"),
+    R("R46", "VM", "FIX_VM_ADC", "100k 1%"), R("R47", "FIX_VM_ADC", "GND", "220k 1%"),
+    C("C45", "FIX_VM_ADC", "100n"),
 ])
 sheets.append(sh)
 
@@ -287,4 +276,5 @@ NOTES = [
 ]
 
 build(PRJ, sheets, lib, "drive_test", NOTES)
-print("parts:", {k: v for k, v in _count.items()})
+parts = [p for sh in sheets for _, ps in sh.blocks for p in ps if not p.ref.startswith("#")]
+print("parts:", len(parts))
