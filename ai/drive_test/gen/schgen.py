@@ -6,6 +6,7 @@ the drawing is a readable netlist. Unconnected pins get no-connect flags.
 import copy
 import os
 import uuid
+import zlib
 
 from sexp import Str, dump, find, find1, parse
 
@@ -15,15 +16,23 @@ PROJECT = "drive_test"
 
 
 _NS = uuid.UUID("6f1c2a4e-9a53-4d2b-8e3c-0d7a5b1e2f10")
-_seq = [0]
 
 
-def uid(seed=None):
-    """Deterministic UUIDs, so regenerating keeps the schematic-PCB links."""
-    if seed is None:
-        _seq[0] += 1
-        seed = f"#{_seq[0]}"
+def uid(seed):
+    """UUID derived from a name (sheet, reference, pin), so an edit to one
+    part only changes that part's lines and the schematic-PCB links hold."""
     return str(uuid.uuid5(_NS, seed))
+
+
+_numbers = {}
+
+
+def stable_number(key):
+    """Reference number for power symbols and flags, derived from key."""
+    n = zlib.crc32(key.encode()) % 100000
+    if _numbers.setdefault(n, key) != key:
+        raise ValueError(f"reference number clash: {key} / {_numbers[n]}")
+    return f"{n:05d}"
 
 
 def snap(v):
@@ -209,7 +218,7 @@ class Sheet:
         y = 25.4
         x_max = 400
         for title, parts in self.blocks:
-            items.append(text_item(title, 15.24, y, 2.0))
+            items.append(text_item(title, 15.24, y, 2.0, f"{self.name}/text/{title}"))
             y += 7.62
             x = 20.32
             row_b = 0
@@ -277,28 +286,22 @@ class Sheet:
             if net is None:
                 if p["type"] in ("no_connect",) or p["hidden"]:
                     continue
-                out.append(["no_connect", ["at", ex, ey], ["uuid", Str(uid())]])
+                out.append(["no_connect", ["at", ex, ey],
+                            ["uuid", Str(uid(f"{self.name}/{part.ref}/{p['number']}/nc"))]])
                 done.add((ex, ey))
                 continue
             done.add((ex, ey))
             a = p["angle"]
             if net == "GND":
                 r = {0: 270, 180: 90, 270: 180, 90: 0}[a]
-                out += self._place(Part(f"#PWR{next_pwr()}", "power:GND", "GND"),
+                key = f"{self.name}/{part.ref}/{p['number']}"
+                out += self._place(Part(f"#PWR{stable_number(key)}", "power:GND", "GND"),
                                    ex, ey, path, lib_ids)
                 out[-1][2] = ["at", ex, ey, r]
                 continue
             la = {0: 180, 180: 0, 270: 90, 90: 270}[a]
-            out.append(glabel(net, ex, ey, la))
+            out.append(glabel(net, ex, ey, la, f"{self.name}/{part.ref}/{p['number']}"))
         return out
-
-
-_pwr = [0]
-
-
-def next_pwr():
-    _pwr[0] += 1
-    return f"{_pwr[0]:03d}"
 
 
 def font(size=1.27):
@@ -314,18 +317,18 @@ def prop(name, value, at, just, hide):
     return ["property", Str(name), Str(value), ["at", round(at[0], 2), round(at[1], 2), 0], eff]
 
 
-def glabel(net, x, y, angle):
+def glabel(net, x, y, angle, key):
     just = "right" if angle in (180, 270) else "left"
     return ["global_label", Str(net), ["shape", "passive"], ["at", x, y, angle],
             ["fields_autoplaced", "yes"],
-            ["effects", font(), ["justify", just]], ["uuid", Str(uid())],
+            ["effects", font(), ["justify", just]], ["uuid", Str(uid(f"{key}/label"))],
             ["property", Str("Intersheetrefs"), Str("${INTERSHEET_REFS}"), ["at", x, y, 0],
              ["effects", font(), ["hide", "yes"]]]]
 
 
-def text_item(s, x, y, size):
+def text_item(s, x, y, size, key):
     return ["text", Str(s), ["exclude_from_sim", "no"], ["at", x, y, 0],
-            ["effects", font(size), ["justify", "left", "bottom"]], ["uuid", Str(uid())]]
+            ["effects", font(size), ["justify", "left", "bottom"]], ["uuid", Str(uid(key))]]
 
 
 def write_sheet(path, sheet_uuid, items, lib, lib_ids, paper, title):
@@ -340,6 +343,10 @@ def write_sheet(path, sheet_uuid, items, lib, lib_ids, paper, title):
 
 
 def build(outdir, sheets, lib, root_title, notes=()):
+    refs = [p.ref for sh in sheets for _, ps in sh.blocks for p in ps]
+    dup = sorted({r for r in refs if refs.count(r) > 1})
+    if dup:
+        raise ValueError(f"duplicate references: {dup}")
     root_uuid = uid("root")
     root_items = []
     for i, sh in enumerate(sheets):
@@ -361,7 +368,7 @@ def build(outdir, sheets, lib, root_title, notes=()):
                             ["path", Str(f"/{root_uuid}"), ["page", Str(str(i + 2))]]]]])
     ny = 140
     for n in notes:
-        root_items.append(text_item(n, 25.4, ny, 1.27))
+        root_items.append(text_item(n, 25.4, ny, 1.27, f"root/text/{n}"))
         ny += 4.5
     tree = ["kicad_sch", ["version", 20260306], ["generator", Str("eeschema")],
             ["generator_version", Str("10.0")], ["uuid", Str(root_uuid)],
