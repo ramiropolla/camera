@@ -139,16 +139,30 @@ sh.block("MCP1727 LDO, 3.0 V fixed", [
     TP("TP10", "SRC_MCP"),
 ])
 relay_parts = []
-for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT"], 1):
+for i, (src, bypass) in enumerate([("SRC_TPS", "J9"), ("SRC_AP61", "J10"), ("SRC_AP73", "J11"),
+                                   ("SRC_MCP", "J12"), ("VBAT", "J13"), ("SRC_802", "J24")], 1):
     relay_parts += [
         Part(f"K{i}", "drive_test:HK4100F", "HK4100F-DC5V-SHG",
              "Relay_THT:Relay_SPDT_HJR-4102",
              {"COM": src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
-        HDR(f"J{8 + i}", [src, "VM"], "bypass", H1x2),
+        HDR(bypass, [src, "VM"], "bypass", H1x2),
     ]
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
-         "direct). Bypass jumpers for manual mode. Relay NO/NC pins unverified.",
+         "direct, K6 TPS63802). Bypass jumpers for manual mode. Relay NO/NC pins unverified.",
          relay_parts + [PWRFLAG("VM")])
+sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
+    Part("U10", "drive_test:TPS63802", "TPS63802DLA",
+         "drive_test:TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
+         {"VIN": "VBAT", "EN": "EN_802", "MODE": "MODE_802", "L1": "LX1_802",
+          "L2": "LX2_802", "VOUT": "SRC_802", "FB": "FB_802", "AGND": "GND", "GND": "GND"}),
+    Part("L3", "Device:L", "0.47u XFL4020-471", L4020, {1: "LX1_802", 2: "LX2_802"}),
+    C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
+    R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
+    HDR("J22", ["VBAT", "EN_802", "GND"], "EN on/off", H1x3), R("R50", "EN_802", "GND", "1M"),
+    HDR("J23", ["VBAT", "MODE_802", "GND"], "FPWM/PSAVE", H1x3),
+    R("R51", "MODE_802", "GND", "1M"),
+    TP("TP28", "SRC_802"),
+])
 sheets.append(sh)
 
 # --------------------------------------------------------------------------
@@ -241,7 +255,7 @@ sheets.append(sh)
 sh = Sheet("fixture", "Fixture (RP2040-Zero)", lib)
 sh.block("RP2040-Zero on 2x 1x9 female headers. 3.3 V logic: series resistors to the DUT.", [
     Part("A1", "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket",
-         {"5V": "5V_USB", "GND": "GND", "3V3": "3V3_FIX", "GP29": "FIX_SPARE",
+         {"5V": "5V_USB", "GND": "GND", "3V3": "3V3_FIX", "GP29": "RLYG6",
           "GP28": "I_BAT_ADC", "GP27": "FIX_VM_ADC", "GP26": "FIX_VBAT_ADC",
           "GP15": "RLYG5", "GP14": "RLYG4", "GP0": "FIX_TX", "GP1": "FIX_RX",
           "GP2": "FIX_SCK", "GP3": "FIX_MOSI", "GP4": "FIX_MISO", "GP5": "FIX_RST",
@@ -252,14 +266,14 @@ sh.block("RP2040-Zero on 2x 1x9 female headers. 3.3 V logic: series resistors to
     Part("Q1", "Transistor_FET:BSS138", "BSS138", SOT23,
          {1: "FIX_RST", 2: "GND", 3: "RESET"}),
     R("R43", "FIX_RST", "GND", "100k"),
-    TP("TP26", "FIX_SPARE"), TP("TP27", "GND"),
+    TP("TP27", "GND"),
 ])
 sh.block("Relay coil drivers (coils from the module's 5V pin; flyback diodes and "
          "input pull-downs inside the ULN2003LV)", [
     Part("U9", "Transistor_Array:ULN2003A", "ULN2003LV",
          "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
-         {**{i: f"RLYG{i}" for i in range(1, 6)}, 8: "GND", 9: "5V_USB",
-          **{17 - i: f"RLY{i}_N" for i in range(1, 6)}}),
+         {**{i: f"RLYG{i}" for i in range(1, 7)}, 8: "GND", 9: "5V_USB",
+          **{17 - i: f"RLY{i}_N" for i in range(1, 7)}}),
     C("C43", "5V_USB", "100n"),
 ])
 sh.block("VBAT / VM cross-check dividers (max 2.9 V at 4.2 V)", [

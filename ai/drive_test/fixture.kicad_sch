@@ -2015,7 +2015,7 @@
 			)
 		)
 	)
-	(global_label "FIX_SPARE"
+	(global_label "RLYG6"
 		(shape passive)
 		(at 35.56 49.53 180)
 		(fields_autoplaced yes)
@@ -3432,8 +3432,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "77815f04-4273-545d-abf4-72904f51184a")
-		(property "Reference" "TP26"
+		(uuid "863d6e9d-10dd-583f-8344-1d3e76c1c25f")
+		(property "Reference" "TP27"
 			(at 229.87 31.75 0)
 			(effects
 				(font
@@ -3442,7 +3442,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "FIX_SPARE"
+		(property "Value" "GND"
 			(at 229.87 34.29 0)
 			(effects
 				(font
@@ -3470,84 +3470,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1d15340-2398-53f1-aae3-0a30cd8fd226")
-		)
-		(instances
-			(project "drive_test"
-				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/66c1d508-a467-53ad-b4e9-810a81558b85"
-					(reference "TP26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "FIX_SPARE"
-		(shape passive)
-		(at 227.33 33.02 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fdfee79a-af7c-5519-81f7-2f0d92c3e86e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 227.33 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 246.38 33.02 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "863d6e9d-10dd-583f-8344-1d3e76c1c25f")
-		(property "Reference" "TP27"
-			(at 248.92 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 248.92 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 246.38 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 246.38 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
 			(uuid "5200ddc0-e42d-5468-adb5-c5758f148722")
 		)
 		(instances
@@ -3561,7 +3483,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 246.38 33.02 0)
+		(at 227.33 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3569,7 +3491,7 @@
 		(dnp no)
 		(uuid "5e88ee52-5872-5173-bdd4-20c1a1e7eddf")
 		(property "Reference" "#PWR69010"
-			(at 246.38 29.21 0)
+			(at 227.33 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3579,7 +3501,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 246.38 31.75 0)
+			(at 227.33 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3589,7 +3511,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 246.38 33.02 0)
+			(at 227.33 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3598,7 +3520,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 246.38 33.02 0)
+			(at 227.33 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3836,9 +3758,26 @@
 			)
 		)
 	)
-	(no_connect
-		(at 27.94 109.22)
-		(uuid "dcf3176a-0bd6-5303-b4d5-2cb4d58cc512")
+	(global_label "RLYG6"
+		(shape passive)
+		(at 27.94 109.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4494880f-3f5c-5828-88ce-8caf4c015814")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 27.94 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(no_connect
 		(at 27.94 111.76)
@@ -3928,9 +3867,26 @@
 		(at 48.26 111.76)
 		(uuid "24603b41-adcc-500b-84a0-71d306a74d1c")
 	)
-	(no_connect
-		(at 48.26 109.22)
-		(uuid "82501d0e-47a8-5755-a7ab-d3bb61253fe8")
+	(global_label "RLY6_N"
+		(shape passive)
+		(at 48.26 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "95ff7eab-db6b-59a2-89e7-f89b7b1aa4fa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 48.26 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(global_label "RLY5_N"
 		(shape passive)
