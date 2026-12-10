@@ -4,6 +4,8 @@ placement, outline, rules and ground pours. Routing is done afterwards.
 
 Usage: make_pcb.py <netlist.net> <out.kicad_pcb>
 """
+import copy
+import json
 import os
 import sys
 
@@ -107,6 +109,27 @@ NET_CLASSES = {
     "Supply": (0.4, ["VMCU", "V3V0_MCU", "5V_USB", "3V3_FIX"] +
                [f"RLY{i}_N" for i in range(1, 6)]),
 }
+
+
+def write_netclasses(pro):
+    """Store NET_CLASSES in the project file, where KiCad keeps net classes."""
+    with open(pro) as f:
+        d = json.load(f)
+    ns = d["net_settings"]
+    base = next(c for c in ns["classes"] if c["name"] == "Default")
+    classes = [base]
+    patterns = []
+    for i, (cname, (width, nets)) in enumerate(NET_CLASSES.items()):
+        c = copy.deepcopy(base)
+        c.update(name=cname, track_width=width, clearance=0.15, via_diameter=0.8,
+                 via_drill=0.4, priority=i)
+        classes.append(c)
+        patterns += [{"netclass": cname, "pattern": n} for n in nets]
+    ns["classes"] = classes
+    ns["netclass_patterns"] = patterns
+    with open(pro, "w") as f:
+        json.dump(d, f, indent=2)
+        f.write("\n")
 
 
 def load_netlist(path):
@@ -363,6 +386,7 @@ def main(netfile, out):
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         z.SetThermalReliefGap(mm(0.3))
         z.SetThermalReliefSpokeWidth(mm(0.5))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         poly = z.Outline()
         poly.NewOutline()
         for x, y in ((0.3, 0.3), (BW - 0.3, 0.3), (BW - 0.3, BH - 0.3), (0.3, BH - 0.3)):
@@ -377,6 +401,7 @@ def main(netfile, out):
 
     place_refs(board, fps)
     board.Save(out)
+    write_netclasses(os.path.splitext(out)[0] + ".kicad_pro")
 
 
 if __name__ == "__main__":
