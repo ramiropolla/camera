@@ -182,6 +182,8 @@ def pack(fps, region, refs, gap=0.3):
 
 
 def main(netfile, out):
+    # Deterministic UUIDs, so regenerating gives identical files.
+    pcbnew.KIID.SeedGenerator(1)
     comps, pins = load_netlist(netfile)
     board = pcbnew.CreateEmptyBoard()
     ds = board.GetDesignSettings()

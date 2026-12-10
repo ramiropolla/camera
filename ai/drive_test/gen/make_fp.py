@@ -5,8 +5,14 @@ import sys
 import uuid
 
 
+_NS = uuid.UUID("3b8e5f0c-27d4-4c61-9a0e-6d2f4b7c1a95")
+_seq = [0]
+
+
 def u():
-    return str(uuid.uuid4())
+    """Deterministic UUIDs, so regenerating gives identical files."""
+    _seq[0] += 1
+    return str(uuid.uuid5(_NS, f"#{_seq[0]}"))
 
 
 def line(layer, x1, y1, x2, y2, w):
