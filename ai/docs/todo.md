@@ -8,11 +8,11 @@ charges the user ~€25 per order.
 
 - **Mouser** (free EU shipping over ~€50, duties included): DRV8411APWPR,
   TPS63020DSJR, ATmega328P-AU, MCP1727-3002E/SN and MCP1727 adjustable,
-  AP61300, AP7362 adjustable, a 3.0 V LDO for the MCU supply option,
+  AP61300, AP7362 adjustable, TPS63802DLAR + Coilcraft XFL4020-471ME, a 3.0 V LDO for the MCU supply option,
   INA181A2 + shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
   headers for the RP2040-Zero, 8 MHz crystal, ULN2003LVDR (relay
   drivers), passives.
-- **Relays:** HK4100F 5 V, 5 needed, from tinytronics.nl.
+- **Relays:** HK4100F 5 V, 6 needed, from tinytronics.nl.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
   pigtail's polarity with a multimeter before soldering (no reverse
   protection on board).

@@ -108,3 +108,9 @@ Newest first. Each entry: what was decided, why, and what is still open.
 - **drive_test board: 4 layers, routed by hand** (2026-12-10). In1 GND plane,
   In2 VBAT plane. On 2 layers Freerouting split the ground into islands and
   could not route around the DRV8411A; the user routes manually.
+- **Sixth VM source: TPS63802** (2026-12-10). 2 A buck-boost in a 2 × 3 mm
+  package without exposed pad: the likely regulator for the final AA-slot
+  board if buck-boost wins, so the test board tests it directly.
+- **Schematic as code** (2026-12-10). `design.py` stays the source of the
+  schematic, with literal references and name-derived UUIDs so edits give
+  small diffs; the board becomes a hand-edited file once routing starts.
