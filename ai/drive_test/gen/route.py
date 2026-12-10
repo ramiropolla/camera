@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Hand-route the critical copper of drive_test.kicad_pcb: switcher loops,
-exposed-pad GND vias. Coordinates are local board mm (see make_pcb.py).
+exposed-pad GND vias, plane vias at the switcher and bridge capacitors.
+Coordinates are local board mm (see make_pcb.py).
 
 Usage: route.py <in.kicad_pcb> <out.kicad_pcb>
 """
+import math
 import os
 import sys
 
@@ -73,8 +75,89 @@ VIAS = [
 
 # Pads of these parts join the pours solidly (switcher and bridge currents;
 # U8 GND pins are too narrow for two thermal spokes).
+# Pads that get their own via to the In1 GND / In2 VBAT plane, placed just
+# outside the pad on the side away from the IC: (ref, pad, IC).
+PLANE_VIAS = [
+    *[(c, "2", "U3") for c in ("C5", "C6", "C7", "C8", "C9", "C10")],
+    *[(r, "2", "U3") for r in ("R6", "R7", "R8")],
+    ("C6", "1", "U3"), ("C7", "1", "U3"),
+    *[(c, "2", "U4") for c in ("C11", "C12", "C13", "C14", "C15")],
+    *[(r, "2", "U4") for r in ("R10", "R11", "R13")],
+    ("C11", "1", "U4"),
+    *[(c, "2", "U7") for c in ("C22", "C23", "C24")],
+]
+VIA_D = 0.6
+VIA_DRILL = 0.3
+CLEARANCE = 0.2
+HOLE_CLEARANCE = 0.25
+
 SOLID = ["U3", "C5", "C6", "C7", "C8", "C9", "C10", "U4", "C11", "C12", "C13",
          "C14", "C15", "U7", "C22", "C23", "C24", "U8"]
+
+
+def copper_items(board):
+    items = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    return items + list(board.GetTracks())
+
+
+def via_fits(v, items):
+    pos = v.GetPosition()
+    for layer in (F, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+        sh = v.GetEffectiveShape(layer)
+        for it in items:
+            if it.IsOnLayer(layer) and it.GetNetCode() != v.GetNetCode() and \
+                    sh.Collide(it.GetEffectiveShape(layer), mm(CLEARANCE)):
+                return False
+    for it in items:
+        if it.GetClass() == "PCB_VIA" or (it.GetClass() == "PAD" and it.HasHole()):
+            gap = math.dist((pos.x, pos.y), (it.GetPosition().x, it.GetPosition().y))
+            r = (it.GetDrillValue() if it.GetClass() == "PCB_VIA"
+                 else it.GetDrillSize().x) / 2
+            if gap < r + mm(VIA_DRILL / 2 + HOLE_CLEARANCE):
+                return False
+    return True
+
+
+def plane_via(board, items, ref, num, ic):
+    """Via just outside a pad, preferring the side away from the IC."""
+    pad = next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num)
+    c = pad.GetPosition()
+    o = board.FindFootprintByReference(ic).GetPosition()
+    away = math.atan2(c.y - o.y, c.x - o.x)
+    half = pad.GetSize(F)
+    rot = math.radians(pad.GetOrientation().AsDegrees())
+    angles = sorted((2 * math.pi * k / 16 for k in range(16)),
+                    key=lambda a: abs(math.remainder(a - away, 2 * math.pi)))
+    for a in angles:
+        # Distance from the pad centre to its edge along a, plus the via radius.
+        la = a + rot
+        edge = min(half.x / 2 / max(abs(math.cos(la)), 1e-6),
+                   half.y / 2 / max(abs(math.sin(la)), 1e-6))
+        for extra in (0.05, 0.3, 0.6):
+            r = edge + mm(VIA_D / 2 + extra)
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(int(c.x + r * math.cos(a)), int(c.y + r * math.sin(a))))
+            v.SetWidth(mm(VIA_D))
+            v.SetDrill(mm(VIA_DRILL))
+            v.SetNet(pad.GetNet())
+            if not via_fits(v, items):
+                continue
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(c)
+            t.SetEnd(v.GetPosition())
+            t.SetWidth(mm(0.5))
+            t.SetLayer(F)
+            t.SetNet(pad.GetNet())
+            tsh = t.GetEffectiveShape(F)
+            if any(it.IsOnLayer(F) and it.GetNetCode() != t.GetNetCode() and
+                   tsh.Collide(it.GetEffectiveShape(F), mm(CLEARANCE)) for it in items):
+                continue
+            for item in (v, t):
+                item.SetLocked(True)
+                board.Add(item)
+                items.append(item)
+            return
+    print(f"no plane via for {ref} pad {num}")
 
 
 def main(src, out):
@@ -102,6 +185,10 @@ def main(src, out):
         v.SetNet(nets[net])
         v.SetLocked(True)
         board.Add(v)
+
+    items = copper_items(board)
+    for ref, num, ic in PLANE_VIAS:
+        plane_via(board, items, ref, num, ic)
 
     for ref in SOLID:
         board.FindFootprintByReference(ref).SetLocalZoneConnection(
