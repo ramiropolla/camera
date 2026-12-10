@@ -103,11 +103,11 @@ sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     C("C5", "VBAT", "10u"), C("C6", "VBAT", "10u"), C("C7", "VBAT", "100n"),
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
-    HDR("J4", ["VBAT", "EN_TPS", "GND"], "EN on/off", H1x3), R("R7", "EN_TPS", "GND", "1M"),
+    HDR("J4", ["ENF_TPS", "EN_TPS", "VBAT"], "EN fix/on", H1x3), R("R7", "EN_TPS", "GND", "1M"),
     HDR("J5", ["VBAT", "PS_TPS", "GND"], "FPWM/PSAVE", H1x3), R("R8", "PS_TPS", "GND", "1M"),
     TP("TP7", "SRC_TPS"),
 ])
-sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM", [
+sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM switched by the fixture", [
     Part("U4", "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
          {"VIN": "VBAT", "EN": "EN_AP61", "SW": "LX_AP61", "OUT": "SRC_AP61",
           "FB": "FB_AP61", "GND": "GND"}),
@@ -117,7 +117,7 @@ sh.block("AP61300 buck, 3.0 V. EN: jumper 1-2 = PFM, 2-3 = forced PWM", [
     C("C15", "SRC_AP61", "100u", fp=C1206),
     R("R9", "SRC_AP61", "FB_AP61", "200k 1%"), R("R10", "FB_AP61", "GND", "49.9k 1%"),
     HDR("J6", ["VBAT", "EN_AP61", "EN_AP61_DIV"], "PFM/FPWM", H1x3), R("R11", "EN_AP61", "GND", "1M"),
-    R("R12", "VBAT", "EN_AP61_DIV", "100k"), R("R13", "EN_AP61_DIV", "GND", "200k"),
+    R("R12", "FIX_EN_AP61", "EN_AP61_DIV", "100k"), R("R13", "EN_AP61_DIV", "GND", "200k"),
     TP("TP8", "SRC_AP61"),
 ])
 sh.block("AP7362 LDO, 3.04 V", [
@@ -127,7 +127,7 @@ sh.block("AP7362 LDO, 3.04 V", [
           "GND": "GND", "EP": "GND"}),
     C("C16", "VBAT", "10u"), C("C17", "SRC_AP73", "10u"), C("C18", "SRC_AP73", "22u"),
     R("R14", "SRC_AP73", "FB_AP73", "40.2k 1%"), R("R15", "FB_AP73", "GND", "10k 1%"),
-    HDR("J7", ["VBAT", "EN_AP73"], "EN", H1x2), R("R16", "EN_AP73", "GND", "1M"),
+    HDR("J7", ["ENF_AP73", "EN_AP73", "VBAT"], "EN fix/on", H1x3), R("R16", "EN_AP73", "GND", "1M"),
     TP("TP9", "SRC_AP73"),
 ])
 sh.block("MCP1727 LDO, 3.0 V fixed", [
@@ -135,7 +135,7 @@ sh.block("MCP1727 LDO, 3.0 V fixed", [
          "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
          {1: "VBAT", 3: "EN_MCP", 4: "GND", 7: "SRC_MCP", 8: "SRC_MCP"}),
     C("C19", "VBAT", "10u"), C("C20", "SRC_MCP", "10u"), C("C21", "SRC_MCP", "22u"),
-    HDR("J8", ["VBAT", "EN_MCP"], "EN", H1x2), R("R17", "EN_MCP", "GND", "1M"),
+    HDR("J8", ["ENF_MCP", "EN_MCP", "VBAT"], "EN fix/on", H1x3), R("R17", "EN_MCP", "GND", "1M"),
     TP("TP10", "SRC_MCP"),
 ])
 relay_parts = []
@@ -158,7 +158,7 @@ sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     Part("L3", "Device:L", "0.47u XFL4020-471", L4020, {1: "LX1_802", 2: "LX2_802"}),
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
-    HDR("J22", ["VBAT", "EN_802", "GND"], "EN on/off", H1x3), R("R50", "EN_802", "GND", "1M"),
+    HDR("J22", ["ENF_802", "EN_802", "VBAT"], "EN fix/on", H1x3), R("R50", "EN_802", "GND", "1M"),
     HDR("J23", ["VBAT", "MODE_802", "GND"], "FPWM/PSAVE", H1x3),
     R("R51", "MODE_802", "GND", "1M"),
     TP("TP28", "SRC_802"),
@@ -253,13 +253,15 @@ sheets.append(sh)
 # Fixture: RP2040-Zero
 # --------------------------------------------------------------------------
 sh = Sheet("fixture", "Fixture (RP2040-Zero)", lib)
-sh.block("RP2040-Zero on 2x 1x9 female headers. 3.3 V logic: series resistors to the DUT.", [
-    Part("A1", "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket",
+sh.block("RP2040-Zero on 1x9 + 1x9 + 1x5 female headers. 3.3 V logic: series resistors to the DUT.", [
+    Part("A1", "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket_BottomRow",
          {"5V": "5V_USB", "GND": "GND", "3V3": "3V3_FIX", "GP29": "RLYG6",
           "GP28": "I_BAT_ADC", "GP27": "FIX_VM_ADC", "GP26": "FIX_VBAT_ADC",
           "GP15": "RLYG5", "GP14": "RLYG4", "GP0": "FIX_TX", "GP1": "FIX_RX",
           "GP2": "FIX_SCK", "GP3": "FIX_MOSI", "GP4": "FIX_MISO", "GP5": "FIX_RST",
-          "GP6": "RLYG1", "GP7": "RLYG2", "GP8": "RLYG3"}),
+          "GP6": "RLYG1", "GP7": "RLYG2", "GP8": "RLYG3",
+          "GP9": "FIX_EN_TPS", "GP10": "FIX_EN_AP61", "GP11": "FIX_EN_AP73",
+          "GP12": "FIX_EN_MCP", "GP13": "FIX_EN_802"}),
     C("C41", "5V_USB", "10u"), C("C42", "3V3_FIX", "100n"),
     R("R38", "FIX_TX", "DUT_RXD", "4.7k"), R("R39", "DUT_TXD", "FIX_RX", "4.7k"),
     R("R40", "FIX_SCK", "SCK", "1k"), R("R41", "FIX_MOSI", "MOSI", "1k"), R("R42", "MISO", "FIX_MISO", "4.7k"),
@@ -281,6 +283,13 @@ sh.block("VBAT / VM cross-check dividers (max 2.9 V at 4.2 V)", [
     C("C44", "FIX_VBAT_ADC", "100n"),
     R("R46", "VM", "FIX_VM_ADC", "100k 1%"), R("R47", "FIX_VM_ADC", "GND", "220k 1%"),
     C("C45", "FIX_VM_ADC", "100n"),
+])
+sh.block("Converter enables to the EN jumpers (100k limits the current into EN clamps "
+         "while VBAT is absent; the AP61300 goes through its R12/R13 divider)", [
+    R("R52", "FIX_EN_TPS", "ENF_TPS", "100k"),
+    R("R53", "FIX_EN_AP73", "ENF_AP73", "100k"),
+    R("R54", "FIX_EN_MCP", "ENF_MCP", "100k"),
+    R("R55", "FIX_EN_802", "ENF_802", "100k"),
 ])
 sheets.append(sh)
 
