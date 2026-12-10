@@ -78,6 +78,8 @@ SOLID = ["U3", "C5", "C6", "C7", "C8", "C9", "C10", "U4", "C11", "C12", "C13",
 
 
 def main(src, out):
+    # Deterministic UUIDs, so regenerating gives identical files.
+    pcbnew.KIID.SeedGenerator(2)
     board = pcbnew.LoadBoard(src)
     nets = board.GetNetsByName()
 
