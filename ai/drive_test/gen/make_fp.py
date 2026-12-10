@@ -99,9 +99,33 @@ def rp2040_zero_socket():
                      "Waveshare RP2040-Zero on two 1x9 2.54 mm female headers", "through_hole", b)
 
 
+def tps63802_dla():
+    # TI DLA0010A (VSON-HR-10) land pattern, TPS63802 datasheet SLVSEU9D p. 36.
+    # Pins 1-5 down the left side, 6-10 up the right side, top view. Pin 8
+    # (GND) is a long pad reaching in under the body; no exposed pad.
+    b = text("Reference", "REF**", 0, -2.4, "F.SilkS")
+    b += text("Value", "TI_DLA_VSON-HR-10_2x3mm_P0.5mm", 0, 2.4, "F.Fab")
+    for i in range(5):
+        y = -1.0 + 0.5 * i
+        b += smd(i + 1, -0.9, y, 0.6, 0.25)
+        if i == 2:
+            b += smd(8, 0.55, y, 1.3, 0.25)
+        else:
+            b += smd(10 - i, 0.75, y, 0.9, 0.25)
+    b += rect("F.Fab", -1.0, -1.5, 1.0, 1.5, 0.1)
+    b += rect("F.CrtYd", -1.45, -1.7, 1.45, 1.7, 0.05)
+    b += line("F.SilkS", -1.1, -1.6, 1.1, -1.6, 0.12)
+    b += line("F.SilkS", -1.1, 1.6, 1.1, 1.6, 0.12)
+    b += line("F.SilkS", -1.35, -1.6, -1.35, -1.25, 0.12)
+    return footprint("TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
+                     "TI DLA VSON-HR-10 2x3 mm, 0.5 mm pitch, no EP (TPS63802)",
+                     "smd", b)
+
+
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
-                 ("RP2040-Zero_Socket", rp2040_zero_socket)):
+                 ("RP2040-Zero_Socket", rp2040_zero_socket),
+                 ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla)):
     with open(os.path.join(out, name + ".kicad_mod"), "w") as f:
         f.write(fn())

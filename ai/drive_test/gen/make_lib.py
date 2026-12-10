@@ -84,6 +84,15 @@ syms.append(symbol(
     datasheet="https://www.ti.com/lit/ds/symlink/tps63020.pdf"))
 
 syms.append(symbol(
+    "TPS63802", "U", "drive_test:TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
+    "Buck-boost converter, 2 A, 1.3-5.5 V in, adjustable, VSON-HR-10 DLA", 4,
+    left=[("VIN", 10, "power_in"), None, ("EN", 1, "input"), ("MODE", 2, "input")],
+    right=[("L1", 9, "passive"), ("L2", 7, "passive"), ("VOUT", 6, "power_out"),
+           ("FB", 4, "input"), ("PG", 5, "open_collector")],
+    bottom=[("AGND", 3, "power_in"), ("GND", 8, "power_in")],
+    datasheet="https://www.ti.com/lit/ds/symlink/tps63802.pdf"))
+
+syms.append(symbol(
     "AP61300", "U", "Package_TO_SOT_SMD:SOT-563",
     "3 A synchronous buck, 2.4-5.5 V in, adjustable, SOT-563", 3,
     left=[("VIN", 3, "power_in"), None, ("EN", 5, "input")],
