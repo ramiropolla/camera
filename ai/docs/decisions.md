@@ -105,3 +105,6 @@ Newest first. Each entry: what was decided, why, and what is still open.
 - **Solenoid drive.** Peak-and-hold (full current to pull in, then PWM or
   DRV8411A current regulation to hold) would cut most of the ~800 mA hold
   load in flash mode. Untested.
+- **drive_test board: 4 layers, routed by hand** (2026-12-10). In1 GND plane,
+  In2 VBAT plane. On 2 layers Freerouting split the ground into islands and
+  could not route around the DRV8411A; the user routes manually.
