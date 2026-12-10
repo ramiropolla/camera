@@ -2086,7 +2086,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Relay SPDT, 5 V coil (HK4100F-DC5V-SHG), pinout unverified"
+			(property "Description" "Relay SPDT, 5 V coil (HK4100F-DC5V-SHG), NO/NC unverified"
 				(at 0.00 -16.51 0)
 				(effects
 					(font
@@ -2155,7 +2155,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2173,7 +2173,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2191,7 +2191,7 @@
 							)
 						)
 					)
-					(number "12"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2209,7 +2209,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -9145,17 +9145,17 @@
 		(pin "8"
 			(uuid "aa1e19f8-4eef-57bd-b20c-8cc1df29b55e")
 		)
+		(pin "1"
+			(uuid "bc6a365a-7025-531e-b27b-7689e777f772")
+		)
+		(pin "12"
+			(uuid "fc2efca4-f268-56bf-8185-79f1ba7fd6bb")
+		)
 		(pin "6"
 			(uuid "e9adb3cc-158e-58f9-aeac-53cde639f713")
 		)
 		(pin "7"
 			(uuid "0d1a91d3-a3ab-569f-acc7-e8ddab21ff57")
-		)
-		(pin "12"
-			(uuid "fc2efca4-f268-56bf-8185-79f1ba7fd6bb")
-		)
-		(pin "1"
-			(uuid "bc6a365a-7025-531e-b27b-7689e777f772")
 		)
 		(instances
 			(project "drive_test"
@@ -9530,17 +9530,17 @@
 		(pin "8"
 			(uuid "692b6413-9bf9-5a63-82d8-7df6404db91d")
 		)
+		(pin "1"
+			(uuid "4f57f2b9-4a4c-58da-bfd5-e9bca16a9f20")
+		)
+		(pin "12"
+			(uuid "232fd346-7f10-5871-aefe-aef16f514c81")
+		)
 		(pin "6"
 			(uuid "efe36b17-6fb2-5daf-bf95-63bfd311b5ac")
 		)
 		(pin "7"
 			(uuid "8fb0acca-e0e5-5b28-817b-374a915e736c")
-		)
-		(pin "12"
-			(uuid "232fd346-7f10-5871-aefe-aef16f514c81")
-		)
-		(pin "1"
-			(uuid "4f57f2b9-4a4c-58da-bfd5-e9bca16a9f20")
 		)
 		(instances
 			(project "drive_test"
@@ -9915,17 +9915,17 @@
 		(pin "8"
 			(uuid "4cb1ad20-cc68-5827-a0c3-412ad9ba7aa8")
 		)
+		(pin "1"
+			(uuid "5a90d640-bdd6-5661-9ca9-662781946d3a")
+		)
+		(pin "12"
+			(uuid "cba63a0a-2993-5955-85e9-ed5a2a4e67b8")
+		)
 		(pin "6"
 			(uuid "d646ca4d-ce5e-5aa4-9dd0-ad3520a50717")
 		)
 		(pin "7"
 			(uuid "f4fddf98-c8fe-526a-ac2c-a53a05d078b0")
-		)
-		(pin "12"
-			(uuid "cba63a0a-2993-5955-85e9-ed5a2a4e67b8")
-		)
-		(pin "1"
-			(uuid "5a90d640-bdd6-5661-9ca9-662781946d3a")
 		)
 		(instances
 			(project "drive_test"
@@ -10300,17 +10300,17 @@
 		(pin "8"
 			(uuid "3f5c9a9d-6a77-51f7-a1ea-3ef4c3882b84")
 		)
+		(pin "1"
+			(uuid "d3f88fd9-b257-5e88-bb8d-47e1a6049adb")
+		)
+		(pin "12"
+			(uuid "0560314a-700f-5efd-9fc0-a31e46cd94c9")
+		)
 		(pin "6"
 			(uuid "e3b9aba8-58bf-5dc1-8f27-6751c0b5c602")
 		)
 		(pin "7"
 			(uuid "2f30e182-59dd-58f5-816b-9327c6371469")
-		)
-		(pin "12"
-			(uuid "0560314a-700f-5efd-9fc0-a31e46cd94c9")
-		)
-		(pin "1"
-			(uuid "d3f88fd9-b257-5e88-bb8d-47e1a6049adb")
 		)
 		(instances
 			(project "drive_test"
@@ -10685,17 +10685,17 @@
 		(pin "8"
 			(uuid "9b8ebace-9fc3-5ee6-8ac7-c6ce124afe14")
 		)
+		(pin "1"
+			(uuid "a3b17ad8-bf20-5591-9320-a347ce366a32")
+		)
+		(pin "12"
+			(uuid "08aff4e2-5eff-54d3-b62b-4661348e92c4")
+		)
 		(pin "6"
 			(uuid "a1109419-120a-529d-9834-6fcebd7b729f")
 		)
 		(pin "7"
 			(uuid "754a846b-22b2-5fe3-b703-20f1861be12d")
-		)
-		(pin "12"
-			(uuid "08aff4e2-5eff-54d3-b62b-4661348e92c4")
-		)
-		(pin "1"
-			(uuid "a3b17ad8-bf20-5591-9320-a347ce366a32")
 		)
 		(instances
 			(project "drive_test"

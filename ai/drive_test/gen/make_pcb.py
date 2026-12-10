@@ -59,7 +59,7 @@ MANUAL = {
     **shift(TPS, 0, 9.0), **shift(AP61, 0, 9.0),
     # Relays along the top above their regulators (COM pins at the bottom),
     # each with its bypass jumper on the right. K5 = VBAT direct.
-    **{f"K{i}": (2.0 + (i - 1) * 16.0, 2.0, 0) for i in range(1, 6)},
+    **{f"K{i}": (9.62 + (i - 1) * 16.0, 14.7, 180) for i in range(1, 6)},
     **{f"J{8 + i}": (14.0 + (i - 1) * 16.0, 7.0, 0) for i in range(1, 6)},
     # RP2040-Zero, top right, USB-C at the top edge.
     "A1": (82.6, 3.2, 0),

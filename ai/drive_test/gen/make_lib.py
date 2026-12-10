@@ -100,14 +100,14 @@ syms.append(symbol(
     bottom=[("GND", 1, "power_in"), ("EP", 9, "passive")],
     datasheet="https://www.diodes.com/assets/Datasheets/AP7362.pdf"))
 
-# Pin numbers follow Relay_THT:Relay_SPDT_HJR-4102 (footprint placed rotated 180 deg).
-# Mapping from the HK4100F bottom-view drawing; NO/NC still to be checked.
+# Pin numbers follow Relay_THT:Relay_SPDT_HJR-4102. Mapping from the HK4100F
+# bottom-view wiring diagram (tinytronics datasheet); NO/NC still to be checked.
 syms.append(symbol(
     "HK4100F", "K", "Relay_THT:Relay_SPDT_HJR-4102",
-    "Relay SPDT, 5 V coil (HK4100F-DC5V-SHG), pinout unverified", 3,
+    "Relay SPDT, 5 V coil (HK4100F-DC5V-SHG), NO/NC unverified", 3,
     left=[("COIL+", 5, "passive"), ("COIL-", 8, "passive")],
-    right=[("COM", 6, "passive"), ("COM", 7, "passive"), ("NO", 12, "passive"),
-           ("NC", 1, "passive")]))
+    right=[("COM", 1, "passive"), ("COM", 12, "passive"), ("NO", 6, "passive"),
+           ("NC", 7, "passive")]))
 
 syms.append(symbol(
     "RP2040-Zero", "A", "drive_test:RP2040-Zero_Socket",
