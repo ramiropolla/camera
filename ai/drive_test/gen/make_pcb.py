@@ -153,6 +153,97 @@ def place(fp, x, y, r):
     fp.SetOrientationDegrees(r)
 
 
+def bbox_mm(item, layer):
+    bb = item.GetEffectiveShape(layer).BBox()
+    return (bb.GetLeft() / 1e6, bb.GetTop() / 1e6, bb.GetRight() / 1e6, bb.GetBottom() / 1e6)
+
+
+def place_refs(board, fps):
+    """Put each reference where it clears pads, silkscreen and the board edge,
+    preferably outside other parts' courtyards. References that fit nowhere
+    move to F.Fab."""
+    clr = mm(0.15)
+    obstacles = []
+    courtyards = []
+    for fp in fps.values():
+        for pad in fp.Pads():
+            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                if pad.IsOnLayer(layer):
+                    obstacles.append((pad.GetEffectiveShape(layer), bbox_mm(pad, layer)))
+                    break
+        for g in fp.GraphicalItems():
+            if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() != "PCB_TEXT":
+                obstacles.append((g.GetEffectiveShape(pcbnew.F_SilkS),
+                                  bbox_mm(g, pcbnew.F_SilkS)))
+        cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+        if cy.OutlineCount():
+            bb = cy.BBox()
+            courtyards.append((fp.GetReference(), (bb.GetLeft() / 1e6, bb.GetTop() / 1e6,
+                                                   bb.GetRight() / 1e6, bb.GetBottom() / 1e6)))
+    edge = (OX + 0.3, OY + 0.3, OX + BW - 0.3, OY + BH - 0.3)
+
+    def overlaps(a, b, m=0.0):
+        return a[0] < b[2] + m and b[0] < a[2] + m and a[1] < b[3] + m and b[1] < a[3] + m
+
+    def free(text, own):
+        shape = text.GetEffectiveShape(pcbnew.F_SilkS)
+        bb = bbox_mm(text, pcbnew.F_SilkS)
+        if bb[0] < edge[0] or bb[1] < edge[1] or bb[2] > edge[2] or bb[3] > edge[3]:
+            return None
+        for sh, obb in obstacles:
+            if overlaps(bb, obb, 0.15) and shape.Collide(sh, clr):
+                return None
+        return sum(1 for r, cbb in courtyards if r != own and overlaps(bb, cbb))
+
+    for ref in sorted(fps, key=lambda r: -len(fps[r].Pads())):
+        fp = fps[ref]
+        text = fp.Reference()
+        cbb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox() \
+            if fp.GetCourtyard(pcbnew.F_CrtYd).OutlineCount() else fp.GetBoundingBox(False)
+        l, t, r, b = (cbb.GetLeft() / 1e6, cbb.GetTop() / 1e6,
+                      cbb.GetRight() / 1e6, cbb.GetBottom() / 1e6)
+        cx = (l + r) / 2
+        cy = (t + b) / 2
+        best = None
+        for size in (0.8,):
+            text.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+            text.SetTextThickness(mm(size * 0.15))
+            for ang in (0, 90):
+                text.SetTextAngleDegrees(ang)
+                text.SetPosition(pcbnew.VECTOR2I(0, 0))
+                tb = bbox_mm(text, pcbnew.F_SilkS)
+                hw = (tb[2] - tb[0]) / 2
+                hh = (tb[3] - tb[1]) / 2
+                spots = [(cx, cy)]
+                for g in (0.1, 0.6, 1.2):
+                    spots += [(cx, t - hh - g), (cx, b + hh + g),
+                              (l - hw - g, cy), (r + hw + g, cy),
+                              (l - hw - g, t - hh - g), (r + hw + g, t - hh - g),
+                              (l - hw - g, b + hh + g), (r + hw + g, b + hh + g)]
+                for x, y in spots:
+                    text.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+                    cost = free(text, ref)
+                    if cost is not None and (best is None or cost < best[0]):
+                        best = (cost, size, ang, x, y)
+                    if best and best[0] == 0:
+                        break
+                if best and best[0] == 0:
+                    break
+            if best:
+                break
+        if best:
+            _, size, ang, x, y = best
+            text.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+            text.SetTextThickness(mm(size * 0.15))
+            text.SetTextAngleDegrees(ang)
+            text.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+            obstacles.append((text.GetEffectiveShape(pcbnew.F_SilkS),
+                              bbox_mm(text, pcbnew.F_SilkS)))
+        else:
+            text.SetLayer(pcbnew.F_Fab)
+            print(f"reference on F.Fab: {ref}")
+
+
 def pack(fps, region, refs, gap=0.3):
     x0, y0, x1, y1 = region
     cx = x0
@@ -284,6 +375,7 @@ def main(netfile, out):
     t.SetLayer(pcbnew.User_1)
     board.Add(t)
 
+    place_refs(board, fps)
     board.Save(out)
 
 
