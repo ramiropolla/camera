@@ -114,3 +114,10 @@ Newest first. Each entry: what was decided, why, and what is still open.
 - **Schematic as code** (2026-12-10). `design.py` stays the source of the
   schematic, with literal references and name-derived UUIDs so edits give
   small diffs; the board becomes a hand-edited file once routing starts.
+- **Converters in forced PWM, no PFM tests** (2026-12-10). On the final
+  board the camera's lens switch (two wires added by the user, original
+  electronics removed) drives the converter EN: lens closed = everything
+  off. With the lens open some idle draw is acceptable and fast response
+  matters, so forced PWM. Measure each converter's idle input current in
+  forced PWM once (multimeter, µA range) to know the cost of a lens left
+  open.

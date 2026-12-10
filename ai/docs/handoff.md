@@ -196,7 +196,7 @@ Sense point for VM right at the DRV8411A VM pin.
   | GP6–GP8, GP14, GP15, GP29 | relays K1–K6 through the ULN2003LV, coils from the module's 5V pin |
   | GP26 / GP27 | VBAT, VM through dividers (cross-check only) |
   | GP28 | INA181 output |
-  | GP9–GP13 | bottom row (1×5 header): EN of TPS63020, AP61300 (forced PWM via R12/R13), AP7362, MCP1727, TPS63802, each through 100 kΩ straight to EN (1 MΩ pull-down; unfitted 0 Ω from VBAT as a manual fallback). Only the AP61300 keeps a jumper (J6: 1-2 PFM always on, 2-3 forced PWM under the fixture) |
+  | GP9–GP13 | bottom row (1×5 header): EN of TPS63020, AP61300 (forced PWM via R12/R13), AP7362, MCP1727, TPS63802, each through 100 kΩ straight to EN (1 MΩ pull-down; unfitted 0 Ω from VBAT as a manual fallback). The AP61300 EN is the R12/R13 divider (2.2 V = forced PWM) |
   | GP16 | on-module WS2812 status LED |
 
 - RP2040 pins are not 5 V tolerant (~3.8 V abs max): every DUT-facing line
