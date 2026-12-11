@@ -23,6 +23,7 @@ not committed at the end of the session.
   the schematic after their routing started):
   - A1 becomes `RP2040-Zero_Socket_BottomRow` (5 extra pads, GP9–GP13).
   - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
+  - Bypass jumpers J9–J13 and J24 disappear.
   - R52–R55 (100 kΩ EN feeds) are new.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
@@ -76,8 +77,7 @@ not committed at the end of the session.
   - SMD parts sit in a 50 × 50 mm hot-plate zone on the left (marked on
     User.1). Outside it, soldered by iron:
     - ULN2003LV U9, under K4/K5;
-    - R50 (TPS63802 EN pull-down), relay K6 and its bypass
-      J24, in the bottom-left strip.
+    - R50 (TPS63802 EN pull-down) and relay K6, in the bottom-left strip.
   - Relays K1–K5 along the top, each above its regulator. RP2040-Zero top
     right, USB-C at the edge.
   - DRV8411A U7 turned 180° so its outputs face J17/J18 (motor/solenoid),
@@ -159,13 +159,11 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 | 6 | TPS63802 buck-boost (DLA) | MODE tied high (forced PWM); final-board candidate |
 
 **Relays:**
-- One HK4100F 5 V relay per source (K1–K6) on the source's output, with a
-  bypass jumper across its contacts (J9–J13, J24).
+- One HK4100F 5 V relay per source (K1–K6) on the source's output.
 - Driven by a ULN2003LV from USB 5 V; the fixture's GP6–GP8, GP14, GP15 and
   GP29 drive K1–K6.
 - Firmware rule: open all, wait ≥ 5 ms, close one, only with the motor
-  stopped. Never fit a bypass jumper while the fixture closes another relay:
-  that shorts two regulator outputs.
+  stopped.
 
 **Converter EN:** the fixture's GP9–GP13 drive the TPS63020, AP61300,
 AP7362, MCP1727 and TPS63802 enables, each through 100 kΩ, with a 1 MΩ

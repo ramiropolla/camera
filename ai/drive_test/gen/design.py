@@ -15,7 +15,6 @@ C0805 = "Capacitor_SMD:C_0805_2012Metric"
 C1206 = "Capacitor_SMD:C_1206_3216Metric"
 TPFP = "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 XH2 = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-H1x2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 H1x3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 H2x2 = "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical"
 H2x3 = "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
@@ -138,16 +137,14 @@ sh.block("MCP1727 LDO, 3.0 V fixed", [
     TP("TP10", "SRC_MCP"),
 ])
 relay_parts = []
-for i, (src, bypass) in enumerate([("SRC_TPS", "J9"), ("SRC_AP61", "J10"), ("SRC_AP73", "J11"),
-                                   ("SRC_MCP", "J12"), ("VBAT", "J13"), ("SRC_802", "J24")], 1):
+for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT", "SRC_802"], 1):
     relay_parts += [
         Part(f"K{i}", "drive_test:HK4100F", "HK4100F-DC5V-SHG",
              "Relay_THT:Relay_SPDT_HJR-4102",
              {"COM": src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
-        HDR(bypass, [src, "VM"], "bypass", H1x2),
     ]
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
-         "direct, K6 TPS63802). Bypass jumpers for manual mode. Relay NO/NC pins unverified.",
+         "direct, K6 TPS63802). Relay NO/NC pins unverified.",
          relay_parts + [PWRFLAG("VM")])
 sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     Part("U10", "drive_test:TPS63802", "TPS63802DLA",

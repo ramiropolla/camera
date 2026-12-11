@@ -109,8 +109,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
   terminal back-EMF divider as an independent check of IPROPI stop
   detection.
 - **VM source selection on the test board: one relay per source, coils from
-  USB 5 V, with a jumper across each relay's contacts.** All jumpers come out
-  before automated runs. No MOSFET power switching.
+  USB 5 V.** No MOSFET power switching. The bypass jumpers across the relay
+  contacts were dropped on 2026-12-11: the board needs the fixture anyway.
 - **A RISC-V MCU (CH32V003) on the test board is the test-fixture
   controller** (replaced by the RP2040-Zero on 2026-12-09), separate from
   the ATmega328P under test. It switches the relays and controls the
