@@ -16,7 +16,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
   discrete MOSFETs/diodes. TPL7407L/LA rejected: COM needs ≥ 8.5/6.5 V.
 - **HK4100F pinout from the tinytronics datasheet:** COM = pads 1/12,
   coil = 5/8, NO = 6, NC = 7 of `Relay_SPDT_HJR-4102`. NO/NC to be checked
-  with a meter.
+  with a meter. COM is wired on pad 1 only; pad 12 (tied inside) is soldered
+  but left unconnected.
 - **Sixth VM source: TPS63802** (2 A buck-boost, 2 × 3 mm, no exposed pad):
   the likely regulator for the final AA-slot board if buck-boost wins, so
   the test board tests it directly. Relay K6 on RP2040 GP29.

@@ -7998,26 +7998,9 @@
 			)
 		)
 	)
-	(global_label "SRC_TPS"
-		(shape passive)
-		(at 49.53 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "485b1cce-312e-58b7-8afb-863d463fc3c5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 49.53 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 49.53 260.35)
+		(uuid "c37d475a-e69d-50cd-baca-0af147857985")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -8179,26 +8162,9 @@
 			)
 		)
 	)
-	(global_label "SRC_AP61"
-		(shape passive)
-		(at 96.52 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "83d51bf8-e32e-53f7-841a-815da4afe2b7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 96.52 260.35)
+		(uuid "aae948be-776d-55de-8ce5-cb4855bfc574")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -8360,26 +8326,9 @@
 			)
 		)
 	)
-	(global_label "SRC_AP73"
-		(shape passive)
-		(at 144.78 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "cddf9e9f-f185-5afb-8100-4d966e1f4936")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 144.78 260.35)
+		(uuid "3adef5a3-2984-5d38-af6e-a7e18bc25868")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -8541,26 +8490,9 @@
 			)
 		)
 	)
-	(global_label "SRC_MCP"
-		(shape passive)
-		(at 193.04 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "efc220a8-cb19-552a-a333-d9e09ae11342")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.04 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 193.04 260.35)
+		(uuid "c0828b0c-3879-5c28-8b24-9e9a0d28d46e")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -8722,26 +8654,9 @@
 			)
 		)
 	)
-	(global_label "VBAT"
-		(shape passive)
-		(at 240.03 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "549dc98a-7d45-5f4a-bb3f-b8ca7c30f9fd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 240.03 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 240.03 260.35)
+		(uuid "18e52757-a22d-554f-b7fe-36b46ba796c3")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -8903,26 +8818,9 @@
 			)
 		)
 	)
-	(global_label "SRC_802"
-		(shape passive)
-		(at 284.48 260.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "45941b86-f5ac-5dfb-b791-0e8365aab2b1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 260.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 284.48 260.35)
+		(uuid "d785d5d6-96d2-556c-baf2-90b0b9fa61df")
 	)
 	(global_label "VM"
 		(shape passive)

@@ -24,6 +24,7 @@ not committed at the end of the session.
   - A1 becomes `RP2040-Zero_Socket_BottomRow` (5 extra pads, GP9–GP13).
   - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
   - Bypass jumpers J9–J13 and J24 disappear.
+  - K1–K6 pad 12 (second COM) becomes unconnected; COM is wired on pad 1.
   - R52–R55 (100 kΩ EN feeds) are new.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
