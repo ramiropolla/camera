@@ -4126,6 +4126,122 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 250.19 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81970ac8-3451-5f93-9879-53a8a1a21911")
+		(property "Reference" "TP29"
+			(at 252.73 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 252.73 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 250.19 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 250.19 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d87a6435-bb9c-53fc-bfc5-7feaea00791d")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "TP29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 250.19 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "833fae2d-d98b-5339-b8cf-95a49699c47c")
+		(property "Reference" "#PWR18306"
+			(at 250.19 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 250.19 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 250.19 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "de3d167b-3e51-5999-9487-1db2eb8017b2")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "#PWR18306")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13 (2.2 V, below VIN - 0.2 V)"
 		(exclude_from_sim no)
 		(at 15.24 90.09 0)
@@ -5737,6 +5853,122 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 251.46 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d383d86-77ee-5c21-9ee7-b23381839a74")
+		(property "Reference" "TP30"
+			(at 254.0 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 254.0 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 251.46 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 251.46 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1b4810c5-5908-5678-8cc9-21768c546305")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "TP30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e41853e-4370-577e-96e7-b440fb243ad3")
+		(property "Reference" "#PWR62216"
+			(at 251.46 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 251.46 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "089ad44b-c24b-5d25-9fb9-755f04b70bbc")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "#PWR62216")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "AP7362 LDO, 3.04 V"
 		(exclude_from_sim no)
 		(at 15.24 142.08 0)
@@ -6974,6 +7206,122 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 180.34 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d68c5480-9e67-5dd5-b8ae-e81ecc718ad1")
+		(property "Reference" "TP31"
+			(at 182.88 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 182.88 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 180.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 180.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4d58d2f1-8e1f-58d0-8876-13d8fe158fec")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "TP31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 180.34 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d85d0b21-ede0-5251-a16f-b03a6b456cfc")
+		(property "Reference" "#PWR91903"
+			(at 180.34 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 180.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 180.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 180.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c92b9723-df86-56a4-9cd8-a45b1067acef")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "#PWR91903")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "MCP1727 LDO, 3.0 V fixed"
 		(exclude_from_sim no)
 		(at 15.24 196.61 0)
@@ -7849,6 +8197,122 @@
 					(size 1.27 1.27)
 				)
 				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 146.05 204.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e6f7cff-5bf8-5400-beed-7dcaa98b26b2")
+		(property "Reference" "TP32"
+			(at 148.59 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 146.05 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 146.05 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae8cb1c6-6821-5d2d-b7cc-53b491d09e4d")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "TP32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 146.05 204.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "b095c2aa-d027-548a-8cd4-9e0e1deb4018")
+		(property "Reference" "#PWR64102"
+			(at 146.05 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 146.05 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 146.05 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d4c1bcbc-3f19-55f1-aa45-b0c53fd95ab2")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "#PWR64102")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -10269,6 +10733,122 @@
 					(size 1.27 1.27)
 				)
 				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 209.55 285.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dc8eeb93-d700-5cb0-a64d-567c2870c5fc")
+		(property "Reference" "TP33"
+			(at 212.09 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 212.09 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 209.55 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "eb5be0d2-25c4-554b-a6fb-3920eda87331")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "TP33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 209.55 285.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e4a78a9d-ffd0-5f27-b2f8-4f0d13fb6611")
+		(property "Reference" "#PWR94961"
+			(at 209.55 281.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 209.55 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 209.55 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a6554c26-d674-5191-a2ea-6fc9adac98ea")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/41a18e3d-52c9-5201-baf2-34d21fadf601"
+					(reference "#PWR94961")
+					(unit 1)
+				)
 			)
 		)
 	)

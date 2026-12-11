@@ -103,7 +103,7 @@ sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
     R("R7", "EN_TPS", "GND", "1M"),
-    TP("TP7", "SRC_TPS"),
+    TP("TP7", "SRC_TPS"), TP("TP29", "GND"),
 ])
 sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13 (2.2 V, "
          "below VIN - 0.2 V)", [
@@ -116,7 +116,7 @@ sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13
     C("C15", "SRC_AP61", "100u", fp=C1206),
     R("R9", "SRC_AP61", "FB_AP61", "200k 1%"), R("R10", "FB_AP61", "GND", "49.9k 1%"),
     R("R12", "FIX_EN_AP61", "EN_AP61", "100k"), R("R13", "EN_AP61", "GND", "200k"),
-    TP("TP8", "SRC_AP61"),
+    TP("TP8", "SRC_AP61"), TP("TP30", "GND"),
 ])
 sh.block("AP7362 LDO, 3.04 V", [
     Part("U5", "drive_test:AP7362-ADJ", "AP7362-SP-13",
@@ -126,7 +126,7 @@ sh.block("AP7362 LDO, 3.04 V", [
     C("C16", "VBAT", "10u"), C("C17", "SRC_AP73", "10u"), C("C18", "SRC_AP73", "22u"),
     R("R14", "SRC_AP73", "FB_AP73", "40.2k 1%"), R("R15", "FB_AP73", "GND", "10k 1%"),
     R("R16", "EN_AP73", "GND", "1M"),
-    TP("TP9", "SRC_AP73"),
+    TP("TP9", "SRC_AP73"), TP("TP31", "GND"),
 ])
 sh.block("MCP1727 LDO, 3.0 V fixed", [
     Part("U6", "Regulator_Linear:MCP1727-3002xSN", "MCP1727-3002E/SN",
@@ -134,7 +134,7 @@ sh.block("MCP1727 LDO, 3.0 V fixed", [
          {1: "VBAT", 3: "EN_MCP", 4: "GND", 7: "SRC_MCP", 8: "SRC_MCP"}),
     C("C19", "VBAT", "10u"), C("C20", "SRC_MCP", "10u"), C("C21", "SRC_MCP", "22u"),
     R("R17", "EN_MCP", "GND", "1M"),
-    TP("TP10", "SRC_MCP"),
+    TP("TP10", "SRC_MCP"), TP("TP32", "GND"),
 ])
 relay_parts = []
 for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT", "SRC_802"], 1):
@@ -156,7 +156,7 @@ sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
     R("R50", "EN_802", "GND", "1M"),
-    TP("TP28", "SRC_802"),
+    TP("TP28", "SRC_802"), TP("TP33", "GND"),
 ])
 sheets.append(sh)
 
@@ -173,7 +173,7 @@ sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
           "GND": "GND", "PGNDA": "GND", "PGNDB": "GND", "PAD": "GND"}),
     C("C22", "VM", "100n"), C("C23", "VM", "10u"), C("C24", "VM", "100u", fp=C1206),
     R("R18", "NFAULT", "VMCU", "10k"),
-    TP("TP11", "VM", "VM at DRV"), TP("TP12", "GND"),
+    TP("TP11", "VM", "VM at DRV"), TP("TP34", "GND"), TP("TP12", "GND"),
     R("R19", "VM", "VM_ADC", "100k 1%"), R("R20", "VM_ADC", "GND", "27k 1%"), C("C25", "VM_ADC", "100n"),
 ])
 for br, (r1, j, r2, r3, c, tp) in (("A", ("R21", "J14", "R22", "R23", "C26", "TP13")),

@@ -25,6 +25,10 @@ not committed at the end of the session.
   - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
   - Bypass jumpers J9–J13 and J24 disappear.
   - K1–K6 pad 12 (second COM) becomes unconnected; COM is wired on pad 1.
+  - New GND test loops TP29–TP34, one per source/VM test point (TP7, TP8,
+    TP9, TP10, TP28, TP11): place each at ground-spring distance
+    (~5–8 mm) from its partner, with its own GND via near that output's
+    caps.
   - R52–R55 (100 kΩ EN feeds) are new.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).

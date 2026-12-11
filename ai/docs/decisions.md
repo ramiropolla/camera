@@ -63,8 +63,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
   VBAT.** The LDO keeps the MCU regulated down to about 3.1 V VBAT and gives
   the ADC a stable VDD.
 - **Scope access: Keystone test loops** on every signal in the test access
-  list, several GND loops, and a GND pad next to each regulator output for a
-  short probe ground.
+  list, several GND loops, and a GND loop paired with each source output
+  and VM (TP29–TP34) at ground-spring distance for a short probe ground.
 - **Trigger marker:** a spare ATmega pin on a test loop, toggled by the
   firmware at events (brake start, solenoid on) so scope captures trigger at
   the same point.
