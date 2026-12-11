@@ -29,8 +29,9 @@ Newest first. Each entry: what was decided, why, and what is still open.
   electronics are removed entirely) drives the converter EN: lens closed =
   everything off, nothing else on VBAT before the switch. With the lens
   open some idle draw is acceptable and fast response matters, so forced
-  PWM. Mode jumpers J5/J6/J23 dropped (0 Ω ties, unfitted 0 Ω back to
-  power save). The AP61300 EN sits on the fixture-driven R12/R13 divider at
+  PWM. Mode jumpers J5/J6/J23 dropped: PS/SYNC (TPS63020) and MODE
+  (TPS63802) tie straight to VBAT, with no option to go back to power
+  save. The AP61300 EN sits on the fixture-driven R12/R13 divider at
   2.2 V (its forced-PWM level). Closing the lens mid-burst is the user's
   problem, not the board's. Measure each converter's idle input current in
   forced PWM once (multimeter, µA range).

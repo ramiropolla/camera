@@ -23,8 +23,10 @@ not committed at the end of the session.
   the schematic after their routing started):
   - A1 becomes `RP2040-Zero_Socket_BottomRow` (5 extra pads, GP9–GP13).
   - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
-  - R52–R55 (100 kΩ EN feeds) and the unfitted 0 Ω parts R56–R62 are new.
-  - R8 and R51 become 0 Ω ties to VBAT (PS/MODE = forced PWM).
+  - R52–R55 (100 kΩ EN feeds) and the unfitted 0 Ω EN fallbacks R56–R59
+    and R62 are new.
+  - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
+    (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
 
 ## Project files and tooling
@@ -75,7 +77,7 @@ not committed at the end of the session.
   - SMD parts sit in a 50 × 50 mm hot-plate zone on the left (marked on
     User.1). Outside it, soldered by iron:
     - ULN2003LV U9, under K4/K5;
-    - R50/R51 (TPS63802 EN pull-down, MODE tie), relay K6 and its bypass
+    - R50 (TPS63802 EN pull-down), relay K6 and its bypass
       J24, in the bottom-left strip.
   - Relays K1–K5 along the top, each above its regulator. RP2040-Zero top
     right, USB-C at the edge.

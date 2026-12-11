@@ -96,7 +96,7 @@ sheets.append(sh)
 sh = Sheet("vm_sources", "VM sources and relays", lib)
 sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     Part("U3", "drive_test:TPS63020", "TPS63020DSJ", "drive_test:TI_DSJ_VSON-14_3x4mm_P0.5mm",
-         {"VIN": "VBAT", "VINA": "VBAT", "EN": "EN_TPS", "PS/SYNC": "PS_TPS",
+         {"VIN": "VBAT", "VINA": "VBAT", "EN": "EN_TPS", "PS/SYNC": "VBAT",
           "L1": "LX1_TPS", "L2": "LX2_TPS", "VOUT": "SRC_TPS", "FB": "FB_TPS",
           "GND": "GND", "PGND": "GND"}),
     Part("L1", "Device:L", "1.5u XFL4020-152", L4020, {1: "LX1_TPS", 2: "LX2_TPS"}),
@@ -104,7 +104,6 @@ sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
     R("R56", "VBAT", "EN_TPS", "0R", dnp=True), R("R7", "EN_TPS", "GND", "1M"),
-    R("R60", "PS_TPS", "GND", "0R", dnp=True), R("R8", "VBAT", "PS_TPS", "0R"),
     TP("TP7", "SRC_TPS"),
 ])
 sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13 (2.2 V, "
@@ -154,14 +153,12 @@ sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 V
 sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     Part("U10", "drive_test:TPS63802", "TPS63802DLA",
          "drive_test:TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
-         {"VIN": "VBAT", "EN": "EN_802", "MODE": "MODE_802", "L1": "LX1_802",
+         {"VIN": "VBAT", "EN": "EN_802", "MODE": "VBAT", "L1": "LX1_802",
           "L2": "LX2_802", "VOUT": "SRC_802", "FB": "FB_802", "AGND": "GND", "GND": "GND"}),
     Part("L3", "Device:L", "0.47u XFL4020-471", L4020, {1: "LX1_802", 2: "LX2_802"}),
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
     R("R59", "VBAT", "EN_802", "0R", dnp=True), R("R50", "EN_802", "GND", "1M"),
-    R("R61", "MODE_802", "GND", "0R", dnp=True),
-    R("R51", "VBAT", "MODE_802", "0R"),
     TP("TP28", "SRC_802"),
 ])
 sheets.append(sh)
