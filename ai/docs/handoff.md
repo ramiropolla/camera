@@ -1,13 +1,14 @@
 # Handoff — drive & power test board
 
-Written 2026-12-08, rewritten 2026-12-10 at the end of session 3. Read
+Written 2026-12-08, rewritten 2026-12-11 at the end of session 4. Read
 `CLAUDE.md`, `docs/decisions.md` (newest first) and `docs/todo.md` first.
 
 ## Where things stand
 
 **The user is routing `drive_test.kicad_pcb` by hand in KiCad 10.** Their
-board edits (`drive_test.kicad_pcb`, `drive_test.kicad_pro`) were saved but
-not committed at the end of the session.
+board edits so far are committed. Session 4 simplified the schematic (no
+power-save option, no manual EN fallbacks, no relay bypass jumpers, one COM
+pin per relay, paired GND test loops); none of it is on the board yet.
 
 - **Never overwrite the board:** don't run `gen/build_pcb.sh`,
   `make_pcb.py` or `route.py` on it, and don't touch the board or project
@@ -29,6 +30,10 @@ not committed at the end of the session.
     TP9, TP10, TP28, TP11): place each at ground-spring distance
     (~5–8 mm) from its partner, with its own GND via near that output's
     caps.
+  - K1–K6 have a short F.Cu track from pad 1 to pad 12; delete it after the
+    update (pad 12 is unconnected now).
+  - R8 and R51 are placed and must be replaced by VBAT copper to U3 pin 13
+    and U10 MODE.
   - R52–R55 (100 kΩ EN feeds) are new.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
