@@ -21,9 +21,10 @@ Newest first. Each entry: what was decided, why, and what is still open.
   the likely regulator for the final AA-slot board if buck-boost wins, so
   the test board tests it directly. Relay K6 on RP2040 GP29.
 - **Converter enables from the fixture:** RP2040 GP9–GP13 (bottom row,
-  1×5 header) through 100 kΩ straight to each EN, 1 MΩ pull-downs, unfitted
-  0 Ω from VBAT as a manual fallback. 100 kΩ keeps the current into EN
-  clamps (rated VIN + 0.3 V) small when VBAT is absent. EN jumpers dropped.
+  1×5 header) through 100 kΩ straight to each EN, 1 MΩ pull-downs. The
+  board needs the fixture to run: no manual EN fallback. 100 kΩ keeps the
+  current into EN clamps (rated VIN + 0.3 V) small when VBAT is absent. EN
+  jumpers dropped.
 - **Converters in forced PWM, no PFM tests.** On the final board the
   camera's lens switch (two wires added by the user; the original camera
   electronics are removed entirely) drives the converter EN: lens closed =

@@ -23,8 +23,7 @@ not committed at the end of the session.
   the schematic after their routing started):
   - A1 becomes `RP2040-Zero_Socket_BottomRow` (5 extra pads, GP9–GP13).
   - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
-  - R52–R55 (100 kΩ EN feeds) and the unfitted 0 Ω EN fallbacks R56–R59
-    and R62 are new.
+  - R52–R55 (100 kΩ EN feeds) are new.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
@@ -170,7 +169,8 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 
 **Converter EN:** the fixture's GP9–GP13 drive the TPS63020, AP61300,
 AP7362, MCP1727 and TPS63802 enables, each through 100 kΩ, with a 1 MΩ
-pull-down and an unfitted 0 Ω from VBAT as a manual fallback.
+pull-down (R12/R13 divider for the AP61300). No manual fallback: the board
+needs the fixture.
 
 ### Fixture (USB domain, 3.3 V)
 
