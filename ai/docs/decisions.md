@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-11
+
+- **VBAT current sense: INA180A3 + 10 mΩ, always fitted** (supersedes the
+  INA181 entry of 2026-12-09). Still 1 V/A to TP4 and RP2040 GP28. 10 mΩ
+  halves the series drop in the battery path (20 mV at 2 A); the larger
+  zero-current error (±40 mA worst case) does not matter at motor and
+  solenoid currents. Reverse current is dropped: a returned-energy bump
+  shows on the VBAT/VM voltages, so the INA181's REF pin and its R2/R3
+  option are not needed. The INA180 comes in pinouts A and B; the board
+  uses A.
+
 ## 2026-12-10
 
 - **KiCad 10.0.8** (AppImage) replaces KiCad 9 for all work. The generators
@@ -68,8 +79,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
 - **Trigger marker:** a spare ATmega pin on a test loop, toggled by the
   firmware at events (brake start, solenoid on) so scope captures trigger at
   the same point.
-- **VBAT current sense: INA181 + shunt, optional** (unpopulated = shunt
-  bridged). Analog output to a test loop and an RP2040 ADC pin. INA181 over
+- **VBAT current sense: INA181 + shunt, optional** (superseded on
+  2026-12-11; unpopulated = shunt bridged). Analog output to a test loop and an RP2040 ADC pin. INA181 over
   INA180 because its REF pin allows a mid-scale offset if reverse current
   ever needs to be seen; REF to GND by default. The user's ACS712 is too
   noisy, and the INA219/INA226/INA3221 modules are I²C-only with 0.1 Ω

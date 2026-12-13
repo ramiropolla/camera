@@ -68,13 +68,11 @@ sh.block("Battery input (14500 pigtail or bench supply). No reverse protection: 
     PWRFLAG("BAT_IN"), PWRFLAG("GND"),
     TP("TP1", "BAT_IN"), TP("TP2", "GND"), TP("TP3", "GND"),
 ])
-sh.block("VBAT current sense (optional). Without U1: fit R as 0R.", [
-    R("R1", "BAT_IN", "VBAT", "20m 1%", "Resistor_SMD:R_2512_6332Metric"),
-    Part("U1", "Amplifier_Current:INA181", "INA181A2", "Package_TO_SOT_SMD:SOT-23-6",
-         {1: "I_BAT", 2: "GND", 3: "BAT_IN", 4: "VBAT", 5: "INA_REF", 6: "3V3_FIX"}),
+sh.block("VBAT current sense, 1 V/A", [
+    R("R1", "BAT_IN", "VBAT", "10m 1%", "Resistor_SMD:R_2512_6332Metric"),
+    Part("U1", "Amplifier_Current:INA180A3", "INA180A3", "Package_TO_SOT_SMD:SOT-23-5",
+         {1: "I_BAT", 2: "GND", 3: "BAT_IN", 4: "VBAT", 5: "3V3_FIX"}),
     C("C1", "3V3_FIX", "100n"),
-    R("R2", "INA_REF", "GND", "0R"),
-    R("R3", "3V3_FIX", "INA_REF", "10k", dnp=True),
     R("R4", "I_BAT", "I_BAT_ADC", "1k"),
     C("C2", "I_BAT_ADC", "1n"),
     TP("TP4", "I_BAT"), TP("TP5", "VBAT"),

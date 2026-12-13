@@ -9,7 +9,7 @@ charges the user ~€25 per order.
 - **Mouser** (free EU shipping over ~€50, duties included): DRV8411APWPR,
   TPS63020DSJR, ATmega328P-AU, MCP1727-3002E/SN and MCP1727 adjustable,
   AP61300, AP7362 adjustable, TPS63802DLAR + Coilcraft XFL4020-471ME, a 3.0 V LDO for the MCU supply option,
-  INA181A2 + shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
+  INA180A3IDBVR + 10 mΩ 2512 shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
   headers for the RP2040-Zero, 8 MHz crystal, ULN2003LVDR (relay
   drivers), passives.
 - **Relays:** HK4100F 5 V, 6 needed, from tinytronics.nl.
@@ -26,7 +26,7 @@ charges the user ~€25 per order.
   PWM or ITRIP. Real pull-in/hold currents get measured on the board
   (IPROPI B).
 - On the test board: each converter's idle input current in forced PWM
-  (multimeter on µA in series with the cell; the INA181 can't resolve µA),
+  (multimeter on µA in series with the cell; the INA180 can't resolve µA),
   and the delay/droop from EN to motor start.
 - HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
   NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7

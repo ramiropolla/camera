@@ -143,7 +143,7 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
   - ADC: IPROPI A/B (PC0/PC1), VBAT/VM dividers (PC2/PC3), back-EMF
     (ADC6/ADC7).
   - PC4/PC5 spare, on test loops.
-- **VBAT current sense:** 20 mΩ + INA181A2 (≈ 1 V/A) to RP2040 GP28.
+- **VBAT current sense:** 10 mΩ + INA180A3 (1 V/A) to RP2040 GP28.
   Microamps need a multimeter instead.
 - **DRV8411A:** bridge A = motor (J17), bridge B = solenoid (J18).
   - RIPROPI: 10 kΩ fitted per bridge, plus jumper-added 6.8 k / 3.3 k (J14,
@@ -190,7 +190,7 @@ needs the fixture.
   - GP2–GP4: ISP through 1 k / 1 k / 4.7 kΩ.
   - GP5: DUT RESET via BSS138.
   - GP26/GP27: VBAT/VM dividers.
-  - GP28: INA181.
+  - GP28: INA180.
   - GP16: on-module LED.
 - **Firmware (not written yet):** TinyUSB composite with two CDC-ACM ports:
   DUT UART passthrough (DTR resets the DUT) and fixture commands (relays,
@@ -201,7 +201,10 @@ needs the fixture.
 
 ## Next steps
 
-1. The user finishes routing. Then: DRC, Gerbers (4-layer JLCPCB order),
+1. The board still has the INA181 (SOT-23-6), R2 and R3: "Update PCB from
+   Schematic" brings in the INA180A3 (SOT-23-5, pinout A) and the 10 mΩ
+   shunt value. Keep IN+/IN− as Kelvin traces from the R1 pads.
+   The user finishes routing. Then: DRC, Gerbers (4-layer JLCPCB order),
    and a commit of the board.
 2. Mouser part numbers and the order list (`docs/todo.md`), including the
    crystal (its load capacitance sets the 15 pF caps), the TPS63802DLAR and
