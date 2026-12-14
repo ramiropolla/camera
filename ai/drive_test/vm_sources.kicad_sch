@@ -9097,9 +9097,13 @@
 			)
 		)
 	)
+	(no_connect
+		(at 240.03 257.81)
+		(uuid "e6fe444c-e955-5b10-9bdf-f182ce3d038a")
+	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 240.03 257.81 0)
+		(at 240.03 260.35 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9107,9 +9111,9 @@
 			)
 			(justify left)
 		)
-		(uuid "46d4f050-1910-5397-848f-2e9d63cbe127")
+		(uuid "549dc98a-7d45-5f4a-bb3f-b8ca7c30f9fd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 240.03 257.81 0)
+			(at 240.03 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9117,10 +9121,6 @@
 				(hide yes)
 			)
 		)
-	)
-	(no_connect
-		(at 240.03 260.35)
-		(uuid "18e52757-a22d-554f-b7fe-36b46ba796c3")
 	)
 	(global_label "VM"
 		(shape passive)

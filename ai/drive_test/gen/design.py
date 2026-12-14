@@ -137,11 +137,12 @@ sh.block("MCP1727 LDO, 3.0 V fixed", [
 ])
 relay_parts = []
 for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT", "SRC_802"], 1):
-    # COM on pad 1 only: pad 12 is tied to it inside the relay.
+    # COM on one pad only: pads 1 and 12 are tied inside the relay.
+    com = 12 if src == "VBAT" else 1
     relay_parts += [
         Part(f"K{i}", "drive_test:HK4100F", "HK4100F-DC5V-SHG",
              "Relay_THT:Relay_SPDT_HJR-4102",
-             {1: src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
+             {com: src, "NO": "VM", "COIL+": "5V_USB", "COIL-": f"RLY{i}_N"}),
     ]
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
          "direct, K6 TPS63802). Relay NO/NC pins unverified.",
