@@ -84,6 +84,7 @@ sh.block("MCU supply: jumper selects VBAT, VM or the 3.0 V LDO", [
     C("C3", "VBAT", "1u"), C("C4", "V3V0_MCU", "1u"),
     HDR2("J3", ["VBAT", "VMCU", "VM", "VMCU", "V3V0_MCU", "VMCU"], "MCU supply", H2x3),
     TP("TP6", "VMCU"), PWRFLAG("VMCU"),
+    TP("TP35", "V3V0_MCU"), TP("TP36", "GND"),
 ])
 sheets.append(sh)
 
