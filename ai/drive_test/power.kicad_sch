@@ -3827,7 +3827,7 @@
 			)
 		)
 	)
-	(global_label "VM"
+	(global_label "V3V0_MCU"
 		(shape passive)
 		(at 99.06 123.19 180)
 		(fields_autoplaced yes)
@@ -3869,7 +3869,7 @@
 			)
 		)
 	)
-	(global_label "V3V0_MCU"
+	(global_label "VM"
 		(shape passive)
 		(at 99.06 125.73 180)
 		(fields_autoplaced yes)

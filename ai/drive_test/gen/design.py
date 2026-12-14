@@ -82,7 +82,7 @@ sh.block("MCU supply: jumper selects VBAT, VM or the 3.0 V LDO", [
     Part("U2", "Regulator_Linear:TLV75530PDBV", "TLV75530PDBV",
          "Package_TO_SOT_SMD:SOT-23-5", {1: "VBAT", 2: "GND", 3: "VBAT", 5: "V3V0_MCU"}),
     C("C3", "VBAT", "1u"), C("C4", "V3V0_MCU", "1u"),
-    HDR2("J3", ["VBAT", "VMCU", "VM", "VMCU", "V3V0_MCU", "VMCU"], "MCU supply", H2x3),
+    HDR2("J3", ["VBAT", "VMCU", "V3V0_MCU", "VMCU", "VM", "VMCU"], "MCU supply", H2x3),
     TP("TP6", "VMCU"), PWRFLAG("VMCU"),
     TP("TP35", "V3V0_MCU"), TP("TP36", "GND"),
 ])
