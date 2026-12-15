@@ -71,8 +71,8 @@ sh.block("Battery input (14500 pigtail or bench supply). No reverse protection: 
 sh.block("VBAT current sense, 1 V/A", [
     R("R1", "BAT_IN", "VBAT", "10m 1%", "Resistor_SMD:R_2512_6332Metric"),
     Part("U1", "Amplifier_Current:INA180A3", "INA180A3", "Package_TO_SOT_SMD:SOT-23-5",
-         {1: "I_BAT", 2: "GND", 3: "BAT_IN", 4: "VBAT", 5: "3V3_FIX"}),
-    C("C1", "3V3_FIX", "100n"),
+         {1: "I_BAT", 2: "GND", 3: "BAT_IN", 4: "VBAT", 5: "V3V0_MCU"}),
+    C("C1", "V3V0_MCU", "100n"),
     R("R4", "I_BAT", "I_BAT_ADC", "1k"),
     C("C2", "I_BAT_ADC", "1n"),
     TP("TP4", "I_BAT"), TP("TP5", "VBAT"),
@@ -250,14 +250,14 @@ sheets.append(sh)
 sh = Sheet("fixture", "Fixture (RP2040-Zero)", lib)
 sh.block("RP2040-Zero on 1x9 + 1x9 + 1x5 female headers. 3.3 V logic: series resistors to the DUT.", [
     Part("A1", "drive_test:RP2040-Zero", "RP2040-Zero", "drive_test:RP2040-Zero_Socket_BottomRow",
-         {"5V": "5V_USB", "GND": "GND", "3V3": "3V3_FIX", "GP29": "RLYG6",
+         {"5V": "5V_USB", "GND": "GND", "GP29": "RLYG6",
           "GP28": "I_BAT_ADC", "GP27": "FIX_VM_ADC", "GP26": "FIX_VBAT_ADC",
           "GP15": "RLYG5", "GP14": "RLYG4", "GP0": "FIX_TX", "GP1": "FIX_RX",
           "GP2": "FIX_SCK", "GP3": "FIX_MOSI", "GP4": "FIX_MISO", "GP5": "FIX_RST",
           "GP6": "RLYG1", "GP7": "RLYG2", "GP8": "RLYG3",
           "GP9": "FIX_EN_TPS", "GP10": "FIX_EN_AP61", "GP11": "FIX_EN_AP73",
           "GP12": "FIX_EN_MCP", "GP13": "FIX_EN_802"}),
-    C("C41", "5V_USB", "10u"), C("C42", "3V3_FIX", "100n"),
+    C("C41", "5V_USB", "10u"),
     R("R38", "FIX_TX", "DUT_RXD", "4.7k"), R("R39", "DUT_TXD", "FIX_RX", "4.7k"),
     R("R40", "FIX_SCK", "SCK", "1k"), R("R41", "FIX_MOSI", "MOSI", "1k"), R("R42", "MISO", "FIX_MISO", "4.7k"),
     Part("Q1", "Transistor_FET:BSS138", "BSS138", SOT23,

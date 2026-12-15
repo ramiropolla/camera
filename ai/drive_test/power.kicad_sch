@@ -2404,7 +2404,7 @@
 	)
 	(symbol
 		(lib_id "Amplifier_Current:INA180A3")
-		(at 53.34 80.01 0)
+		(at 53.34 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2412,7 +2412,7 @@
 		(dnp no)
 		(uuid "e1007053-6b62-556f-9315-5e7847fe3703")
 		(property "Reference" "U1"
-			(at 45.72 68.58 0)
+			(at 45.72 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2421,7 +2421,7 @@
 			)
 		)
 		(property "Value" "INA180A3"
-			(at 45.72 71.12 0)
+			(at 45.72 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2430,7 +2430,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 53.34 80.01 0)
+			(at 53.34 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2439,7 +2439,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 53.34 80.01 0)
+			(at 53.34 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2473,7 +2473,7 @@
 	)
 	(global_label "I_BAT"
 		(shape passive)
-		(at 60.96 80.01 0)
+		(at 60.96 81.28 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2483,7 +2483,7 @@
 		)
 		(uuid "437ff96b-7431-52f2-b972-b2a10a999af0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 80.01 0)
+			(at 60.96 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2494,7 +2494,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 87.63 0)
+		(at 50.8 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -2502,7 +2502,7 @@
 		(dnp no)
 		(uuid "16aa72be-345b-578d-a834-5de5ff6cde42")
 		(property "Reference" "#PWR83733"
-			(at 50.8 83.82 0)
+			(at 50.8 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2512,7 +2512,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 86.36 0)
+			(at 50.8 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2522,7 +2522,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 87.63 0)
+			(at 50.8 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2531,7 +2531,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 50.8 87.63 0)
+			(at 50.8 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2553,7 +2553,7 @@
 	)
 	(global_label "BAT_IN"
 		(shape passive)
-		(at 45.72 77.47 180)
+		(at 45.72 78.74 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2563,7 +2563,7 @@
 		)
 		(uuid "8c76dc6e-5480-572d-83eb-e5c77107d1f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.72 77.47 0)
+			(at 45.72 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2574,7 +2574,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 45.72 82.55 180)
+		(at 45.72 83.82000000000001 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2584,7 +2584,7 @@
 		)
 		(uuid "187bbdf4-a882-5203-917b-28a23027a999")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.72 82.55 0)
+			(at 45.72 83.82000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2593,9 +2593,9 @@
 			)
 		)
 	)
-	(global_label "3V3_FIX"
+	(global_label "V3V0_MCU"
 		(shape passive)
-		(at 50.8 72.39 90)
+		(at 50.8 73.66 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2605,7 +2605,7 @@
 		)
 		(uuid "3da0e88e-ebb6-5d16-957f-9aaae2261759")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 50.8 72.39 0)
+			(at 50.8 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2616,7 +2616,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 76.2 76.2 0)
+		(at 76.2 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2624,7 +2624,7 @@
 		(dnp no)
 		(uuid "4c46ef9d-e0b8-5aa2-a343-93bc158894b1")
 		(property "Reference" "C1"
-			(at 78.74 74.93 0)
+			(at 78.74 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2633,7 +2633,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 78.74 77.47 0)
+			(at 78.74 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2642,7 +2642,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 76.2 76.2 0)
+			(at 76.2 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2651,7 +2651,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 76.2 76.2 0)
+			(at 76.2 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2674,9 +2674,9 @@
 			)
 		)
 	)
-	(global_label "3V3_FIX"
+	(global_label "V3V0_MCU"
 		(shape passive)
-		(at 76.2 72.39 90)
+		(at 76.2 73.66 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2686,7 +2686,7 @@
 		)
 		(uuid "89c18ece-559c-5f87-a5c9-07a1b510eb12")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 72.39 0)
+			(at 76.2 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2697,7 +2697,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 76.2 80.01 0)
+		(at 76.2 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -2705,7 +2705,7 @@
 		(dnp no)
 		(uuid "6c27c881-7ada-5d39-96f3-15b13a4ab9b4")
 		(property "Reference" "#PWR04982"
-			(at 76.2 76.2 0)
+			(at 76.2 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2715,7 +2715,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 78.74 0)
+			(at 76.2 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2725,7 +2725,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 80.01 0)
+			(at 76.2 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2734,7 +2734,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 76.2 80.01 0)
+			(at 76.2 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3233,7 +3233,7 @@
 	)
 	(text "MCU supply: jumper selects VBAT, VM or the 3.0 V LDO"
 		(exclude_from_sim no)
-		(at 15.24 105.28 0)
+		(at 15.24 106.28 0)
 		(effects
 			(font
 				(size 2.0 2.0)
@@ -3244,7 +3244,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:TLV75530PDBV")
-		(at 35.56 123.19 0)
+		(at 35.56 124.46000000000001 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3252,7 +3252,7 @@
 		(dnp no)
 		(uuid "5e3e54e8-8af1-5f96-973f-704441bbcd8a")
 		(property "Reference" "U2"
-			(at 30.48 114.94 0)
+			(at 30.48 116.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3261,7 +3261,7 @@
 			)
 		)
 		(property "Value" "TLV75530PDBV"
-			(at 30.48 117.48 0)
+			(at 30.48 118.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3270,7 +3270,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 35.56 123.19 0)
+			(at 35.56 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3279,7 +3279,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 123.19 0)
+			(at 35.56 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3313,7 +3313,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 27.94 120.65 180)
+		(at 27.94 121.92 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3323,7 +3323,7 @@
 		)
 		(uuid "282ce37d-a17d-50e3-8dbb-d44d1cb5dc74")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.94 120.65 0)
+			(at 27.94 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3334,7 +3334,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 130.81 0)
+		(at 35.56 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3342,7 +3342,7 @@
 		(dnp no)
 		(uuid "fb6cbb4a-1289-5da1-a501-a98dcd9a5880")
 		(property "Reference" "#PWR66668"
-			(at 35.56 127.0 0)
+			(at 35.56 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3352,7 +3352,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 129.54 0)
+			(at 35.56 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3362,7 +3362,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 130.81 0)
+			(at 35.56 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3371,7 +3371,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 130.81 0)
+			(at 35.56 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3393,7 +3393,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 27.94 123.19 180)
+		(at 27.94 124.46000000000001 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3403,7 +3403,7 @@
 		)
 		(uuid "b526190e-2428-5cf3-abb6-25f3c1280a29")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.94 123.19 0)
+			(at 27.94 124.46000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3414,7 +3414,7 @@
 	)
 	(global_label "V3V0_MCU"
 		(shape passive)
-		(at 43.18 120.65 0)
+		(at 43.18 121.92 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3424,7 +3424,7 @@
 		)
 		(uuid "8fd830ef-2cdf-5508-91b3-0df23035a00f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 120.65 0)
+			(at 43.18 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3435,7 +3435,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 62.230000000000004 123.19 0)
+		(at 62.230000000000004 124.46000000000001 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3443,7 +3443,7 @@
 		(dnp no)
 		(uuid "3223e78b-08c4-5104-86cf-4a6de10e134f")
 		(property "Reference" "C3"
-			(at 64.77 121.92 0)
+			(at 64.77 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3452,7 +3452,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 64.77 124.46 0)
+			(at 64.77 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3461,7 +3461,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 62.23 123.19 0)
+			(at 62.23 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3470,7 +3470,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 62.23 123.19 0)
+			(at 62.23 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3495,7 +3495,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 62.230000000000004 119.38 90)
+		(at 62.230000000000004 120.65 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3505,7 +3505,7 @@
 		)
 		(uuid "b60406c3-1bcb-5820-a441-ec2d8e3f81e7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.230000000000004 119.38 0)
+			(at 62.230000000000004 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3516,7 +3516,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 62.230000000000004 127.0 0)
+		(at 62.230000000000004 128.27 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3524,7 +3524,7 @@
 		(dnp no)
 		(uuid "df70fbdf-1000-582f-99d9-411e2d245422")
 		(property "Reference" "#PWR12536"
-			(at 62.23 123.19 0)
+			(at 62.23 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3534,7 +3534,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 62.23 125.73 0)
+			(at 62.23 127.0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3544,7 +3544,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 62.23 127.0 0)
+			(at 62.23 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3553,7 +3553,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 62.23 127.0 0)
+			(at 62.23 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3715,7 +3715,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
-		(at 104.14 123.19 0)
+		(at 104.14 124.46000000000001 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3723,7 +3723,7 @@
 		(dnp no)
 		(uuid "d6d32676-c9a3-5ccf-bc77-fae3e6a82cd8")
 		(property "Reference" "J3"
-			(at 102.87 115.57 0)
+			(at 102.87 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3732,7 +3732,7 @@
 			)
 		)
 		(property "Value" "MCU supply"
-			(at 102.87 118.11 0)
+			(at 102.87 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3741,7 +3741,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
-			(at 104.14 123.19 0)
+			(at 104.14 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3750,7 +3750,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 104.14 123.19 0)
+			(at 104.14 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3787,7 +3787,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 99.06 120.65 180)
+		(at 99.06 121.92 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3797,7 +3797,7 @@
 		)
 		(uuid "4640f358-e960-537c-8e6a-7ec3441340a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 120.65 0)
+			(at 99.06 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3808,7 +3808,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 111.76 120.65 0)
+		(at 111.76 121.92 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3818,7 +3818,7 @@
 		)
 		(uuid "11cf4494-5684-57ad-a4b5-732717fd6227")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 120.65 0)
+			(at 111.76 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3829,7 +3829,7 @@
 	)
 	(global_label "V3V0_MCU"
 		(shape passive)
-		(at 99.06 123.19 180)
+		(at 99.06 124.46000000000001 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3839,7 +3839,7 @@
 		)
 		(uuid "ee78eddf-9c23-5902-95b2-a71011815eb0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 123.19 0)
+			(at 99.06 124.46000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3850,7 +3850,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 111.76 123.19 0)
+		(at 111.76 124.46000000000001 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3860,7 +3860,7 @@
 		)
 		(uuid "369fce2b-91a7-5c57-b371-937400c450d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 123.19 0)
+			(at 111.76 124.46000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3871,7 +3871,7 @@
 	)
 	(global_label "VM"
 		(shape passive)
-		(at 99.06 125.73 180)
+		(at 99.06 127.0 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3881,7 +3881,7 @@
 		)
 		(uuid "da539cc9-9c75-5b38-a3e4-19de2b175c59")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 125.73 0)
+			(at 99.06 127.0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3892,7 +3892,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 111.76 125.73 0)
+		(at 111.76 127.0 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3902,7 +3902,7 @@
 		)
 		(uuid "4ec6ec7a-6f2b-585b-8cae-d1c9b2a55031")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 125.73 0)
+			(at 111.76 127.0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3913,7 +3913,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 127.0 113.03 0)
+		(at 127.0 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3921,7 +3921,7 @@
 		(dnp no)
 		(uuid "4e13c383-8d02-5eb1-ae48-27554885f22d")
 		(property "Reference" "TP6"
-			(at 129.54 111.76 0)
+			(at 129.54 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3930,7 +3930,7 @@
 			)
 		)
 		(property "Value" "VMCU"
-			(at 129.54 114.3 0)
+			(at 129.54 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3939,7 +3939,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 127.0 113.03 0)
+			(at 127.0 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3948,7 +3948,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 127.0 113.03 0)
+			(at 127.0 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3970,7 +3970,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 127.0 113.03 270)
+		(at 127.0 114.3 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3980,7 +3980,7 @@
 		)
 		(uuid "8fa79647-54b9-5eba-a6ec-cec5ab8db9db")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127.0 113.03 0)
+			(at 127.0 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3991,7 +3991,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 142.24 113.03 0)
+		(at 142.24 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3999,7 +3999,7 @@
 		(dnp no)
 		(uuid "a4eca652-958d-5f9f-b8f6-58a5ab317718")
 		(property "Reference" "#FLG72428"
-			(at 142.24 109.22 0)
+			(at 142.24 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4009,7 +4009,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 142.24 111.76 0)
+			(at 142.24 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4018,7 +4018,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 113.03 0)
+			(at 142.24 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4027,7 +4027,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 142.24 113.03 0)
+			(at 142.24 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4049,7 +4049,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 142.24 113.03 270)
+		(at 142.24 114.3 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4059,7 +4059,7 @@
 		)
 		(uuid "da2a9ba3-de31-5d42-9e94-a4bb5425a79a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 113.03 0)
+			(at 142.24 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4070,7 +4070,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 161.29 113.03 0)
+		(at 161.29 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4078,7 +4078,7 @@
 		(dnp no)
 		(uuid "954bf295-2da6-562c-becd-585fa0c8f4d3")
 		(property "Reference" "TP35"
-			(at 163.83 111.76 0)
+			(at 163.83 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4087,7 +4087,7 @@
 			)
 		)
 		(property "Value" "V3V0_MCU"
-			(at 163.83 114.3 0)
+			(at 163.83 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4096,7 +4096,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 161.29 113.03 0)
+			(at 161.29 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4105,7 +4105,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 161.29 113.03 0)
+			(at 161.29 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4127,7 +4127,7 @@
 	)
 	(global_label "V3V0_MCU"
 		(shape passive)
-		(at 161.29 113.03 270)
+		(at 161.29 114.3 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4137,7 +4137,7 @@
 		)
 		(uuid "38d254d2-dd69-5000-8cf6-4d997cc6a9d7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 161.29 113.03 0)
+			(at 161.29 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4148,7 +4148,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 180.34 113.03 0)
+		(at 180.34 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4156,7 +4156,7 @@
 		(dnp no)
 		(uuid "d7e2c04f-4d83-5366-af76-1c768c08f2c4")
 		(property "Reference" "TP36"
-			(at 182.88 111.76 0)
+			(at 182.88 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4165,7 +4165,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 182.88 114.3 0)
+			(at 182.88 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4174,7 +4174,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 180.34 113.03 0)
+			(at 180.34 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4183,7 +4183,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 180.34 113.03 0)
+			(at 180.34 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4205,7 +4205,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 180.34 113.03 0)
+		(at 180.34 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4213,7 +4213,7 @@
 		(dnp no)
 		(uuid "deb585e1-a24a-59a3-be62-f334daa93ea7")
 		(property "Reference" "#PWR49703"
-			(at 180.34 109.22 0)
+			(at 180.34 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4223,7 +4223,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.34 111.76 0)
+			(at 180.34 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4233,7 +4233,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 113.03 0)
+			(at 180.34 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4242,7 +4242,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 180.34 113.03 0)
+			(at 180.34 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)

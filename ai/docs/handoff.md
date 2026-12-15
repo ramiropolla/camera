@@ -82,7 +82,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
 - **Net classes:**
   - Power 0.8 mm: battery, VM, regulator outputs, inductor nodes,
     motor/solenoid outputs.
-  - Supply 0.4 mm: MCU rails, 5V_USB, 3V3_FIX, relay coil nets.
+  - Supply 0.4 mm: MCU rails, 5V_USB, relay coil nets.
 - **Placement:**
   - SMD parts sit in a 50 × 50 mm hot-plate zone on the left (marked on
     User.1). Outside it, soldered by iron:
