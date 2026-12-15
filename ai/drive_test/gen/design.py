@@ -270,7 +270,7 @@ sh.block("Relay coil drivers (coils from the module's 5V pin; flyback diodes and
     Part("U9", "Transistor_Array:ULN2003A", "ULN2003LV",
          "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
          {**{i: f"RLYG{i}" for i in range(1, 7)}, 8: "GND", 9: "5V_USB",
-          11: "RLY1_N", 12: "RLY5_N", 13: "RLY6_N", 14: "RLY3_N", 15: "RLY2_N",
+          11: "RLY5_N", 12: "RLY1_N", 13: "RLY6_N", 14: "RLY3_N", 15: "RLY2_N",
           16: "RLY4_N"}),
     C("C43", "5V_USB", "100n"),
 ])

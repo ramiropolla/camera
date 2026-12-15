@@ -3920,7 +3920,7 @@
 		(at 48.26 138.43)
 		(uuid "24603b41-adcc-500b-84a0-71d306a74d1c")
 	)
-	(global_label "RLY1_N"
+	(global_label "RLY5_N"
 		(shape passive)
 		(at 48.26 135.89000000000001 0)
 		(fields_autoplaced yes)
@@ -3941,7 +3941,7 @@
 			)
 		)
 	)
-	(global_label "RLY5_N"
+	(global_label "RLY1_N"
 		(shape passive)
 		(at 48.26 133.35 0)
 		(fields_autoplaced yes)
