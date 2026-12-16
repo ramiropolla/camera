@@ -38,6 +38,8 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
+  - U6 becomes the MCP1727-ADJE/SN: pin 7 moves from SRC_MCP to FB_MCP,
+    with new divider R64/R65 and VM jumper J29 (R66, R67).
   - RV1, R22, R23, R25, R26, R27, R28, C28, J14, J15, J16 and TP15
     disappear. R21/R24 become 4.7 kΩ; U7 VREF and C29 go to V3V0_MCU.
   - New VM jumpers J25–J28 with R56–R63, next to each FB pin (TPS63020,
@@ -168,7 +170,7 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 | 1 | TPS63020 buck-boost (DSJ) | VINA tied to VIN; PS/SYNC tied high (forced PWM); VM jumpers J25 |
 | 2 | AP61300 buck (SOT-563) | EN on the R12/R13 divider = forced PWM; hiccups after 0.6 ms at its 3.2 A limit; VM jumpers J26 |
 | 3 | AP7362 LDO | adjustable, 3.04 V; VM jumpers J27 |
-| 4 | MCP1727-3002 LDO | fixed 3.0 V |
+| 4 | MCP1727-ADJE LDO | adjustable, 3.01 V; VM jumpers J29 |
 | 5 | VBAT direct | firmware scales PWM by VBAT |
 | 6 | TPS63802 buck-boost (DLA) | MODE tied high (forced PWM); final-board candidate; VM jumpers J28 |
 

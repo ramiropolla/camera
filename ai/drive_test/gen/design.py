@@ -133,10 +133,13 @@ sh.block("AP7362 LDO. VM jumpers (change with EN off): none 3.04 V, A 3.3 V, B 3
     R("R16", "EN_AP73", "GND", "1M"),
     TP("TP9", "SRC_AP73"), TP("TP31", "GND"),
 ])
-sh.block("MCP1727 LDO, 3.0 V fixed", [
-    Part("U6", "Regulator_Linear:MCP1727-3002xSN", "MCP1727-3002E/SN",
+sh.block("MCP1727 LDO. VM jumpers (change with EN off): none 3.0 V, A 3.3 V, B 3.6 V, both 3.9 V", [
+    Part("U6", "Regulator_Linear:MCP1727-ADJxSN", "MCP1727-ADJE/SN",
          "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-         {1: "VBAT", 3: "EN_MCP", 4: "GND", 7: "SRC_MCP", 8: "SRC_MCP"}),
+         {1: "VBAT", 3: "EN_MCP", 4: "GND", 7: "FB_MCP", 8: "SRC_MCP"}),
+    R("R64", "SRC_MCP", "FB_MCP", "63.4k 1%"), R("R65", "FB_MCP", "GND", "10k 1%"),
+    R("R66", "FB_MCP", "VSA_MCP", "88.7k 1%"), R("R67", "FB_MCP", "VSB_MCP", "44.2k 1%"),
+    HDR2("J29", ["VSA_MCP", "GND", "VSB_MCP", "GND"], "VM MCP", H2x2),
     C("C19", "VBAT", "10u"), C("C20", "SRC_MCP", "10u"), C("C21", "SRC_MCP", "22u"),
     R("R17", "EN_MCP", "GND", "1M"),
     TP("TP10", "SRC_MCP"), TP("TP32", "GND"),

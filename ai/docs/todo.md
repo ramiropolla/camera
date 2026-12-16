@@ -7,7 +7,7 @@ source in Europe (Mouser) or wait for one big order from China. LCSC also
 charges the user ~€25 per order.
 
 - **Mouser** (free EU shipping over ~€50, duties included): DRV8411APWPR,
-  TPS63020DSJR, ATmega328P-AU, MCP1727-3002E/SN and MCP1727 adjustable,
+  TPS63020DSJR, ATmega328P-AU, MCP1727-ADJE/SN (adjustable),
   AP61300, AP7362 adjustable, TPS63802DLAR + Coilcraft XFL4020-471ME, a 3.0 V LDO for the MCU supply option,
   INA180A3IDBVR + 10 mΩ 2512 shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
   headers for the RP2040-Zero, 8 MHz crystal, ULN2003LVDR (relay

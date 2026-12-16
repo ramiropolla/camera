@@ -11,11 +11,12 @@ Newest first. Each entry: what was decided, why, and what is still open.
   will probably use 3.3 V, 3.6 V or VBAT direct with PWM. Measure frame
   rate, motor temperature after a 15 s burst, and braking accuracy at each
   voltage.
-- **VM voltage jumpers** (J25–J28): one 2×2 header each on
-  the TPS63020, TPS63802, AP61300 and AP7362 feedback dividers. Each jumper
-  adds a resistor in parallel with the bottom resistor: none 3.0 V, A
-  3.3 V, B 3.6 V, both ≈ 3.9 V. The MCP1727 stays a fixed 3.0 V baseline.
-  The AP61300 and AP7362 can't exceed VBAT: below their setpoint they pass
+- **VM voltage jumpers** (J25–J29): one 2×2 header each on
+  the TPS63020, TPS63802, AP61300, AP7362 and MCP1727 feedback dividers.
+  Each jumper adds a resistor in parallel with the bottom resistor: none
+  3.0 V, A 3.3 V, B 3.6 V, both ≈ 3.9 V. The MCP1727 becomes the
+  adjustable MCP1727-ADJE/SN (same footprint, pin 7 = ADJ, 0.410 V).
+  The AP61300, AP7362 and MCP1727 can't exceed VBAT: below their setpoint they pass
   VBAT minus their switch/pass resistance, so at 3.6 V they act as VBAT
   direct with a ceiling.
 - **No DRV8411A current regulation.** VREF is fixed and ITRIP sits above
