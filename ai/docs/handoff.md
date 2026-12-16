@@ -149,8 +149,8 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
   - RIPROPI: 10 kΩ fitted per bridge, plus jumper-added 6.8 k / 3.3 k (J14,
     J15).
   - VREF from trimmer / ATmega PWM / VM (J16). ITRIP = VREF / (RIPROPI ×
-    200 µA/A). Avoid the camera_standalone mistake: 47 kΩ with VREF = VM gave
-    ITRIP ≈ 0.35 A and masked braking.
+    200 µA/A). camera_standalone's schematic shows 47 kΩ, but the fitted
+    value was different and current regulation never tripped there.
   - Autosleep after ~1 ms of coast on both bridges (100 µs wake).
 - **Solenoid:** 2.1–2.5 Ω (measured), so up to ~2 A at 4.2 V. The 1.5 A
   LDOs current-limit with it held: hold by PWM or ITRIP.

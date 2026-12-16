@@ -31,14 +31,12 @@ Paths are relative to the repo root (`../` from here).
   2.85 × 1.58 mm with tabs out to 4.4 mm. KiCad 9 has no stock footprint
   for it, so it needs a custom one from TI's land pattern (datasheet p. 33).
 
-- **DRV8411A current regulation was almost certainly active during the
-  braking tests.** VREF is tied to VM and RIPROPI = 47 kΩ, so
-  ITRIP = VREF / (RIPROPI × 200 µA/A) ≈ 0.35 A at VM = 3.3 V. Motor inrush and
-  reverse-braking currents exceed that, so the driver chopped (brake for 20 µs,
-  re-drive) and held the current at ITRIP, and IPROPI clamped at VREF. That
-  masks the current signature of the motor stopping. Size RIPROPI so that
-  ITRIP is above the stall/plugging current and VIPROPI stays inside the ADC
-  range (≤ VM − 1.25 V), or give VREF its own voltage.
+- **The schematic's RIPROPI is not the fitted value.** It shows VREF tied to
+  VM and RIPROPI = 47 kΩ, which would give
+  ITRIP = VREF / (RIPROPI × 200 µA/A) ≈ 0.35 A at VM = 3.3 V. The user
+  fitted a different value, and current regulation never tripped during the
+  braking tests. Size RIPROPI so that ITRIP is above the stall/plugging
+  current and VIPROPI stays inside the ADC range (≤ VM − 1.25 V).
 - **The zero-speed signature depends on the braking mode.**
   - Reverse drive (plugging): I = (V + E)/R. At standstill I = V/R (stall
     current), not 0, and current keeps falling as the motor spins up in reverse.
