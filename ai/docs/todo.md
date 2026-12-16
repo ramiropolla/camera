@@ -23,14 +23,21 @@ charges the user ~€25 per order.
   A cheap bench supply at 3.0 V showed 0.55–0.8 A, 0.9 A at 3.3 V (lead and
   contact resistance included). Design for ~2 A worst case (4.2 V, VBAT
   direct): the 1.5 A LDOs current-limit with the solenoid held, so hold by
-  PWM or ITRIP. Real pull-in/hold currents get measured on the board
-  (IPROPI B).
+  PWM. Real pull-in/hold currents get measured on the board (IPROPI B),
+  including the lowest hold current that survives motor vibration.
 - On the test board: each converter's idle input current in forced PWM
   (multimeter on µA in series with the cell; the INA180 can't resolve µA),
   and the delay/droop from EN to motor start.
 - HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
   NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7
   (see `datasheets/hk4100f.md`).
+
+## Firmware (drive_test)
+
+- Stop the motor as soon as film-sensor pulses stop at the end of the roll:
+  a stall at up to 3.9 V draws the full stall current.
+- If back-EMF or IPROPI readings are noisy while the other bridge PWMs,
+  sample the ADC at a fixed point of the PWM cycle.
 
 ## Flash (`../flash_smd`, built and working)
 

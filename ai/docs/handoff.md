@@ -38,6 +38,10 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
+  - RV1, R22, R23, R25, R26, R27, R28, C28, J14, J15, J16 and TP15
+    disappear. R21/R24 become 4.7 kΩ; U7 VREF and C29 go to V3V0_MCU.
+  - New VM jumpers J25–J28 with R56–R63, next to each FB pin (TPS63020,
+    AP61300, AP7362, TPS63802). New test loop TP37 on PD3 (spare).
 
 ## Project files and tooling
 
@@ -138,22 +142,22 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 - **ATmega pins:**
   - AIN1/AIN2 on PD6/PD5 (OC0A/OC0B), BIN1/BIN2 on PB1/PB2 (OC1A/OC1B), all
     off the ISP lines.
-  - Film sensor on PB0 (ICP1), nFAULT on PD2, VREF PWM on PD3, flash on PD4,
+  - Film sensor on PB0 (ICP1), nFAULT on PD2, flash on PD4,
     trigger marker on PD7.
   - ADC: IPROPI A/B (PC0/PC1), VBAT/VM dividers (PC2/PC3), back-EMF
     (ADC6/ADC7).
-  - PC4/PC5 spare, on test loops.
+  - PC4/PC5/PD3 spare, on test loops.
 - **VBAT current sense:** 10 mΩ + INA180A3 (1 V/A) to RP2040 GP28.
   Microamps need a multimeter instead.
 - **DRV8411A:** bridge A = motor (J17), bridge B = solenoid (J18).
-  - RIPROPI: 10 kΩ fitted per bridge, plus jumper-added 6.8 k / 3.3 k (J14,
-    J15).
-  - VREF from trimmer / ATmega PWM / VM (J16). ITRIP = VREF / (RIPROPI ×
-    200 µA/A). camera_standalone's schematic shows 47 kΩ, but the fitted
-    value was different and current regulation never tripped there.
+  - No current regulation in use: VREF = V3V0_MCU (3.0 V), RIPROPI 4.7 kΩ
+    per bridge, so ITRIP = VREF / (RIPROPI × 200 µA/A) = 3.2 A, above every
+    load current and below OCP (4 A min). IPROPI reads 0.94 V/A.
+    camera_standalone's schematic shows 47 kΩ, but the fitted value was
+    different and current regulation never tripped there.
   - Autosleep after ~1 ms of coast on both bridges (100 µs wake).
 - **Solenoid:** 2.1–2.5 Ω (measured), so up to ~2 A at 4.2 V. The 1.5 A
-  LDOs current-limit with it held: hold by PWM or ITRIP.
+  LDOs current-limit with it held: hold by PWM.
 - **Back-EMF dividers, film sensor input, flash trigger output** as in
   `design.py`.
 
@@ -161,12 +165,17 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 
 | # | Source | Notes |
 |---|---|---|
-| 1 | TPS63020 buck-boost (DSJ) | VINA tied to VIN; PS/SYNC tied high (forced PWM) |
-| 2 | AP61300 buck (SOT-563) | EN on the R12/R13 divider = forced PWM; hiccups after 0.6 ms at its 3.2 A limit |
-| 3 | AP7362 LDO | adjustable, 3.04 V |
+| 1 | TPS63020 buck-boost (DSJ) | VINA tied to VIN; PS/SYNC tied high (forced PWM); VM jumpers J25 |
+| 2 | AP61300 buck (SOT-563) | EN on the R12/R13 divider = forced PWM; hiccups after 0.6 ms at its 3.2 A limit; VM jumpers J26 |
+| 3 | AP7362 LDO | adjustable, 3.04 V; VM jumpers J27 |
 | 4 | MCP1727-3002 LDO | fixed 3.0 V |
 | 5 | VBAT direct | firmware scales PWM by VBAT |
-| 6 | TPS63802 buck-boost (DLA) | MODE tied high (forced PWM); final-board candidate |
+| 6 | TPS63802 buck-boost (DLA) | MODE tied high (forced PWM); final-board candidate; VM jumpers J28 |
+
+VM jumpers (2×2, change only with the converter disabled): none 3.0 V, A
+3.3 V, B 3.6 V, both ≈ 3.9 V (AP7362: 3.04 / 3.3 / 3.6 / 3.86 V). Each adds
+a resistor from FB to GND in parallel with the bottom divider resistor;
+the resistor sits at the FB pin and the header on its GND side.
 
 **Relays:**
 - One HK4100F 5 V relay per source (K1–K6) on the source's output.

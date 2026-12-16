@@ -2,6 +2,40 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-16
+
+- **VM range 3.0–3.9 V on the test board.** Two lithium AA cells give up to
+  ~3.6 V, so the cameras' motors and solenoids already ran above 3 V in
+  normal use. Still don't overdrive the magnetics, but the limit is likely
+  above 3.0 V, and a higher VM gives a higher frame rate. The final board
+  will probably use 3.3 V, 3.6 V or VBAT direct with PWM. Measure frame
+  rate, motor temperature after a 15 s burst, and braking accuracy at each
+  voltage.
+- **VM voltage jumpers** (J25–J28): one 2×2 header each on
+  the TPS63020, TPS63802, AP61300 and AP7362 feedback dividers. Each jumper
+  adds a resistor in parallel with the bottom resistor: none 3.0 V, A
+  3.3 V, B 3.6 V, both ≈ 3.9 V. The MCP1727 stays a fixed 3.0 V baseline.
+  The AP61300 and AP7362 can't exceed VBAT: below their setpoint they pass
+  VBAT minus their switch/pass resistance, so at 3.6 V they act as VBAT
+  direct with a ceiling.
+- **No DRV8411A current regulation.** VREF is fixed and ITRIP sits above
+  every load current, so the chip never chops and IPROPI_A keeps its full
+  range for braking. VREF = V3V0_MCU (3.0 V) and RIPROPI 4.7 kΩ on both
+  bridges give ITRIP 3.2 A, just under the 4 A minimum OCP. The
+  trimmer/PWM/VM selection on VREF and the RIPROPI jumpers are gone (VREF =
+  VM would also exceed the 3.6 V VREF limit at VM 3.9 V). Supersedes the
+  open "Solenoid drive" entry.
+- **Solenoid pull-in and hold by PWM** on BIN1/BIN2 (Timer1), slow decay
+  (drive/brake) so IPROPI_B reads the coil current throughout and a
+  closed-loop hold current is possible. The motor PWMs on AIN1/AIN2
+  (Timer0), also slow decay.
+- **Flash mode sequence:** pull the solenoid in, drop to hold, then start
+  the motor. No braking per frame: one ordinary brake at the end of the
+  roll. Keeps the peak under the cell's 2 A.
+- **PWM from VBAT direct** at 20–30 kHz, duty scaled by VBAT_ADC (ATmega
+  1.1 V reference, calibrated per board; on the test board against the
+  fixture's FIX_VBAT_ADC).
+
 ## 2026-12-11
 
 - **VBAT current sense: INA180A3 + 10 mΩ, always fitted** (supersedes the
@@ -155,7 +189,3 @@ Newest first. Each entry: what was decided, why, and what is still open.
   dry here, which can raise contact resistance over time. Gold-clad
   alternatives: Omron G5V-1 DC5 (KiCad footprint exists, Mouser) or
   Panasonic TQ2-5V.
-- **Solenoid drive.** Peak-and-hold (full current to pull in, then PWM or
-  DRV8411A current regulation to hold) would cut most of the hold load in
-  flash mode. Coils measure 2.1–2.5 Ω (up to ~2 A from a full cell).
-  Untested.
