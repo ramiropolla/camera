@@ -92,7 +92,7 @@ sheets.append(sh)
 # VM sources and selection relays
 # --------------------------------------------------------------------------
 sh = Sheet("vm_sources", "VM sources and relays", lib)
-sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
+sh.block("TPS63020 buck-boost (VINA tied to VIN). VM jumpers (change with EN off): none 3.0 V, A 3.3 V, B 3.6 V, both 3.9 V", [
     Part("U3", "drive_test:TPS63020", "TPS63020DSJ", "drive_test:TI_DSJ_VSON-14_3x4mm_P0.5mm",
          {"VIN": "VBAT", "VINA": "VBAT", "EN": "EN_TPS", "PS/SYNC": "VBAT",
           "L1": "LX1_TPS", "L2": "LX2_TPS", "VOUT": "SRC_TPS", "FB": "FB_TPS",
@@ -101,11 +101,13 @@ sh.block("TPS63020 buck-boost, 3.0 V (VINA tied to VIN)", [
     C("C5", "VBAT", "10u"), C("C6", "VBAT", "10u"), C("C7", "VBAT", "100n"),
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
+    R("R56", "FB_TPS", "VSA_TPS", "1.65M 1%"), R("R57", "FB_TPS", "VSB_TPS", "787k 1%"),
+    HDR2("J25", ["VSA_TPS", "GND", "VSB_TPS", "GND"], "VM TPS", H2x2),
     R("R7", "EN_TPS", "GND", "1M"),
     TP("TP7", "SRC_TPS"), TP("TP29", "GND"),
 ])
-sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13 (2.2 V, "
-         "below VIN - 0.2 V)", [
+sh.block("AP61300 buck, forced PWM: the fixture drives EN through R12/R13 (2.2 V, "
+         "below VIN - 0.2 V). VM jumpers (change with EN off): none 3.0 V, A 3.3 V, B 3.6 V, both 3.9 V", [
     Part("U4", "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
          {"VIN": "VBAT", "EN": "EN_AP61", "SW": "LX_AP61", "OUT": "SRC_AP61",
           "FB": "FB_AP61", "GND": "GND"}),
@@ -114,16 +116,20 @@ sh.block("AP61300 buck, 3.0 V, forced PWM: the fixture drives EN through R12/R13
     C("C12", "SRC_AP61", "22u"), C("C13", "SRC_AP61", "22u"), C("C14", "SRC_AP61", "22u"),
     C("C15", "SRC_AP61", "100u", fp=C1206),
     R("R9", "SRC_AP61", "FB_AP61", "200k 1%"), R("R10", "FB_AP61", "GND", "49.9k 1%"),
+    R("R58", "FB_AP61", "VSA_AP61", "402k 1%"), R("R59", "FB_AP61", "VSB_AP61", "200k 1%"),
+    HDR2("J26", ["VSA_AP61", "GND", "VSB_AP61", "GND"], "VM AP61", H2x2),
     R("R12", "FIX_EN_AP61", "EN_AP61", "100k"), R("R13", "EN_AP61", "GND", "200k"),
     TP("TP8", "SRC_AP61"), TP("TP30", "GND"),
 ])
-sh.block("AP7362 LDO, 3.04 V", [
+sh.block("AP7362 LDO. VM jumpers (change with EN off): none 3.04 V, A 3.3 V, B 3.6 V, both 3.86 V", [
     Part("U5", "drive_test:AP7362-ADJ", "AP7362-SP-13",
          "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm",
          {"IN": "VBAT", "EN": "EN_AP73", "OUT": "SRC_AP73", "ADJ": "FB_AP73",
           "GND": "GND", "EP": "GND"}),
     C("C16", "VBAT", "10u"), C("C17", "SRC_AP73", "10u"), C("C18", "SRC_AP73", "22u"),
     R("R14", "SRC_AP73", "FB_AP73", "40.2k 1%"), R("R15", "FB_AP73", "GND", "10k 1%"),
+    R("R60", "FB_AP73", "VSA_AP73", "93.1k 1%"), R("R61", "FB_AP73", "VSB_AP73", "43.2k 1%"),
+    HDR2("J27", ["VSA_AP73", "GND", "VSB_AP73", "GND"], "VM AP73", H2x2),
     R("R16", "EN_AP73", "GND", "1M"),
     TP("TP9", "SRC_AP73"), TP("TP31", "GND"),
 ])
@@ -147,7 +153,7 @@ for i, src in enumerate(["SRC_TPS", "SRC_AP61", "SRC_AP73", "SRC_MCP", "VBAT", "
 sh.block("Selection relays (K1 TPS63020, K2 AP61300, K3 AP7362, K4 MCP1727, K5 VBAT "
          "direct, K6 TPS63802). Relay NO/NC pins unverified.",
          relay_parts + [PWRFLAG("VM")])
-sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
+sh.block("TPS63802 buck-boost (EN, MODE must not float). VM jumpers (change with EN off): none 3.0 V, A 3.3 V, B 3.6 V, both 3.9 V", [
     Part("U10", "drive_test:TPS63802", "TPS63802DLA",
          "drive_test:TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
          {"VIN": "VBAT", "EN": "EN_802", "MODE": "VBAT", "L1": "LX1_802",
@@ -155,6 +161,8 @@ sh.block("TPS63802 buck-boost, 3.0 V (EN, MODE must not float)", [
     Part("L3", "Device:L", "0.47u XFL4020-471", L4020, {1: "LX1_802", 2: "LX2_802"}),
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
+    R("R62", "FB_802", "VSA_802", "825k 1%"), R("R63", "FB_802", "VSB_802", "412k 1%"),
+    HDR2("J28", ["VSA_802", "GND", "VSB_802", "GND"], "VM 802", H2x2),
     R("R50", "EN_802", "GND", "1M"),
     TP("TP28", "SRC_802"), TP("TP33", "GND"),
 ])
