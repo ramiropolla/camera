@@ -2418,7 +2418,7 @@
 			)
 		)
 	)
-	(global_label "FIX_EN_802"
+	(global_label "FIX_EN_MCP"
 		(shape passive)
 		(at 45.72 74.93 270)
 		(fields_autoplaced yes)
@@ -2439,7 +2439,7 @@
 			)
 		)
 	)
-	(global_label "FIX_EN_AP73"
+	(global_label "FIX_EN_AP61"
 		(shape passive)
 		(at 48.26 74.93 270)
 		(fields_autoplaced yes)
@@ -2460,7 +2460,7 @@
 			)
 		)
 	)
-	(global_label "FIX_EN_AP61"
+	(global_label "FIX_EN_AP73"
 		(shape passive)
 		(at 50.8 74.93 270)
 		(fields_autoplaced yes)
@@ -2481,7 +2481,7 @@
 			)
 		)
 	)
-	(global_label "FIX_EN_MCP"
+	(global_label "FIX_EN_802"
 		(shape passive)
 		(at 53.34 74.93 270)
 		(fields_autoplaced yes)
