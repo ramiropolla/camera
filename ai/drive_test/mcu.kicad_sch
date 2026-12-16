@@ -1958,7 +1958,7 @@
 			)
 		)
 	)
-	(global_label "VREF_PWM"
+	(global_label "SPARE_PD3"
 		(shape passive)
 		(at 58.42 99.06 0)
 		(fields_autoplaced yes)
@@ -4725,8 +4725,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2c07ec82-4b9e-5f47-88be-7da4bc73bf0e")
-		(property "Reference" "TP25"
+		(uuid "bcc6e4e2-1d50-5de9-a959-d84f3dfbcc37")
+		(property "Reference" "TP37"
 			(at 167.64 139.7 0)
 			(effects
 				(font
@@ -4735,7 +4735,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "SPARE_PD3"
 			(at 167.64 142.24 0)
 			(effects
 				(font
@@ -4763,6 +4763,84 @@
 			)
 		)
 		(pin "1"
+			(uuid "4e50547f-dee9-5939-ac8d-0e9de14699a5")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/7df339e7-0602-51a3-a235-8b169c31745e"
+					(reference "TP37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "SPARE_PD3"
+		(shape passive)
+		(at 165.1 140.97 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4db6ec96-0f0f-5141-9fae-644927f92f67")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 184.15 140.97 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c07ec82-4b9e-5f47-88be-7da4bc73bf0e")
+		(property "Reference" "TP25"
+			(at 186.69 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 186.69 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 184.15 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 184.15 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
 			(uuid "73bf3335-a50e-5951-8f2b-5e510d3ba301")
 		)
 		(instances
@@ -4776,7 +4854,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 165.1 140.97 0)
+		(at 184.15 140.97 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4784,7 +4862,7 @@
 		(dnp no)
 		(uuid "2c77ba15-f2ed-5bf9-b946-e96b709d5e42")
 		(property "Reference" "#PWR57786"
-			(at 165.1 137.16 0)
+			(at 184.15 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4794,7 +4872,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 165.1 139.7 0)
+			(at 184.15 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4804,7 +4882,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 140.97 0)
+			(at 184.15 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4813,7 +4891,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 165.1 140.97 0)
+			(at 184.15 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)

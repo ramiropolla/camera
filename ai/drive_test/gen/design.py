@@ -167,7 +167,7 @@ sh = Sheet("drive", "Motor/solenoid driver and camera connectors", lib)
 sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
     Part("U7", "drive_test:DRV8411A", "DRV8411APWPR",
          "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm",
-         {"AIN1": "AIN1", "AIN2": "AIN2", "BIN1": "BIN1", "BIN2": "BIN2", "VREF": "VREF",
+         {"AIN1": "AIN1", "AIN2": "AIN2", "BIN1": "BIN1", "BIN2": "BIN2", "VREF": "V3V0_MCU",
           "nFAULT": "NFAULT", "AOUT1": "AOUT1", "AOUT2": "AOUT2", "BOUT1": "BOUT1",
           "BOUT2": "BOUT2", "AIPROPI": "IPROPI_A", "BIPROPI": "IPROPI_B", "VM": "VM",
           "GND": "GND", "PGNDA": "GND", "PGNDB": "GND", "PAD": "GND"}),
@@ -176,25 +176,11 @@ sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
     TP("TP11", "VM", "VM at DRV"), TP("TP34", "GND"), TP("TP12", "GND"),
     R("R19", "VM", "VM_ADC", "100k 1%"), R("R20", "VM_ADC", "GND", "27k 1%"), C("C25", "VM_ADC", "100n"),
 ])
-for br, (r1, j, r2, r3, c, tp) in (("A", ("R21", "J14", "R22", "R23", "C26", "TP13")),
-                                   ("B", ("R24", "J15", "R25", "R26", "C27", "TP14"))):
-    n = f"IPROPI_{br}"
-    sh.block(f"RIPROPI bridge {br}: 10k fitted, jumpers add 6.8k / 3.3k in parallel "
-             "(10k, 4.05k, 2.48k, 2.0k)", [
-                 R(r1, n, "GND", "10k 1%"),
-                 HDR2(j, [n, f"IP{br}_R2", n, f"IP{br}_R3"], f"RIPROPI {br}", H2x2),
-                 R(r2, f"IP{br}_R2", "GND", "6.8k 1%"), R(r3, f"IP{br}_R3", "GND", "3.3k 1%"),
-                 C(c, n, "10n", dnp=True),
-                 TP(tp, n),
-             ])
-sh.block("VREF: jumper selects trimmer, filtered MCU PWM, or VM", [
-    Part("RV1", "Device:R_Potentiometer_Trim", "10k",
-         "Potentiometer_SMD:Potentiometer_Bourns_3314J_Vertical",
-         {1: "VM", 2: "VREF_TRIM", 3: "GND"}),
-    R("R27", "VREF_PWM", "VREF_PWM_RC", "10k"), C("C28", "VREF_PWM_RC", "100n"),
-    HDR2("J16", ["VREF_TRIM", "VREF", "VREF_PWM_RC", "VREF", "VM", "VREF"], "VREF select", H2x3),
-    R("R28", "VREF", "GND", "100k"), C("C29", "VREF", "100n"),
-    TP("TP15", "VREF"),
+sh.block("RIPROPI 4.7k, VREF = V3V0_MCU: ITRIP 3.2 A, above every load current and "
+         "below OCP (4 A min); 0.94 V/A on IPROPI", [
+    R("R21", "IPROPI_A", "GND", "4.7k 1%"), C("C26", "IPROPI_A", "10n", dnp=True), TP("TP13", "IPROPI_A"),
+    R("R24", "IPROPI_B", "GND", "4.7k 1%"), C("C27", "IPROPI_B", "10n", dnp=True), TP("TP14", "IPROPI_B"),
+    C("C29", "V3V0_MCU", "100n"),
 ])
 sh.block("Camera connectors", [
     XH("J17", "AOUT1", "AOUT2", "Motor"), TP("TP16", "AOUT1"), TP("TP17", "AOUT2"),
@@ -224,7 +210,7 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
          "Package_QFP:TQFP-32_7x7mm_P0.8mm",
          {"VCC": "VMCU", "AVCC": "VMCU", "GND": "GND", "AREF": "AREF",
           "XTAL1/PB6": "XTAL1", "XTAL2/PB7": "XTAL2",
-          "PD0": "DUT_RXD", "PD1": "DUT_TXD", "PD2": "NFAULT", "PD3": "VREF_PWM",
+          "PD0": "DUT_RXD", "PD1": "DUT_TXD", "PD2": "NFAULT", "PD3": "SPARE_PD3",
           "PD4": "FLASH", "PD5": "AIN2", "PD6": "AIN1", "PD7": "TRIG",
           "PB0": "FILM", "PB1": "BIN1", "PB2": "BIN2", "PB3": "MOSI", "PB4": "MISO",
           "PB5": "SCK", "PC0": "IPROPI_A", "PC1": "IPROPI_B", "PC2": "VBAT_ADC",
@@ -240,7 +226,7 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
 sh.block("ISP header (programmer must not drive 5 V), dividers, test points", [
     HDR2("J21", ["MISO", "VMCU", "SCK", "MOSI", "RESET", "GND"], "ISP", H2x3),
     R("R36", "VBAT", "VBAT_ADC", "100k 1%"), R("R37", "VBAT_ADC", "GND", "27k 1%"), C("C40", "VBAT_ADC", "100n"),
-    TP("TP22", "TRIG", "TRIG marker"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP25", "GND"),
+    TP("TP22", "TRIG", "TRIG marker"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
 ])
 sheets.append(sh)
 
