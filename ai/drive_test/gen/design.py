@@ -195,7 +195,7 @@ sh.block("RIPROPI 4.7k, VREF = V3V0_MCU: ITRIP 3.2 A, above every load current a
 ])
 sh.block("Camera connectors", [
     XH("J17", "AOUT1", "AOUT2", "Motor"), TP("TP16", "AOUT1"), TP("TP17", "AOUT2"),
-    XH("J18", "BOUT1", "BOUT2", "Solenoid"),
+    XH("J18", "BOUT2", "BOUT1", "Solenoid"),
     XH("J19", "FILM_IN", "GND", "Film sensor"),
     R("R29", "FILM_IN", "VMCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
     TP("TP18", "FILM"),

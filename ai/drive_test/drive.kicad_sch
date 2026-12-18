@@ -4287,7 +4287,7 @@
 			)
 		)
 	)
-	(global_label "BOUT1"
+	(global_label "BOUT2"
 		(shape passive)
 		(at 87.63 149.86 180)
 		(fields_autoplaced yes)
@@ -4308,7 +4308,7 @@
 			)
 		)
 	)
-	(global_label "BOUT2"
+	(global_label "BOUT1"
 		(shape passive)
 		(at 87.63 152.4 180)
 		(fields_autoplaced yes)

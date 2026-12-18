@@ -45,6 +45,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - New VM jumpers J25–J28 with R56–R63, next to each FB pin (TPS63020,
     AP61300, AP7362, TPS63802). New test loop TP37 on PD3 (spare).
   - ISP header J21 disappears (the fixture programs the ATmega).
+  - J18 pins swapped (pin 1 BOUT2, pin 2 BOUT1).
 
 ## Project files and tooling
 
