@@ -198,7 +198,7 @@ sh.block("Camera connectors", [
     XH("J18", "BOUT2", "BOUT1", "Solenoid"), TP("TP39", "BOUT1"), TP("TP40", "BOUT2"),
     XH("J19", "FILM_IN", "GND", "Film sensor"),
     R("R29", "FILM_IN", "VMCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
-    TP("TP18", "FILM"), TP("TP38", "GND"),
+    TP("TP18", "FILM_IN"), TP("TP38", "GND"),
     XH("J20", "FLASH", "GND", "Flash trigger"), TP("TP19", "FLASH"),
 ])
 sh.block("Terminal back-EMF dividers (may be left unpopulated)", [

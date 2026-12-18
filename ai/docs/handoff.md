@@ -49,6 +49,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - A1 footprint courtyard covers only the headers (Update Footprints from
     Library, after restarting KiCad to drop its library cache).
   - New test loops: TP38 (GND, next to TP18), TP39 (BOUT1), TP40 (BOUT2).
+  - TP18 moves from FILM to FILM_IN.
 
 ## Project files and tooling
 
