@@ -48,6 +48,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - J18 pins swapped (pin 1 BOUT2, pin 2 BOUT1).
   - A1 footprint courtyard covers only the headers (Update Footprints from
     Library, after restarting KiCad to drop its library cache).
+  - New test loops: TP38 (GND, next to TP18), TP39 (BOUT1), TP40 (BOUT2).
 
 ## Project files and tooling
 
@@ -63,7 +64,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   25 (`openjdk-25-jre-headless`, installed). It was tried and dropped (see
   `docs/decisions.md`). Pass `--feature_flags.offline_mode=true` if it is
   ever used again: it sends telemetry by default.
-- **Schematic** (`drive_test/*.kicad_sch`, 173 parts, 5 sheets) is
+- **Schematic** (`drive_test/*.kicad_sch`, 176 parts, 5 sheets) is
   **generated** by `gen/design.py`, netlist-style: every pin gets a global
   label with its net name. `design.py` is ordinary code that the user may
   edit too. Run `gen/build.sh` (library, footprints, schematic only), and

@@ -4330,15 +4330,93 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
+		(lib_id "Connector:TestPoint")
+		(at 111.76 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f2f61f27-659c-5710-a099-3217de7b9720")
+		(property "Reference" "TP39"
+			(at 114.3 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BOUT1"
+			(at 114.3 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 111.76 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 111.76 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f0678e0e-37fd-5d64-9648-6bff971b6e3a")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/db02ea24-0fc0-564e-b88e-b149c49bdb39"
+					(reference "TP39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "BOUT1"
+		(shape passive)
+		(at 111.76 149.86 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "58f035d8-500a-5c14-bed3-3b784c613fb6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 111.76 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
 		(at 127.0 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0bbc1aaf-fda0-5f05-90a6-b09e41328a97")
-		(property "Reference" "J19"
+		(uuid "48d6a117-947f-56db-b008-b2e3b8137c24")
+		(property "Reference" "TP40"
 			(at 129.54 148.59 0)
 			(effects
 				(font
@@ -4347,7 +4425,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Film sensor"
+		(property "Value" "BOUT2"
 			(at 129.54 151.13 0)
 			(effects
 				(font
@@ -4356,7 +4434,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 			(at 127.0 149.86 0)
 			(effects
 				(font
@@ -4367,6 +4445,84 @@
 		)
 		(property "Datasheet" "~"
 			(at 127.0 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2c2687a6-d7dd-56b5-8801-671a09eca7a0")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/db02ea24-0fc0-564e-b88e-b149c49bdb39"
+					(reference "TP40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "BOUT2"
+		(shape passive)
+		(at 127.0 149.86 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1a8c8a63-9a5c-5b2f-9be5-aab6e79fc3fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 127.0 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 157.48 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bbc1aaf-fda0-5f05-90a6-b09e41328a97")
+		(property "Reference" "J19"
+			(at 160.02 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Film sensor"
+			(at 160.02 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 157.48 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 157.48 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4391,7 +4547,7 @@
 	)
 	(global_label "FILM_IN"
 		(shape passive)
-		(at 121.92 149.86 180)
+		(at 152.4 149.86 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4401,7 +4557,7 @@
 		)
 		(uuid "f61ce331-d605-54dd-b204-e0a96f1373f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 121.92 149.86 0)
+			(at 152.4 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4412,7 +4568,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 121.92 152.4 270)
+		(at 152.4 152.4 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4420,7 +4576,7 @@
 		(dnp no)
 		(uuid "5e2efd7b-b0fa-5f93-bd1a-287cc71f36ae")
 		(property "Reference" "#PWR30820"
-			(at 121.92 148.59 0)
+			(at 152.4 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4430,7 +4586,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 121.92 151.13 0)
+			(at 152.4 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4440,7 +4596,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 121.92 152.4 0)
+			(at 152.4 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4449,7 +4605,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 121.92 152.4 0)
+			(at 152.4 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4471,7 +4627,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 148.59 163.83 0)
+		(at 179.07 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4479,7 +4635,7 @@
 		(dnp no)
 		(uuid "d6a498a1-2146-500d-a1d0-d3d631917914")
 		(property "Reference" "R29"
-			(at 151.13 162.56 0)
+			(at 181.61 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4488,7 +4644,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 151.13 165.1 0)
+			(at 181.61 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4497,7 +4653,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 148.59 163.83 0)
+			(at 179.07 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4506,7 +4662,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 148.59 163.83 0)
+			(at 179.07 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4531,7 +4687,7 @@
 	)
 	(global_label "FILM_IN"
 		(shape passive)
-		(at 148.59 160.02 90)
+		(at 179.07 160.02 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4541,7 +4697,7 @@
 		)
 		(uuid "10ef0dd0-b035-523d-ba80-433728962984")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 148.59 160.02 0)
+			(at 179.07 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4552,7 +4708,7 @@
 	)
 	(global_label "VMCU"
 		(shape passive)
-		(at 148.59 167.64000000000001 270)
+		(at 179.07 167.64000000000001 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4562,7 +4718,7 @@
 		)
 		(uuid "ec2d1cfb-4abf-58d6-8879-0a3dea09d146")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 148.59 167.64000000000001 0)
+			(at 179.07 167.64000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4573,7 +4729,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 162.56 163.83 0)
+		(at 193.04 163.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4581,7 +4737,7 @@
 		(dnp no)
 		(uuid "67fa8184-9552-5618-b717-af187a5a8e45")
 		(property "Reference" "R30"
-			(at 165.1 162.56 0)
+			(at 195.58 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4590,7 +4746,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 165.1 165.1 0)
+			(at 195.58 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4599,7 +4755,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 162.56 163.83 0)
+			(at 193.04 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4608,7 +4764,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 162.56 163.83 0)
+			(at 193.04 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4633,7 +4789,7 @@
 	)
 	(global_label "FILM_IN"
 		(shape passive)
-		(at 162.56 160.02 90)
+		(at 193.04 160.02 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4643,7 +4799,7 @@
 		)
 		(uuid "0b9d6e02-3f42-5174-97f2-cfb23b69b396")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 160.02 0)
+			(at 193.04 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4654,7 +4810,7 @@
 	)
 	(global_label "FILM"
 		(shape passive)
-		(at 162.56 167.64000000000001 270)
+		(at 193.04 167.64000000000001 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4664,7 +4820,7 @@
 		)
 		(uuid "1080ba02-6c5b-5af5-a708-37d11698bbaf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 167.64000000000001 0)
+			(at 193.04 167.64000000000001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4675,7 +4831,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 176.53 161.29 0)
+		(at 207.01 161.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4683,7 +4839,7 @@
 		(dnp yes)
 		(uuid "0e3e8e81-4f38-5f22-9d9b-71f4765747f7")
 		(property "Reference" "C30"
-			(at 179.07 160.02 0)
+			(at 209.55 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4692,7 +4848,7 @@
 			)
 		)
 		(property "Value" "10n"
-			(at 179.07 162.56 0)
+			(at 209.55 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4701,7 +4857,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 176.53 161.29 0)
+			(at 207.01 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4710,7 +4866,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 176.53 161.29 0)
+			(at 207.01 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4735,7 +4891,7 @@
 	)
 	(global_label "FILM"
 		(shape passive)
-		(at 176.53 157.48 90)
+		(at 207.01 157.48 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4745,7 +4901,7 @@
 		)
 		(uuid "d13dd7be-007c-5563-81ca-5b71f438d4ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 157.48 0)
+			(at 207.01 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4756,7 +4912,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 176.53 165.1 0)
+		(at 207.01 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4764,7 +4920,7 @@
 		(dnp no)
 		(uuid "da92f086-a2b9-5e29-917b-404fd9986889")
 		(property "Reference" "#PWR48753"
-			(at 176.53 161.29 0)
+			(at 207.01 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4774,7 +4930,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 176.53 163.83 0)
+			(at 207.01 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4784,7 +4940,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 176.53 165.1 0)
+			(at 207.01 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4793,7 +4949,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 176.53 165.1 0)
+			(at 207.01 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4815,7 +4971,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 190.5 149.86 0)
+		(at 220.98 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4823,7 +4979,7 @@
 		(dnp no)
 		(uuid "47e77070-e43e-5739-b59c-4c9c7d669bc1")
 		(property "Reference" "TP18"
-			(at 193.04 148.59 0)
+			(at 223.52 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4832,7 +4988,7 @@
 			)
 		)
 		(property "Value" "FILM"
-			(at 193.04 151.13 0)
+			(at 223.52 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4841,7 +4997,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 190.5 149.86 0)
+			(at 220.98 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4850,7 +5006,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 190.5 149.86 0)
+			(at 220.98 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4872,7 +5028,7 @@
 	)
 	(global_label "FILM"
 		(shape passive)
-		(at 190.5 149.86 270)
+		(at 220.98 149.86 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4882,7 +5038,7 @@
 		)
 		(uuid "f6060cbe-083e-5191-b570-0d9d0e9e8a3f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 149.86 0)
+			(at 220.98 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4892,16 +5048,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 218.44 149.86 0)
+		(lib_id "Connector:TestPoint")
+		(at 236.22 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1c2b1d6b-9e62-5ebd-b505-ae4c5ac2ee18")
-		(property "Reference" "J20"
-			(at 220.98 148.59 0)
+		(uuid "2d65dacc-3486-5fd5-b18f-6009cb5a8936")
+		(property "Reference" "TP38"
+			(at 238.76 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4909,8 +5065,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Flash trigger"
-			(at 220.98 151.13 0)
+		(property "Value" "GND"
+			(at 238.76 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4918,8 +5074,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 218.44 149.86 0)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
+			(at 236.22 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4928,7 +5084,123 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 218.44 149.86 0)
+			(at 236.22 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c56c38ae-6416-5191-af5f-0225b87c1639")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/db02ea24-0fc0-564e-b88e-b149c49bdb39"
+					(reference "TP38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 236.22 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "57d7990b-89fa-5eb6-a78b-116d849ac1a9")
+		(property "Reference" "#PWR60831"
+			(at 236.22 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "334f1461-d586-5894-9a77-f64067527c66")
+		)
+		(instances
+			(project "drive_test"
+				(path "/fbfa2b35-9d73-54d0-bd96-0a870ccae463/db02ea24-0fc0-564e-b88e-b149c49bdb39"
+					(reference "#PWR60831")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 264.16 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1c2b1d6b-9e62-5ebd-b505-ae4c5ac2ee18")
+		(property "Reference" "J20"
+			(at 266.7 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Flash trigger"
+			(at 266.7 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 264.16 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 264.16 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4953,7 +5225,7 @@
 	)
 	(global_label "FLASH"
 		(shape passive)
-		(at 213.36 149.86 180)
+		(at 259.08 149.86 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4963,7 +5235,7 @@
 		)
 		(uuid "042708db-6ca2-51f6-b03d-ee5e55e35d2c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 213.36 149.86 0)
+			(at 259.08 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4974,7 +5246,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 213.36 152.4 270)
+		(at 259.08 152.4 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4982,7 +5254,7 @@
 		(dnp no)
 		(uuid "5e4c75d9-71e9-5e0e-94bf-58816eaa4a6a")
 		(property "Reference" "#PWR81125"
-			(at 213.36 148.59 0)
+			(at 259.08 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4992,7 +5264,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 151.13 0)
+			(at 259.08 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5002,7 +5274,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 213.36 152.4 0)
+			(at 259.08 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5011,7 +5283,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 213.36 152.4 0)
+			(at 259.08 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5033,7 +5305,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 242.57 149.86 0)
+		(at 288.29 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5041,7 +5313,7 @@
 		(dnp no)
 		(uuid "69d1f198-77d7-5944-92a8-474418031fa0")
 		(property "Reference" "TP19"
-			(at 245.11 148.59 0)
+			(at 290.83 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5050,7 +5322,7 @@
 			)
 		)
 		(property "Value" "FLASH"
-			(at 245.11 151.13 0)
+			(at 290.83 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5059,7 +5331,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 242.57 149.86 0)
+			(at 288.29 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5068,7 +5340,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 242.57 149.86 0)
+			(at 288.29 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5090,7 +5362,7 @@
 	)
 	(global_label "FLASH"
 		(shape passive)
-		(at 242.57 149.86 270)
+		(at 288.29 149.86 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5100,7 +5372,7 @@
 		)
 		(uuid "e7994fe7-cff3-55ff-b0d9-bafe3abfae74")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.57 149.86 0)
+			(at 288.29 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
