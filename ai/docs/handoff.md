@@ -46,6 +46,8 @@ pin per relay, paired GND test loops); none of it is on the board yet.
     AP61300, AP7362, TPS63802). New test loop TP37 on PD3 (spare).
   - ISP header J21 disappears (the fixture programs the ATmega).
   - J18 pins swapped (pin 1 BOUT2, pin 2 BOUT1).
+  - A1 footprint courtyard covers only the headers (Update Footprints from
+    Library, after restarting KiCad to drop its library cache).
 
 ## Project files and tooling
 

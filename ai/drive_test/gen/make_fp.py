@@ -98,7 +98,17 @@ def rp2040_zero_socket():
     b += line("F.SilkS", 3.2, -0.5, 12.0, -0.5, 0.12)
     b += (f'\t(fp_text user "USB" (at 7.62 0.8 0) (layer "F.SilkS") (uuid "{u()}")\n'
           '\t\t(effects (font (size 1 1) (thickness 0.15))))\n')
-    b += rect("F.CrtYd", x0 - 0.5, y0 - 0.5, x0 + 18.5, y0 + 24.0, 0.05)
+    # The female headers lift the module, so the courtyard covers only the
+    # header bodies and leaves the area under the module free for parts.
+    c = 1.27 + 0.25
+    xl = 0.0
+    xr = 15.24
+    yt = 0.0
+    yb = 20.32
+    pts = [(xl - c, yt - c), (xl + c, yt - c), (xl + c, yb - c), (xr - c, yb - c),
+           (xr - c, yt - c), (xr + c, yt - c), (xr + c, yb + c), (xl - c, yb + c)]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        b += line("F.CrtYd", x1, y1, x2, y2, 0.05)
     return footprint("RP2040-Zero_Socket_BottomRow",
                      "Waveshare RP2040-Zero on 1x9 + 1x9 + 1x5 2.54 mm female headers",
                      "through_hole", b)
