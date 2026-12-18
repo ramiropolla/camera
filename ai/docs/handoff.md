@@ -44,6 +44,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
     disappear. R21/R24 become 4.7 kΩ; U7 VREF and C29 go to V3V0_MCU.
   - New VM jumpers J25–J28 with R56–R63, next to each FB pin (TPS63020,
     AP61300, AP7362, TPS63802). New test loop TP37 on PD3 (spare).
+  - ISP header J21 disappears (the fixture programs the ATmega).
 
 ## Project files and tooling
 
@@ -59,7 +60,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   25 (`openjdk-25-jre-headless`, installed). It was tried and dropped (see
   `docs/decisions.md`). Pass `--feature_flags.offline_mode=true` if it is
   ever used again: it sends telemetry by default.
-- **Schematic** (`drive_test/*.kicad_sch`, 178 parts, 5 sheets) is
+- **Schematic** (`drive_test/*.kicad_sch`, 173 parts, 5 sheets) is
   **generated** by `gen/design.py`, netlist-style: every pin gets a global
   label with its net name. `design.py` is ordinary code that the user may
   edit too. Run `gen/build.sh` (library, footprints, schematic only), and
@@ -138,8 +139,8 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
   The cell's red wire is positive (measured); check that the pigtail's red
   wire reads positive with the cell plugged in before soldering.
 - **MCU:** ATmega328P TQFP-32, 8 MHz crystal. Supply by 2×3 jumper J3:
-  VBAT, VM, or its own 3.0 V LDO (TLV75530). ISP header J21; also
-  programmable by the fixture over ISP or through its UART passthrough.
+  VBAT, VM, or its own 3.0 V LDO (TLV75530). No ISP header: programmed by
+  the fixture over ISP or through its UART passthrough.
   UART 76800 (U2X) or 38400. ADC on the 1.1 V reference.
 - **ATmega pins:**
   - AIN1/AIN2 on PD6/PD5 (OC0A/OC0B), BIN1/BIN2 on PB1/PB2 (OC1A/OC1B), all

@@ -234,8 +234,7 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
     C("C38", "XTAL1", "15p"), C("C39", "XTAL2", "15p"),
     R("R35", "RESET", "VMCU", "10k"),
 ])
-sh.block("ISP header (programmer must not drive 5 V), dividers, test points", [
-    HDR2("J21", ["MISO", "VMCU", "SCK", "MOSI", "RESET", "GND"], "ISP", H2x3),
+sh.block("Dividers, test points", [
     R("R36", "VBAT", "VBAT_ADC", "100k 1%"), R("R37", "VBAT_ADC", "GND", "27k 1%"), C("C40", "VBAT_ADC", "100n"),
     TP("TP22", "TRIG", "TRIG marker"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
 ])

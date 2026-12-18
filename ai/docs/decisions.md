@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-18
+
+- **No ISP header on drive_test** (J21 removed). The board needs the
+  RP2040-Zero fixture to run anyway, and the fixture is the ISP programmer.
+  If the fixture's own ISP code fails, an off-the-shelf AVR ISP firmware
+  (e.g. ArduinoISP on the arduino-pico core) runs on the same GP2–GP4 pins.
+
 ## 2026-12-16
 
 - **VM range 3.0–3.9 V on the test board.** Two lithium AA cells give up to
@@ -102,7 +109,8 @@ Newest first. Each entry: what was decided, why, and what is still open.
   shifters. The RISC-V fixture project moves off this board. An Arduino Nano
   was rejected: one serial port and 5 V logic.
 - **The fixture is also the DUT's ISP programmer** (SPI0 through series
-  resistors). The 2×3 ISP header stays on the same nets.
+  resistors). The 2×3 ISP header stays on the same nets (dropped on
+  2026-12-18).
 - **VM relay: HK4100F 5 V (tinytronics.nl).** Pinout from its datasheet;
   NO/NC still needs the multimeter check.
 - **ATmega328P supply: three-position jumper, VBAT / VM / 3.0 V LDO from
