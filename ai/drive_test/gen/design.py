@@ -189,8 +189,8 @@ sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
 ])
 sh.block("RIPROPI 4.7k, VREF = V3V0_MCU: ITRIP 3.2 A, above every load current and "
          "below OCP (4 A min); 0.94 V/A on IPROPI", [
-    R("R21", "IPROPI_A", "GND", "4.7k 1%"), C("C26", "IPROPI_A", "10n", dnp=True), TP("TP13", "IPROPI_A"),
-    R("R24", "IPROPI_B", "GND", "4.7k 1%"), C("C27", "IPROPI_B", "10n", dnp=True), TP("TP14", "IPROPI_B"),
+    R("R21", "IPROPI_A", "GND", "4.7k 1%"), C("C26", "IPROPI_A", "10n", dnp=True), TP("TP13", "IPROPI_A"), TP("TP41", "GND"),
+    R("R24", "IPROPI_B", "GND", "4.7k 1%"), C("C27", "IPROPI_B", "10n", dnp=True), TP("TP14", "IPROPI_B"), TP("TP42", "GND"),
     C("C29", "V3V0_MCU", "100n"),
 ])
 sh.block("Camera connectors", [
@@ -208,7 +208,7 @@ sh.block("Terminal back-EMF dividers (may be left unpopulated)", [
     R("R33", "AOUT2", "BEMF2", "22k"), R("R34", "BEMF2", "GND", "10k"), C("C32", "BEMF2", "10n"),
     Part("D2", "Device:D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323",
          {1: "VMCU", 2: "BEMF2"}),
-    TP("TP20", "BEMF1"), TP("TP21", "BEMF2"),
+    TP("TP20", "BEMF1"), TP("TP43", "GND"), TP("TP21", "BEMF2"), TP("TP44", "GND"),
 ])
 sheets.append(sh)
 
