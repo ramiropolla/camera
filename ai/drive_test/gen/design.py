@@ -199,7 +199,7 @@ sh.block("Camera connectors", [
     XH("J19", "FILM_IN", "GND", "Film sensor"),
     R("R29", "FILM_IN", "VMCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
     TP("TP18", "FILM_IN"), TP("TP38", "GND"),
-    XH("J20", "FLASH", "GND", "Flash trigger"), TP("TP19", "FLASH"),
+    XH("J20", "FLASH", "GND", "Flash trigger"), TP("TP19", "FLASH"), TP("TP46", "GND"),
 ])
 sh.block("Terminal back-EMF dividers (may be left unpopulated)", [
     R("R31", "AOUT1", "BEMF1", "22k"), R("R32", "BEMF1", "GND", "10k"), C("C31", "BEMF1", "10n"),
@@ -236,7 +236,7 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
 ])
 sh.block("Dividers, test points", [
     R("R36", "VBAT", "VBAT_ADC", "100k 1%"), R("R37", "VBAT_ADC", "GND", "27k 1%"), C("C40", "VBAT_ADC", "100n"),
-    TP("TP22", "TRIG", "TRIG marker"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
+    TP("TP22", "TRIG", "TRIG marker"), TP("TP45", "GND"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
 ])
 sheets.append(sh)
 

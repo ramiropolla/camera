@@ -50,8 +50,8 @@ pin per relay, paired GND test loops); none of it is on the board yet.
     Library, after restarting KiCad to drop its library cache).
   - New test loops: TP38 (GND, next to TP18), TP39 (BOUT1), TP40 (BOUT2).
   - TP18 moves from FILM to FILM_IN.
-  - New GND test loops TP41 (next to TP13), TP42 (TP14), TP43 (TP20) and
-    TP44 (TP21).
+  - New GND test loops TP41 (next to TP13), TP42 (TP14), TP43 (TP20),
+    TP44 (TP21), TP45 (TP22) and TP46 (TP19).
 
 ## Project files and tooling
 
@@ -67,7 +67,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   25 (`openjdk-25-jre-headless`, installed). It was tried and dropped (see
   `docs/decisions.md`). Pass `--feature_flags.offline_mode=true` if it is
   ever used again: it sends telemetry by default.
-- **Schematic** (`drive_test/*.kicad_sch`, 180 parts, 5 sheets) is
+- **Schematic** (`drive_test/*.kicad_sch`, 182 parts, 5 sheets) is
   **generated** by `gen/design.py`, netlist-style: every pin gets a global
   label with its net name. `design.py` is ordinary code that the user may
   edit too. Run `gen/build.sh` (library, footprints, schematic only), and
