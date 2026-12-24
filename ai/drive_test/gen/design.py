@@ -183,7 +183,7 @@ sh.block("DRV8411A: bridge A = motor, bridge B = solenoid", [
           "BOUT2": "BOUT2", "AIPROPI": "IPROPI_A", "BIPROPI": "IPROPI_B", "VM": "VM",
           "GND": "GND", "PGNDA": "GND", "PGNDB": "GND", "PAD": "GND"}),
     C("C22", "VM", "100n"), C("C23", "VM", "10u"), C("C24", "VM", "100u", fp=C1206),
-    R("R18", "NFAULT", "VMCU", "10k"),
+    R("R18", "NFAULT", "V3V0_MCU", "10k"),
     TP("TP11", "VM", "VM at DRV"), TP("TP34", "GND"), TP("TP12", "GND"),
     R("R19", "VM", "VM_ADC", "100k 1%"), R("R20", "VM_ADC", "GND", "27k 1%"), C("C25", "VM_ADC", "100n"),
 ])
@@ -197,7 +197,7 @@ sh.block("Camera connectors", [
     XH("J17", "AOUT1", "AOUT2", "Motor"), TP("TP16", "AOUT1"), TP("TP17", "AOUT2"),
     XH("J18", "BOUT2", "BOUT1", "Solenoid"), TP("TP39", "BOUT1"), TP("TP40", "BOUT2"),
     XH("J19", "FILM_IN", "GND", "Film sensor"),
-    R("R29", "FILM_IN", "VMCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
+    R("R29", "FILM_IN", "V3V0_MCU", "10k"), R("R30", "FILM_IN", "FILM", "1k"), C("C30", "FILM", "10n", dnp=True),
     TP("TP18", "FILM_IN"), TP("TP38", "GND"),
     XH("J20", "FLASH", "GND", "Flash trigger"), TP("TP19", "FLASH"), TP("TP46", "GND"),
 ])
