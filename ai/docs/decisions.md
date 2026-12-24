@@ -2,12 +2,19 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-24
+
+- **ATmega and RP2040 pins reordered for routing** (`pin-reorder.md`). ISP
+  stays on the RP2040's hardware SPI (no bit-banging), at the cost of RESET
+  crossing MOSI and SCK. The UART moves to UART1.
+
 ## 2026-12-18
 
 - **No ISP header on drive_test** (J21 removed). The board needs the
   RP2040-Zero fixture to run anyway, and the fixture is the ISP programmer.
   If the fixture's own ISP code fails, an off-the-shelf AVR ISP firmware
-  (e.g. ArduinoISP on the arduino-pico core) runs on the same GP2–GP4 pins.
+  (e.g. ArduinoISP on the arduino-pico core) runs on the same pins (GP0, GP2,
+  GP3), since they are a hardware SPI0 set.
 
 ## 2026-12-16
 

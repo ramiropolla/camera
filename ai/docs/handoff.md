@@ -53,10 +53,8 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - New GND test loops TP41 (next to TP13), TP42 (TP14), TP43 (TP20),
     TP44 (TP21), TP45 (TP22) and TP46 (TP19).
 
-- **MCU pin reorder in progress**, a few steps at a time at the user's
-  direction: `docs/pin-reorder.md` has what is done and what is proposed.
-  The AIN, BIN and IPROPI/BEMF pin swaps are in the schematic and also wait
-  for the next Update PCB from Schematic.
+- **MCU and RP2040 pin reorder done in the schematic**, and also waiting for
+  the next Update PCB from Schematic: see `docs/pin-reorder.md`.
 
 ## Project files and tooling
 
