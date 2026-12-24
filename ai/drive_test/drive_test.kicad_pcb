@@ -1412,7 +1412,7 @@
 		(property "Reference" "U7"
 			(at 0 -3.45 90)
 			(layer "F.SilkS")
-			(uuid "69f68ae3-c832-4bb9-b534-ba4dab047fb0")
+			(uuid "2f813ac6-b6fb-464a-b897-e52f006e3785")
 			(effects
 				(font
 					(size 1 1)
@@ -1423,7 +1423,7 @@
 		(property "Value" "DRV8411APWPR"
 			(at 0 3.45 90)
 			(layer "F.Fab")
-			(uuid "7bfce8af-73b6-42e0-91bf-ee302eb67f7b")
+			(uuid "6a5ad205-749b-402c-a5c9-672589d95113")
 			(effects
 				(font
 					(size 1 1)
@@ -1435,7 +1435,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b77b619f-4d13-404d-9c4f-c336adf00be8")
+			(uuid "591999bd-21a6-4955-9112-0088d937d6a7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1446,7 +1446,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "471048f0-44e0-43ed-b9ce-c096d93fca15")
+			(uuid "9b321e94-dc0f-4722-8ef7-bde2b85efc6d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2163,7 +2163,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R52"
-			(at 0 -1.65 90)
+			(at 0 -1.75 90)
 			(layer "F.SilkS")
 			(uuid "acf5f641-a47d-4d9f-bbb0-8fd21d4e2aeb")
 			(effects
@@ -2451,11 +2451,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "0e97090d-3c56-4b1c-b5a9-234df86e12e8")
-		(at 185.25 30)
+		(at 185.25 30 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP35"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "3f96f561-5f22-4b3f-9c08-76b97c2a245f")
@@ -2467,7 +2467,7 @@
 			)
 		)
 		(property "Value" "V3V0_MCU"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "b3e777f1-2a6f-4eef-ba2d-fcaa2d3ad787")
 			(effects
@@ -2478,7 +2478,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2491,7 +2491,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -2560,7 +2560,7 @@
 			(uuid "0cff35ac-c095-4d31-a495-ac3f5858ef3a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "11b698c3-a768-4644-afcc-4f3e7443fedd")
 			(effects
@@ -2571,7 +2571,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -2750,7 +2750,7 @@
 			(at 0 -2.75 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e4543e64-edb3-4e35-bf29-256e9ad629b7")
+			(uuid "a996c6e2-fff6-46f6-9692-2bc6c7437f1b")
 			(effects
 				(font
 					(size 1 1)
@@ -2761,7 +2761,7 @@
 		(property "Value" "SPARE_PD3"
 			(at 0 2.75 0)
 			(layer "F.Fab")
-			(uuid "35038011-a77f-4cab-8f62-5b6089a93820")
+			(uuid "2f21a314-6fe8-43e4-aa89-f6e8355a2388")
 			(effects
 				(font
 					(size 1 1)
@@ -2774,7 +2774,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bc8a3520-352a-49aa-92bb-21eb3bf1e027")
+			(uuid "87fe1fe6-a270-44f2-b670-aaa4cc57e9dd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2787,7 +2787,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "53665a22-b923-4563-a624-4dc0e7fad5e1")
+			(uuid "b039d4fd-c4ca-4cec-b59a-2cfc4e3946c2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2893,7 +2893,7 @@
 		(descr "L_Coilcraft_XxL4020 https://www.coilcraft.com/pdfs/xfl4020.pdf")
 		(tags "L Coilcraft XxL4020")
 		(property "Reference" "L2"
-			(at 0 -3 0)
+			(at 0 3 0)
 			(layer "F.SilkS")
 			(uuid "d26bf2ea-708b-41f1-8ecf-e3d152e3490e")
 			(effects
@@ -4175,7 +4175,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R7"
-			(at 0 -1.65 90)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "e39bf858-5eee-41d5-bcb2-40e1de7239e7")
 			(effects
@@ -4321,7 +4321,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C48"
-			(at 0 -1.68 90)
+			(at -2.75 -1.75 180)
 			(layer "F.SilkS")
 			(uuid "d896b1e8-d132-4ccb-a4ea-88c72f56f039")
 			(effects
@@ -5051,7 +5051,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R67"
-			(at 3.295 -0.075 0)
+			(at 0 1.75 0)
 			(layer "F.SilkS")
 			(uuid "79a86e61-6b7b-4c16-b0a3-4a744e7928da")
 			(effects
@@ -5927,7 +5927,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R65"
-			(at 3.25 0.05 0)
+			(at 0 -1.5 0)
 			(layer "F.SilkS")
 			(uuid "896984da-5059-4d74-bf5a-e6890b783188")
 			(effects
@@ -6220,7 +6220,7 @@
 		(property "Reference" "A1"
 			(at 7.62 -3.5 90)
 			(layer "F.SilkS")
-			(uuid "8f359207-f32a-49df-b49c-1c9b13288cd5")
+			(uuid "72838a5b-49c3-4656-ba74-e5a7dac4189f")
 			(effects
 				(font
 					(size 1 1)
@@ -6231,7 +6231,7 @@
 		(property "Value" "RP2040-Zero"
 			(at 7.62 24.5 90)
 			(layer "F.Fab")
-			(uuid "a58d543c-62a4-4f3b-aa24-e2a0c5883c05")
+			(uuid "eab67396-3f52-4f62-9b13-8b99c8d8bba4")
 			(effects
 				(font
 					(size 1 1)
@@ -6243,7 +6243,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a53cd8cb-4af9-46c3-bac7-318377fd2952")
+			(uuid "4d008aa6-55ce-4c92-8d80-f3e350b76c63")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6254,7 +6254,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0a4d8eb1-172f-4d42-8c5f-baa86d80ce17")
+			(uuid "40901196-58f3-47bb-ac56-0af80eae7452")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7196,7 +7196,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C15"
-			(at 0 -1.85 90)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "21817718-d501-4006-9a15-7b31fe5668b6")
 			(effects
@@ -7484,11 +7484,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "39746733-33d8-4e9f-9f1d-dbdd8c8b7093")
-		(at 185.25 35)
+		(at 185.25 35 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP36"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ccb653bc-1e01-47f2-9d6e-c12801bb6ac7")
@@ -7500,7 +7500,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "0e354ab1-723f-4ed2-be53-7b8d6577b0d9")
 			(effects
@@ -7511,7 +7511,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7524,7 +7524,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7593,7 +7593,7 @@
 			(uuid "75328fb8-aced-437d-bfa4-cba6c896ec96")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "4e005c69-cb28-4240-b061-bc5c94e9eab1")
 			(effects
@@ -7604,7 +7604,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -7776,11 +7776,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "3d342aab-c9e8-4f55-849c-8ea76a60575a")
-		(at 216.5 75)
+		(at 216.5 75 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP22"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "64c6d2eb-d37c-44a4-a797-228f804dd179")
@@ -7792,7 +7792,7 @@
 			)
 		)
 		(property "Value" "TRIG marker"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "bf4c3e94-a77c-44ef-91a9-43e40633b80f")
 			(effects
@@ -7803,7 +7803,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7816,7 +7816,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -7885,7 +7885,7 @@
 			(uuid "c0ed0924-3b50-4399-8115-3a8a9219dabc")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "ebe2a8db-1d06-4743-9980-e438b38e3c19")
 			(effects
@@ -7896,7 +7896,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -7926,7 +7926,7 @@
 		(descr "SOT, 6 Pin (https://www.jedec.org/system/files/docs/MO-293B.pdf)")
 		(tags "SOT TO_SOT_SMD JEDEC-MO-293-UAAD Texas-DRL-6")
 		(property "Reference" "U4"
-			(at 0 -1.65 0)
+			(at 0.5 2 0)
 			(layer "F.SilkS")
 			(uuid "f93345d8-bbfc-4168-ad98-2d57e62154b5")
 			(effects
@@ -8527,7 +8527,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R5"
-			(at 0 1.6 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "2726f421-0b24-4733-859a-f2346e77fd17")
 			(effects
@@ -8673,7 +8673,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C13"
-			(at 0 -1.68 90)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "f7abb951-0cc0-4a39-acca-16a199b45bb2")
 			(effects
@@ -8819,7 +8819,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R57"
-			(at 0 1.85 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "05fd809b-ecf6-4824-bc68-c0494f1d3d76")
 			(effects
@@ -8965,7 +8965,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R66"
-			(at 3.295 0.125 0)
+			(at 0 -1.75 0)
 			(layer "F.SilkS")
 			(uuid "b2eab2a5-f845-4b12-95d0-6c046c026133")
 			(effects
@@ -9461,11 +9461,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "470c380f-6656-4e26-b7f4-d01ef6835bce")
-		(at 222.5 35)
+		(at 222.5 35 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP11"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1d537278-cc37-4d60-8490-cc25432daee3")
@@ -9477,7 +9477,7 @@
 			)
 		)
 		(property "Value" "VM at DRV"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "c81515ef-bf78-453c-94ae-2ca3df769237")
 			(effects
@@ -9488,7 +9488,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9501,7 +9501,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -9570,7 +9570,7 @@
 			(uuid "bf0cfb57-2108-4443-a693-cf7cec5acbda")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "b644764d-e944-48b8-9415-91b27b7576dd")
 			(effects
@@ -9581,7 +9581,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -10543,7 +10543,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R64"
-			(at -3.25 0 0)
+			(at 0 1.75 0)
 			(layer "F.SilkS")
 			(uuid "230fcc43-455a-445c-aac6-488489ee0f2a")
 			(effects
@@ -12150,11 +12150,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "5e67a534-2b6d-4843-be2b-e6ef0b5f66b1")
-		(at 152.5 35)
+		(at 152.5 35 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP34"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "52bba491-ad53-422a-906b-792bc087e07b")
@@ -12166,7 +12166,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "52a24289-00f9-43fc-b327-be7a54a18bc5")
 			(effects
@@ -12177,7 +12177,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12190,7 +12190,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -12259,7 +12259,7 @@
 			(uuid "a345c410-7ec1-430b-a34f-b6a9d837c0cf")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "805da7a0-de4b-4634-af74-ac4c46c9348f")
 			(effects
@@ -12270,7 +12270,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -13108,7 +13108,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C20"
-			(at -3.315 0.425 180)
+			(at -3.065 -0.075 270)
 			(layer "F.SilkS")
 			(uuid "a1135f18-0f31-4729-8d43-f7814cd7d3b0")
 			(effects
@@ -13817,11 +13817,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "64d60fd1-5581-447e-a6b6-26a90287ed1e")
-		(at 169 35)
+		(at 169 35 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP12"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1d295a04-02c3-4f86-9794-eb5b6c64743f")
@@ -13833,7 +13833,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "ba1d71e2-8f8d-4c25-b637-4572d48da50e")
 			(effects
@@ -13844,7 +13844,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13857,7 +13857,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -13926,7 +13926,7 @@
 			(uuid "1d7962e8-05cf-4604-946f-7adbe517a854")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "3806c1eb-2936-430a-b1ee-8a9de13ed3de")
 			(effects
@@ -13937,7 +13937,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -13966,7 +13966,7 @@
 		(at 140 106.75 90)
 		(descr "TI DLA VSON-HR-10 2x3 mm, 0.5 mm pitch, no EP (TPS63802)")
 		(property "Reference" "U10"
-			(at 0 -2.4 90)
+			(at -2.25 0 180)
 			(layer "F.SilkS")
 			(uuid "adc55f10-b862-4006-b266-278c43d4d6d0")
 			(effects
@@ -15778,11 +15778,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "6d6adafb-f734-45f1-85b6-0e17de230825")
-		(at 212 111 -90)
+		(at 212 111)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP19"
-			(at 3 0 180)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "265376ef-45b0-4779-9d5a-c77603293069")
@@ -15794,7 +15794,7 @@
 			)
 		)
 		(property "Value" "FLASH"
-			(at 0 2.75 90)
+			(at 0 2.75 0)
 			(layer "F.Fab")
 			(uuid "1b0b6f24-51d3-4aff-a002-3af87932a852")
 			(effects
@@ -15805,7 +15805,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -15818,7 +15818,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -15887,7 +15887,7 @@
 			(uuid "6e61cb0b-9d4c-4346-91d5-e7b20fa9b0a6")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "1e862a6d-5201-4d6b-b60d-f98c80bf2943")
 			(effects
@@ -15898,7 +15898,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 270)
+			(at 0 0)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -15928,7 +15928,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R48"
-			(at 0 -1.65 0)
+			(at -0.0875 -1.65 0)
 			(layer "F.SilkS")
 			(uuid "2ce8af6e-d236-471a-966f-cf97be50c120")
 			(effects
@@ -16216,11 +16216,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "6ee630be-aea8-45d0-89d3-37bbf60c2e24")
-		(at 200 35)
+		(at 200 35 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP3"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "19da5a18-125c-4f57-be45-43c8c556fa75")
@@ -16232,7 +16232,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "fcdb7332-f803-4b4e-a810-3475280be61c")
 			(effects
@@ -16243,7 +16243,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16256,7 +16256,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16325,7 +16325,7 @@
 			(uuid "0cb58cd2-3b72-478d-b231-a888cf196e48")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "e38ac3bc-1efb-43f9-8e6c-f765ed3c51f5")
 			(effects
@@ -16336,7 +16336,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -16508,11 +16508,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "735afdef-af8e-4edd-aa36-4fa97e96e9cf")
-		(at 200 30)
+		(at 200 30 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP6"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "65ac6d05-3bc7-4240-b038-3f3b6f8ab006")
@@ -16524,7 +16524,7 @@
 			)
 		)
 		(property "Value" "VMCU"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "b63c2c29-9e5d-42a3-855a-ce9620cf6a09")
 			(effects
@@ -16535,7 +16535,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16548,7 +16548,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -16617,7 +16617,7 @@
 			(uuid "b7891fb4-35fd-4723-9c8b-226ea633476a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "27d9b7a6-ce6f-4f6f-af32-57b78cbaef96")
 			(effects
@@ -16628,7 +16628,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -17586,11 +17586,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "77c45eef-19e2-47f3-86b3-2880b5ea2a0d")
-		(at 222.5 30)
+		(at 222.5 30 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP27"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4bd31eae-0273-4a4d-b17b-17a577415cbb")
@@ -17602,7 +17602,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "d8ea29bd-dc86-41a9-bc0d-67a0dbf52d47")
 			(effects
@@ -17613,7 +17613,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17626,7 +17626,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -17695,7 +17695,7 @@
 			(uuid "b3cd80e6-92a1-4de3-9390-b4cc403d070c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "d15e3839-26f5-4817-ba99-c0f93d118bf2")
 			(effects
@@ -17706,7 +17706,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -17736,7 +17736,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C43"
-			(at 0 -1.68 0)
+			(at -3.5 0 0)
 			(layer "F.SilkS")
 			(uuid "3c782e77-1ce0-47ad-8552-5bb3e88a6100")
 			(effects
@@ -17882,7 +17882,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R56"
-			(at 0 -1.65 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "ad088b45-30de-49db-a4be-39ce0762e805")
 			(effects
@@ -18174,7 +18174,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C21"
-			(at -3.315 -0.775 180)
+			(at -3.065 -0.025 270)
 			(layer "F.SilkS")
 			(uuid "6c698204-1358-486e-957f-3a6275b9e719")
 			(effects
@@ -18466,7 +18466,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R49"
-			(at 0 -1.65 0)
+			(at 3.75 0 0)
 			(layer "F.SilkS")
 			(uuid "7405d231-a462-4733-b9cd-ee2d802ff89c")
 			(effects
@@ -19472,7 +19472,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C12"
-			(at 0 -1.68 90)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "b91dbb1b-f9fa-40a0-acae-80e8a912c44e")
 			(effects
@@ -19621,7 +19621,7 @@
 			(at 0 -2.75 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "42cf0cd6-3d30-4363-a417-0209016b1d57")
+			(uuid "b4545026-0f56-43eb-9cc0-30e94c9ecaf5")
 			(effects
 				(font
 					(size 1 1)
@@ -19632,7 +19632,7 @@
 		(property "Value" "SPARE_PD2"
 			(at 0 2.75 0)
 			(layer "F.Fab")
-			(uuid "7d086ece-7962-408e-93cd-318777ef01d0")
+			(uuid "dd4ae03e-4270-42c2-b878-7ed2199f1544")
 			(effects
 				(font
 					(size 1 1)
@@ -19645,7 +19645,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3747354f-9eae-407e-a24d-fbbfd9d86a50")
+			(uuid "9864f566-d88b-4b4c-834c-f2de73b82ff5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19658,7 +19658,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7034c1e4-1762-4f17-83ec-09a6c3cad6a1")
+			(uuid "5679e211-cc54-4252-9341-54a9c3a1ccc4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19764,7 +19764,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R17"
-			(at 0 -1.65 90)
+			(at 0 -1.825 90)
 			(layer "F.SilkS")
 			(uuid "b0cac2b9-0e6a-404c-bf6b-9e3da7c7fd9f")
 			(effects
@@ -21285,7 +21285,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C17"
-			(at 0 -1.68 90)
+			(at 4.25 0 90)
 			(layer "F.SilkS")
 			(uuid "b6b93ea6-7fd1-4292-9639-3d936ca87f97")
 			(effects
@@ -22003,7 +22003,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C14"
-			(at 0 -1.68 90)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "f94090c3-e69d-4ab9-a934-29725e413128")
 			(effects
@@ -22295,7 +22295,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C47"
-			(at 0 -1.68 90)
+			(at -2.75 -0.75 180)
 			(layer "F.SilkS")
 			(uuid "2ea41c60-6ddc-4d22-8b6a-211de97c4bb3")
 			(effects
@@ -25305,7 +25305,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C46"
-			(at 0 -1.68 90)
+			(at 0 2.5 90)
 			(layer "F.SilkS")
 			(uuid "6bac19c9-84fb-4809-90d6-3715d6bb907c")
 			(effects
@@ -25451,7 +25451,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C8"
-			(at 3 0 0)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "a0cba21c-21eb-4629-9ea4-c3c970b35eb7")
 			(effects
@@ -26286,11 +26286,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "bdaacce6-cf1c-4301-9d94-dcb7c5b42d7e")
-		(at 169 30)
+		(at 169 30 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP4"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b6bff127-02ac-4cc3-a1be-795a54d614c6")
@@ -26302,7 +26302,7 @@
 			)
 		)
 		(property "Value" "I_BAT"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "bfd6539c-8da7-47ee-94cc-50f3c4d26b42")
 			(effects
@@ -26313,7 +26313,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -26326,7 +26326,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -26395,7 +26395,7 @@
 			(uuid "6532d6e3-23be-4808-84a6-9d45e0ebb62c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "0d36b405-425a-4c00-b1df-70ecb3a4f892")
 			(effects
@@ -26406,7 +26406,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -26588,7 +26588,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R16"
-			(at 0 -1.65 90)
+			(at 3.25 0 90)
 			(layer "F.SilkS")
 			(uuid "3b45d537-64da-425e-bcc3-eb2d5c01e58d")
 			(effects
@@ -27735,7 +27735,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C18"
-			(at 0 -1.68 90)
+			(at 4.25 0 90)
 			(layer "F.SilkS")
 			(uuid "8a1c3b8c-6497-4020-9f3f-7840efb32956")
 			(effects
@@ -29557,11 +29557,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "df0a8424-b8b1-47fd-bfa1-6f09e5e9f9b7")
-		(at 152.5 30)
+		(at 152.5 30 90)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP5"
-			(at 0 -2.75 0)
+			(at 0 -2.75 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "73f9bb70-43d0-4b3a-9318-57a7fc235c79")
@@ -29573,7 +29573,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 0 2.75 0)
+			(at 0 2.75 90)
 			(layer "F.Fab")
 			(uuid "abeded12-c202-461e-9c49-fa960c4c2727")
 			(effects
@@ -29584,7 +29584,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29597,7 +29597,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -29666,7 +29666,7 @@
 			(uuid "a34c449a-ba39-4914-a763-680ef7af2c4a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "43e9544a-1903-43fe-929a-2cd9d40ec427")
 			(effects
@@ -29677,7 +29677,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -29995,11 +29995,11 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "e22211cf-4065-406f-8fec-363012e475a9")
-		(at 216.5 111 -90)
+		(at 216.5 111)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP46"
-			(at 3 0 180)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "6fac754a-8bbb-490c-a8b3-2ee2e4a229f1")
@@ -30011,7 +30011,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 90)
+			(at 0 2.75 0)
 			(layer "F.Fab")
 			(uuid "e741b7b0-5b06-4c69-8b12-acfc2b2b3114")
 			(effects
@@ -30022,7 +30022,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30035,7 +30035,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -30104,7 +30104,7 @@
 			(uuid "7983b724-87a8-45a1-9536-0bd0302c8b9c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "d7cda7c8-25af-433b-8fe2-a291771b4c66")
 			(effects
@@ -30115,7 +30115,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 270)
+			(at 0 0)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -30948,7 +30948,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C9"
-			(at 3 0 0)
+			(at 3 0 90)
 			(layer "F.SilkS")
 			(uuid "47cbd581-c4e4-457c-879c-39b3720b4947")
 			(effects
@@ -32137,14 +32137,14 @@
 	(footprint "TestPoint:TestPoint_Keystone_5005-5009_Compact"
 		(layer "F.Cu")
 		(uuid "f34572d0-48ab-4fd3-81bb-fe160d6b0845")
-		(at 192.5 66 90)
+		(at 192.5 66 180)
 		(descr "Keystone THM Compact Test Point 5005-5009, http://www.keyelco.com/product-pdf.cfm?p=1314")
 		(tags "Through Hole Mount Test Points")
 		(property "Reference" "TP25"
-			(at 0 3.25 90)
+			(at 0 3.25 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "a64c5701-053e-40a0-9e13-790d594f1e35")
+			(uuid "cf235b71-c1ce-487c-a165-f12c78e40fd5")
 			(effects
 				(font
 					(size 1 1)
@@ -32153,9 +32153,9 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 2.75 90)
+			(at 0 2.75 0)
 			(layer "F.Fab")
-			(uuid "31b40895-ba4c-4b83-9ea4-a93c3418416c")
+			(uuid "3d98355a-09da-4d2c-abff-c9918569f3c0")
 			(effects
 				(font
 					(size 1 1)
@@ -32164,11 +32164,11 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 90)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "123c155f-ba34-42d9-aeb0-2d09600158ac")
+			(uuid "45435669-db8c-4ce5-a6c1-b098c0768956")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32177,11 +32177,11 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 90)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bad706e2-c0a5-4d0c-98ae-80ef0cd82e63")
+			(uuid "d659612a-815f-4102-9cd4-9187dfb0a4cb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32246,7 +32246,7 @@
 			(uuid "75fcab29-195f-4293-8915-3a3ffb46d9f3")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "7d656dea-4380-4742-92fd-6e12f89d210c")
 			(effects
@@ -32257,7 +32257,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 90)
+			(at 0 0 180)
 			(size 2.8 2.8)
 			(drill 1.6)
 			(layers "*.Cu" "*.Mask")
@@ -32287,7 +32287,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 3 0 180)
+			(at 3.5 0 270)
 			(layer "F.SilkS")
 			(uuid "3dde75c3-81a1-48ec-84dc-23fd333cf2c7")
 			(effects
@@ -33226,20 +33226,6 @@
 	)
 	(gr_poly
 		(pts
-			(xy 137.75 106.45) (xy 137.85 106.35) (xy 137.85 104.85) (xy 137.7 104.7) (xy 135.85 104.7) (xy 135.7 104.85)
-			(xy 135.7 106.3) (xy 135.85 106.45)
-		)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(net "VBAT")
-		(uuid "ca7ada0a-5dcd-4922-940d-5d5261ea6574")
-	)
-	(gr_poly
-		(pts
 			(xy 138.325 61.815) (xy 138.375 61.565) (xy 138.375 59.665) (xy 138.125 59.315) (xy 134.425 59.315)
 			(xy 134.075 59.665) (xy 134.075 61.565) (xy 134.325 61.815)
 		)
@@ -33493,8 +33479,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 138.75 47.25) (xy 138.75 47) (xy 138.75 46.25) (xy 139 46) (xy 139.5 46) (xy 139.75 45.75) (xy 139.75 41.5)
-			(xy 139.5 41.25) (xy 138.25 41.25) (xy 138 41.5) (xy 138 47) (xy 138.25 47.25)
+			(xy 138.8 47.85) (xy 138.95 47.7) (xy 138.95 46.25) (xy 139.2 46) (xy 139.5 46) (xy 139.75 45.75)
+			(xy 139.75 41.5) (xy 139.5 41.25) (xy 138.3 41.25) (xy 138.05 41.5) (xy 138.05 47.7) (xy 138.2 47.85)
 		)
 		(stroke
 			(width 0.2)
@@ -33507,8 +33493,22 @@
 	)
 	(gr_poly
 		(pts
-			(xy 141.2 48.75) (xy 141.2 48.25) (xy 141.35 48.2) (xy 141.95 48.2) (xy 142.1 48.05) (xy 142.1 47.65)
-			(xy 142.25 47.5) (xy 148.9 47.5) (xy 149.05 47.65) (xy 149.05 48.65) (xy 148.9 48.8) (xy 141.35 48.8)
+			(xy 139 106.45) (xy 139.1 106.35) (xy 139.1 105.7) (xy 138.95 105.55) (xy 138 105.55) (xy 137.85 105.4)
+			(xy 137.85 104.85) (xy 137.7 104.7) (xy 135.85 104.7) (xy 135.7 104.85) (xy 135.7 106.3) (xy 135.85 106.45)
+		)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(net "VBAT")
+		(uuid "ca7ada0a-5dcd-4922-940d-5d5261ea6574")
+	)
+	(gr_poly
+		(pts
+			(xy 141.1 48.75) (xy 141.1 48.25) (xy 141.2 48.15) (xy 142 48.15) (xy 142.3 47.85) (xy 142.3 47.65)
+			(xy 142.45 47.5) (xy 148.9 47.5) (xy 149.05 47.65) (xy 149.05 48.7) (xy 148.9 48.85) (xy 141.2 48.85)
 		)
 		(stroke
 			(width 0.2)
@@ -33521,8 +33521,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 141.25 47.25) (xy 141.25 47) (xy 141.25 46.25) (xy 141 46) (xy 140.5 46) (xy 140.25 45.75) (xy 140.25 41.5)
-			(xy 140.5 41.25) (xy 141.75 41.25) (xy 142 41.5) (xy 142 47) (xy 141.75 47.25)
+			(xy 141.2 47.85) (xy 141.05 47.7) (xy 141.05 46.25) (xy 140.8 46) (xy 140.5 46) (xy 140.25 45.75)
+			(xy 140.25 41.5) (xy 140.5 41.25) (xy 141.7 41.25) (xy 141.95 41.5) (xy 141.95 47.7) (xy 141.8 47.85)
 		)
 		(stroke
 			(width 0.2)
@@ -33531,7 +33531,7 @@
 		(fill yes)
 		(layer "F.Cu")
 		(net "LX2_TPS")
-		(uuid "4745425f-2a07-4429-89d5-c4a30c82ed32")
+		(uuid "87cfe97c-4f7b-4281-bbab-629ff910341d")
 	)
 	(gr_poly
 		(pts
@@ -33549,9 +33549,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 200.600774 95.85) (xy 200.6 96.35) (xy 200.2 96.35) (xy 200.200774 95.85) (xy 200.200774 94.3)
-			(xy 200.050774 94.1) (xy 199.100774 93.2) (xy 198.100774 93.2) (xy 197.950774 93.05) (xy 197.950774 87.6)
-			(xy 198.100774 87.45) (xy 200.450774 87.45) (xy 200.600774 87.6)
+			(xy 200.55 95.85) (xy 200.55 96.35) (xy 200.25 96.35) (xy 200.25 95.85) (xy 200.25 94.3) (xy 200.050774 94.1)
+			(xy 199.100774 93.2) (xy 198.100774 93.2) (xy 197.950774 93.05) (xy 197.950774 87.6) (xy 198.100774 87.45)
+			(xy 200.4 87.45) (xy 200.55 87.6)
 		)
 		(stroke
 			(width 0.2)
@@ -33564,7 +33564,7 @@
 	)
 	(gr_poly
 		(pts
-			(xy 200.9 95.85) (xy 200.95 95.9) (xy 201.25 95.9) (xy 201.3 95.85) (xy 201.3 94.3) (xy 201.45 94.1)
+			(xy 200.9 95.85) (xy 200.95 95.9) (xy 201.2 95.9) (xy 201.25 95.85) (xy 201.25 94.3) (xy 201.45 94.1)
 			(xy 202.4 93.2) (xy 203 93.2) (xy 203.25 93.05) (xy 203.25 87.6) (xy 203 87.45) (xy 201.05 87.45)
 			(xy 200.9 87.6)
 		)
@@ -33609,9 +33609,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 200.25 100.05) (xy 200.55 100.05) (xy 200.6 100.1) (xy 200.6 105.8) (xy 200.4 106) (xy 196.7 106)
-			(xy 196.55 105.85) (xy 196.55 104.1) (xy 196.7 103.95) (xy 199 103.95) (xy 200.2 102.5) (xy 200.25 102.35)
-			(xy 200.25 102.15) (xy 200.2 102.05) (xy 200.2 100.1)
+			(xy 200.3 100.05) (xy 200.55 100.05) (xy 200.6 100.1) (xy 200.6 105.8) (xy 200.4 106) (xy 196.7 106)
+			(xy 196.55 105.85) (xy 196.55 104.1) (xy 196.7 103.95) (xy 199 103.95) (xy 199.85 101.95) (xy 200.1 101.85)
+			(xy 200.25 101.7) (xy 200.25 100.1)
 		)
 		(stroke
 			(width 0.2)
@@ -33624,9 +33624,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 201.25 100.05) (xy 200.95 100.05) (xy 200.9 100.1) (xy 200.9 105.8) (xy 201.1 106) (xy 204.8 106)
-			(xy 204.95 105.85) (xy 204.95 104.1) (xy 204.8 103.95) (xy 202.5 103.95) (xy 201.3 102.5) (xy 201.25 102.35)
-			(xy 201.25 102.15) (xy 201.3 102.05) (xy 201.3 100.1)
+			(xy 201.2 100.05) (xy 200.95 100.05) (xy 200.9 100.1) (xy 200.9 105.8) (xy 201.1 106) (xy 204.8 106)
+			(xy 204.95 105.85) (xy 204.95 104.1) (xy 204.8 103.95) (xy 202.5 103.95) (xy 201.65 101.95) (xy 201.4 101.85)
+			(xy 201.25 101.7) (xy 201.25 100.1)
 		)
 		(stroke
 			(width 0.2)
@@ -33635,7 +33635,7 @@
 		(fill yes)
 		(layer "F.Cu")
 		(net "BOUT2")
-		(uuid "40c6110a-3a3d-4bae-8847-5759fb81ff0e")
+		(uuid "bed2a953-d37b-4094-bb13-adfc910c22cb")
 	)
 	(gr_poly
 		(pts
@@ -33654,25 +33654,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 138.85 77.85) (xy 139.05 77.8) (xy 139.05 77.7) (xy 138.85 77.65) (xy 138.7 77.5) (xy 138.65 77.35)
-			(xy 138.65 77.1) (xy 138.8 76.9) (xy 139 76.7) (xy 139 76.35) (xy 138.8 76.15) (xy 138.8 74.85) (xy 138.6 74.65)
-			(xy 137.25 74.65) (xy 137.05 74.85) (xy 137.05 78) (xy 137.25 78.2) (xy 138.4 78.2) (xy 138.65 78.05)
-		)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "d7c87d0a-4ddc-4012-ae67-feef4608ff00")
-	)
-	(gr_poly
-		(pts
 			(xy 194.25 106) (xy 194.05 105.8) (xy 194.05 104.15) (xy 194.05 103) (xy 194.5 102.5) (xy 197.55 102.35)
-			(xy 198.9 101.8) (xy 198.95 101.5) (xy 198.95 100.05) (xy 199.3 100.05) (xy 199.3 101.5) (xy 199.35 101.75)
-			(xy 199.35 102.05) (xy 199.3 102.15) (xy 199.3 102.35) (xy 199.35 102.5) (xy 199.35 102.95) (xy 198.85 103.5)
-			(xy 196.55 103.5) (xy 195.95 104.1) (xy 195.95 105.8) (xy 195.75 106)
+			(xy 198.9 101.8) (xy 198.95 101.5) (xy 198.95 100.05) (xy 199.3 100.05) (xy 199.3 101.7) (xy 199.45 101.9)
+			(xy 198.85 103.5) (xy 196.55 103.5) (xy 195.95 104.1) (xy 195.95 105.8) (xy 195.75 106)
 		)
 		(stroke
 			(width 0.2)
@@ -33686,9 +33670,8 @@
 	(gr_poly
 		(pts
 			(xy 207.25 106) (xy 207.45 105.8) (xy 207.45 104.15) (xy 207.45 103) (xy 207 102.5) (xy 203.95 102.35)
-			(xy 202.6 101.8) (xy 202.55 101.5) (xy 202.55 100.05) (xy 202.2 100.05) (xy 202.2 101.5) (xy 202.15 101.75)
-			(xy 202.15 102.05) (xy 202.2 102.15) (xy 202.2 102.35) (xy 202.15 102.5) (xy 202.15 102.95) (xy 202.65 103.5)
-			(xy 204.95 103.5) (xy 205.55 104.1) (xy 205.55 105.8) (xy 205.75 106)
+			(xy 202.6 101.8) (xy 202.55 101.5) (xy 202.55 100.05) (xy 202.2 100.05) (xy 202.2 101.7) (xy 202.05 101.9)
+			(xy 202.65 103.5) (xy 204.95 103.5) (xy 205.55 104.1) (xy 205.55 105.8) (xy 205.75 106)
 		)
 		(stroke
 			(width 0.2)
@@ -33697,7 +33680,22 @@
 		(fill yes)
 		(layer "F.Cu")
 		(net "BOUT1")
-		(uuid "724f71ef-cc35-4268-961b-d3ff19dc15a2")
+		(uuid "e93df9d6-4a50-47f0-8b9f-57415f7ed9c0")
+	)
+	(gr_poly
+		(pts
+			(xy 138.85 77.85) (xy 139.05 77.8) (xy 139.05 77.7) (xy 138.85 77.65) (xy 138.7 77.5) (xy 138.65 77.35)
+			(xy 138.65 77.1) (xy 138.8 76.9) (xy 139 76.7) (xy 139 76.35) (xy 138.8 76.15) (xy 138.8 74.85) (xy 138.6 74.65)
+			(xy 137.25 74.65) (xy 137.05 74.85) (xy 137.05 78) (xy 137.25 78.2) (xy 138.4 78.2) (xy 138.65 78.05)
+		)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "d7c87d0a-4ddc-4012-ae67-feef4608ff00")
 	)
 	(gr_rect
 		(start 125 25)
@@ -33875,17 +33873,6 @@
 			)
 		)
 	)
-	(gr_text "INA180"
-		(at 160 26.75 0)
-		(layer "F.SilkS")
-		(uuid "4ee2a816-2a27-4cd8-8240-92c50323e874")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.1)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 160 41.75 0)
 		(layer "F.SilkS" knockout)
@@ -34018,17 +34005,6 @@
 			)
 		)
 	)
-	(gr_text "TLV75530"
-		(at 178.75 26.75 0)
-		(layer "F.SilkS")
-		(uuid "81dc476f-1a6f-463e-ac0b-4da874e2d96b")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.1)
-			)
-		)
-	)
 	(gr_text "FILM"
 		(at 185 114 0)
 		(layer "F.SilkS" knockout)
@@ -34062,10 +34038,54 @@
 			)
 		)
 	)
+	(gr_text "PD2"
+		(at 188 58.5 0)
+		(layer "F.SilkS" knockout)
+		(uuid "f311a8a5-c4e6-423d-bb1b-5a9df8caed2e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(gr_text "PD3"
+		(at 188 69 0)
+		(layer "F.SilkS" knockout)
+		(uuid "2db8e11d-77a4-4818-9510-9bf45464f7d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
 	(gr_text "GND"
 		(at 189.5 114 0)
 		(layer "F.SilkS" knockout)
 		(uuid "af677d6e-401b-4a46-8c69-775f32e191ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(gr_text "PC3"
+		(at 192.5 58.5 0)
+		(layer "F.SilkS" knockout)
+		(uuid "9b27c9da-bd49-4360-9279-606e4a0039eb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 192.5 69 0)
+		(layer "F.SilkS" knockout)
+		(uuid "fca9778a-f871-4faf-b35b-500a1650ffeb")
 		(effects
 			(font
 				(size 1 1)
@@ -34161,10 +34181,10 @@
 			)
 		)
 	)
-	(gr_text "GND"
-		(at 199.5 65.5 90)
+	(gr_text "TRIG"
+		(at 213.5 75 90)
 		(layer "F.SilkS" knockout)
-		(uuid "fca9778a-f871-4faf-b35b-500a1650ffeb")
+		(uuid "3acfb941-061b-4142-ad72-07dc804166f5")
 		(effects
 			(font
 				(size 1 1)
@@ -34334,6 +34354,78 @@
 				(bold yes)
 			)
 			(justify left)
+		)
+	)
+	(gr_text "INA180"
+		(at 160.25 26.75 0)
+		(layer "F.SilkS")
+		(uuid "4ee2a816-2a27-4cd8-8240-92c50323e874")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "TLV75530"
+		(at 178.25 26.75 0)
+		(layer "F.SilkS")
+		(uuid "81dc476f-1a6f-463e-ac0b-4da874e2d96b")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "DRV8411A"
+		(at 190.25 92 0)
+		(layer "F.SilkS")
+		(uuid "29bc2c8e-66b7-486e-bfc1-1dda64ccd2d7")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "ULN2003"
+		(at 191.75 55.25 0)
+		(layer "F.SilkS")
+		(uuid "a549cdeb-ef68-4091-9dca-e3e6f638cd2b")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "ATMEGA328P"
+		(at 203.75 82.5 0)
+		(layer "F.SilkS")
+		(uuid "f5cc9bad-a2a3-4061-a62f-a551f7161552")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "RP2040"
+		(at 199.5 52 90)
+		(layer "F.SilkS")
+		(uuid "60e2e1d9-da83-4114-80c3-c783781a01a3")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
 		)
 	)
 	(point
@@ -35107,20 +35199,20 @@
 		(uuid "1601a532-6eb1-43e0-920e-e2295590bd4d")
 	)
 	(segment
+		(start 200.7 98.05)
+		(end 200.75 98)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "168379ac-8d04-44db-8fa6-4d863934b43f")
+	)
+	(segment
 		(start 159.125 90.875)
 		(end 145.75 90.875)
 		(width 2)
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "174fd213-0937-4d08-b9c3-51d673b45252")
-	)
-	(segment
-		(start 201.725 102.2625)
-		(end 201.725 100.8625)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "1ddeb669-43cd-4345-9f79-357c02bd3cf7")
 	)
 	(segment
 		(start 188.9 75.8375)
@@ -35169,6 +35261,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "29628e18-78df-49da-8f69-39c88ec3a77b")
+	)
+	(segment
+		(start 191 82.0375)
+		(end 190.85 81.8875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "297d3d95-bd9f-4441-b0eb-d8471d4b56e5")
 	)
 	(segment
 		(start 137.925 67.615)
@@ -35355,6 +35455,14 @@
 		(uuid "5612860f-2e63-48a8-bf58-6946ca9a94a4")
 	)
 	(segment
+		(start 188.65 80.1875)
+		(end 186.6 80.1875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "578aa9e5-a12f-495d-b1cb-2d100e9b8499")
+	)
+	(segment
 		(start 216.05 97.25)
 		(end 216.05 98.2125)
 		(width 0.25)
@@ -35377,6 +35485,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "5916ad47-7772-4b05-922c-9d44a38061d7")
+	)
+	(segment
+		(start 192.9 81.8875)
+		(end 193 81.9875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "59c915e0-a1eb-4479-b1e1-dbf980158287")
 	)
 	(segment
 		(start 140 107.65)
@@ -35507,6 +35623,22 @@
 		(uuid "77d0e0fb-68f8-472f-8b35-feec467c7ecb")
 	)
 	(segment
+		(start 190.85 81.8875)
+		(end 192.9 81.8875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "79d48b4e-db0e-4f58-adc3-4966af0db009")
+	)
+	(segment
+		(start 188.75 79)
+		(end 188.75 80.0875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "7afc4257-5a1f-4229-acaf-80c33b4c8bf9")
+	)
+	(segment
 		(start 211.7125 65.05)
 		(end 211.75 65.0875)
 		(width 0.25)
@@ -35587,6 +35719,14 @@
 		(uuid "8a2c3868-1f1c-4e2f-8a7a-55ff60918ae8")
 	)
 	(segment
+		(start 186.6 80.1875)
+		(end 186.5 80.0875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "932c815b-cdb7-42c1-ace4-8c335a94f655")
+	)
+	(segment
 		(start 191.1875 75.4)
 		(end 193.3375 75.4)
 		(width 0.5)
@@ -35633,6 +35773,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "9a465acb-98a6-4868-acb5-50b363734bc7")
+	)
+	(segment
+		(start 191 83.25)
+		(end 191 82.0375)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "9c318986-e028-4c86-b82d-e285f89a4dc4")
 	)
 	(segment
 		(start 194.225 43.055)
@@ -35699,20 +35847,20 @@
 		(uuid "a6f623b2-6236-43b2-99db-f5a37eb27104")
 	)
 	(segment
-		(start 199.775 102.2625)
-		(end 199.775 100.8625)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "b18159ec-dac2-4e5b-a226-40033b60c582")
-	)
-	(segment
 		(start 141.4 49.75)
 		(end 140.6 49.75)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "b26bf3ac-4fe9-4d9f-9bea-600d84039699")
+	)
+	(segment
+		(start 188.75 80.0875)
+		(end 188.65 80.1875)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "b5adb9e5-c006-4105-ac9b-736ee40b7899")
 	)
 	(segment
 		(start 220.8 44.81)
@@ -35860,7 +36008,7 @@
 	)
 	(segment
 		(start 199.775 98.975)
-		(end 200.75 98)
+		(end 200.7 98.05)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "GND")
@@ -36028,6 +36176,15 @@
 		(uuid "02641380-c5f3-428f-90ee-351454e63297")
 	)
 	(via
+		(at 188.75 79)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "029cf6f0-c189-453e-8903-89bcbadf634c")
+	)
+	(via
 		(at 139.6 49.55)
 		(size 0.6)
 		(drill 0.3)
@@ -36119,6 +36276,15 @@
 		(uuid "296c1cd1-1d8d-4a46-81a0-a28b81361d63")
 	)
 	(via
+		(at 191 83.25)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "2e2db37b-b5f0-44ad-b1a5-681c66215ccc")
+	)
+	(via
 		(at 142.75 109)
 		(size 0.6)
 		(drill 0.3)
@@ -36169,20 +36335,20 @@
 		(uuid "3f87a08d-56fe-4352-961d-19e962e91f78")
 	)
 	(via
-		(at 199.775 102.2625)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "41412686-1471-4892-8bdd-b1d8e50cf69e")
-	)
-	(via
 		(at 138 76.5)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "425748d6-7b1b-418e-9610-7f0e44159b01")
+	)
+	(via
+		(at 202.25 97.25)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "42a54a09-b9e1-4115-bef2-ffe864bfc511")
 	)
 	(via
 		(at 134.75 89.5)
@@ -36268,12 +36434,28 @@
 		(uuid "60e1e5d0-afc1-459b-885b-09972079f8e4")
 	)
 	(via
+		(at 202.25 98.75)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "64e460ef-ae47-4b76-9913-8b6d2934d439")
+	)
+	(via
 		(at 137 45.25)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "6505c2c1-297b-49ed-9f02-d0f83c66370c")
+	)
+	(via
+		(at 200.75 97.25)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "66b38a30-341f-4200-98bc-772eeeb1a8a2")
 	)
 	(via
 		(at 146.75 90.25)
@@ -36298,14 +36480,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "771fd34a-5205-4978-920a-c58c8bc2ba46")
-	)
-	(via
-		(at 201.725 102.2625)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "86a9977c-cdd6-4cce-8fa2-a0361c7f16b1")
 	)
 	(via
 		(at 161 36.75)
@@ -36466,6 +36640,14 @@
 		(uuid "b5a4c76a-c512-48dd-8429-b66ad23bd48d")
 	)
 	(via
+		(at 199.25 97.25)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "b5e1d069-4b91-45fb-a378-baa649e1ce01")
+	)
+	(via
 		(at 143 45.25)
 		(size 0.6)
 		(drill 0.3)
@@ -36489,6 +36671,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "ba771a9a-5dbe-4054-91c3-5cd1e0f56ade")
+	)
+	(via
+		(at 199.25 98.75)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "bb047cc0-8978-4e51-830c-dad207874a13")
 	)
 	(via
 		(at 198.5 92.989514)
@@ -36638,6 +36828,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "e0310d70-24e3-482a-a5e6-cec24d1c8ee2")
+	)
+	(via
+		(at 200.75 98.75)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "e1598119-aae9-4ae2-99f7-eb4e23651758")
 	)
 	(via
 		(at 141.5 107)
@@ -37316,20 +37514,28 @@
 		(uuid "436898a4-3854-49a9-ba91-2103d52784c6")
 	)
 	(segment
-		(start 206 97)
-		(end 195.25 97)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "V3V0_MCU")
-		(uuid "5319db9e-96ae-4bd6-8c4a-eb7ab7b9b5e4")
-	)
-	(segment
 		(start 184.5 26.75)
 		(end 185.25 27.5)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "V3V0_MCU")
 		(uuid "790389cc-662d-41f3-ad6c-7d9035d63dcc")
+	)
+	(segment
+		(start 195.65 96.6)
+		(end 195.25 97)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "V3V0_MCU")
+		(uuid "7f0f38e4-0cf6-4ece-b5b1-caa5cd0504e7")
+	)
+	(segment
+		(start 206 97)
+		(end 205.6 96.6)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "V3V0_MCU")
+		(uuid "96d4a70e-c40d-4004-bfa3-e4d001dc3a9a")
 	)
 	(segment
 		(start 185.25 27.5)
@@ -37346,6 +37552,14 @@
 		(layer "B.Cu")
 		(net "V3V0_MCU")
 		(uuid "d21a4a53-673a-4d87-a78e-3b6767e33a92")
+	)
+	(segment
+		(start 205.6 96.6)
+		(end 195.65 96.6)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "V3V0_MCU")
+		(uuid "e9f849a8-1f5c-4e8b-908e-d5b92e2963d5")
 	)
 	(segment
 		(start 183.25 87.25)
