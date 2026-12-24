@@ -210,9 +210,10 @@ needs the fixture.
   row is in line with the last side pins, GP9 at the right). All side and
   bottom pins are used.
 - **Pins:**
-  - GP0/GP1: UART ↔ DUT through 4.7 kΩ.
-  - GP2–GP4: ISP through 1 k / 1 k / 4.7 kΩ.
-  - GP5: DUT RESET via BSS138.
+  - GP4/GP5: UART1 TX/RX ↔ DUT through 4.7 kΩ.
+  - GP2/GP3/GP0: ISP SCK/MOSI/MISO (hardware SPI0) through
+    1 k / 1 k / 4.7 kΩ.
+  - GP1: DUT RESET via BSS138.
   - GP26/GP27: VBAT/VM dividers.
   - GP28: INA180.
   - GP16: on-module LED.
