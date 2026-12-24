@@ -1848,7 +1848,7 @@
 			)
 		)
 	)
-	(global_label "AIN2"
+	(global_label "AIN1"
 		(shape passive)
 		(at 58.42 104.14 0)
 		(fields_autoplaced yes)
@@ -1869,7 +1869,7 @@
 			)
 		)
 	)
-	(global_label "AIN1"
+	(global_label "AIN2"
 		(shape passive)
 		(at 58.42 106.68 0)
 		(fields_autoplaced yes)
@@ -1932,7 +1932,7 @@
 			)
 		)
 	)
-	(global_label "BIN1"
+	(global_label "BIN2"
 		(shape passive)
 		(at 58.42 50.8 0)
 		(fields_autoplaced yes)
@@ -1953,7 +1953,7 @@
 			)
 		)
 	)
-	(global_label "BIN2"
+	(global_label "BIN1"
 		(shape passive)
 		(at 58.42 53.34 0)
 		(fields_autoplaced yes)

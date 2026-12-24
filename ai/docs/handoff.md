@@ -150,7 +150,7 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
   the fixture over ISP or through its UART passthrough.
   UART 76800 (U2X) or 38400. ADC on the 1.1 V reference.
 - **ATmega pins:**
-  - AIN1/AIN2 on PD6/PD5 (OC0A/OC0B), BIN1/BIN2 on PB1/PB2 (OC1A/OC1B), all
+  - AIN1/AIN2 on PD5/PD6 (OC0B/OC0A), BIN1/BIN2 on PB2/PB1 (OC1B/OC1A), all
     off the ISP lines.
   - Film sensor on PD7 (PCINT23), nFAULT on PD2, flash on PB0,
     trigger marker on PD4.
