@@ -1890,7 +1890,7 @@
 			)
 		)
 	)
-	(global_label "TRIG"
+	(global_label "FILM"
 		(shape passive)
 		(at 58.42 109.22 0)
 		(fields_autoplaced yes)
@@ -1911,7 +1911,7 @@
 			)
 		)
 	)
-	(global_label "FILM"
+	(global_label "TRIG"
 		(shape passive)
 		(at 58.42 48.26 0)
 		(fields_autoplaced yes)

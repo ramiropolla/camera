@@ -152,8 +152,8 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 - **ATmega pins:**
   - AIN1/AIN2 on PD6/PD5 (OC0A/OC0B), BIN1/BIN2 on PB1/PB2 (OC1A/OC1B), all
     off the ISP lines.
-  - Film sensor on PB0 (ICP1), nFAULT on PD2, flash on PD4,
-    trigger marker on PD7.
+  - Film sensor on PD7 (PCINT23), nFAULT on PD2, flash on PD4,
+    trigger marker on PB0.
   - ADC: IPROPI A/B (PC0/PC1), VBAT/VM dividers (PC2/PC3), back-EMF
     (ADC6/ADC7).
   - PC4/PC5/PD3 spare, on test loops.
