@@ -221,11 +221,11 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
          "Package_QFP:TQFP-32_7x7mm_P0.8mm",
          {"VCC": "VMCU", "AVCC": "VMCU", "GND": "GND", "AREF": "AREF",
           "XTAL1/PB6": "XTAL1", "XTAL2/PB7": "XTAL2",
-          "PD0": "DUT_RXD", "PD1": "DUT_TXD", "PD2": "NFAULT", "PD3": "SPARE_PD3",
-          "PD4": "TRIG", "PD5": "AIN1", "PD6": "AIN2", "PD7": "FILM",
+          "PD0": "DUT_RXD", "PD1": "DUT_TXD", "PD2": "SPARE_PD2", "PD3": "SPARE_PD3",
+          "PD4": "FILM", "PD5": "AIN1", "PD6": "AIN2", "PD7": "NFAULT",
           "PB0": "FLASH", "PB1": "BIN2", "PB2": "BIN1", "PB3": "MOSI", "PB4": "MISO",
-          "PB5": "SCK", "PC0": "BEMF1", "PC1": "BEMF2", "PC2": "VBAT_ADC",
-          "PC3": "VM_ADC", "PC4": "SPARE_PC4", "PC5": "SPARE_PC5",
+          "PB5": "SCK", "PC0": "BEMF1", "PC1": "BEMF2", "PC2": "TRIG",
+          "PC3": "SPARE_PC3", "PC4": "VM_ADC", "PC5": "VBAT_ADC",
           "~{RESET}/PC6": "RESET", "ADC6": "IPROPI_A", "ADC7": "IPROPI_B"}),
     C("C33", "VMCU", "100n"), C("C34", "VMCU", "100n"), C("C35", "VMCU", "100n"), C("C36", "VMCU", "10u"),
     C("C37", "AREF", "100n"),
@@ -236,7 +236,7 @@ sh.block("ATmega328P, 8 MHz. DRV inputs kept off PB3-PB5 (ISP).", [
 ])
 sh.block("Dividers, test points", [
     R("R36", "VBAT", "VBAT_ADC", "100k 1%"), R("R37", "VBAT_ADC", "GND", "27k 1%"), C("C40", "VBAT_ADC", "100n"),
-    TP("TP22", "TRIG", "TRIG marker"), TP("TP45", "GND"), TP("TP23", "SPARE_PC4"), TP("TP24", "SPARE_PC5"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
+    TP("TP22", "TRIG", "TRIG marker"), TP("TP45", "GND"), TP("TP23", "SPARE_PD2"), TP("TP24", "SPARE_PC3"), TP("TP37", "SPARE_PD3"), TP("TP25", "GND"),
 ])
 sheets.append(sh)
 

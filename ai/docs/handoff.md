@@ -157,11 +157,11 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
 - **ATmega pins:**
   - AIN1/AIN2 on PD5/PD6 (OC0B/OC0A), BIN1/BIN2 on PB2/PB1 (OC1B/OC1A), all
     off the ISP lines.
-  - Film sensor on PD7 (PCINT23), nFAULT on PD2, flash on PB0,
-    trigger marker on PD4.
-  - ADC: IPROPI A/B (ADC6/ADC7), VBAT/VM dividers (PC2/PC3), back-EMF
+  - Film sensor on PD4 (PCINT20), nFAULT on PD7 (PCINT23), flash on PB0,
+    trigger marker on PC2.
+  - ADC: IPROPI A/B (ADC6/ADC7), VBAT/VM dividers (PC5/PC4), back-EMF
     1/2 (PC0/PC1).
-  - PC4/PC5/PD3 spare, on test loops.
+  - PD2/PD3/PC3 spare, on test loops (TP23/TP37/TP24).
 - **VBAT current sense:** 10 mΩ + INA180A3 (1 V/A) to RP2040 GP28.
   Microamps need a multimeter instead.
 - **DRV8411A:** bridge A = motor (J17), bridge B = solenoid (J18).
