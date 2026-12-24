@@ -154,8 +154,8 @@ Worst-case load: solenoid held + motor non-stop + flash triggering, one
     off the ISP lines.
   - Film sensor on PD7 (PCINT23), nFAULT on PD2, flash on PB0,
     trigger marker on PD4.
-  - ADC: IPROPI A/B (PC0/PC1), VBAT/VM dividers (PC2/PC3), back-EMF
-    (ADC6/ADC7).
+  - ADC: IPROPI A/B (ADC6/ADC7), VBAT/VM dividers (PC2/PC3), back-EMF
+    1/2 (PC0/PC1).
   - PC4/PC5/PD3 spare, on test loops.
 - **VBAT current sense:** 10 mΩ + INA180A3 (1 V/A) to RP2040 GP28.
   Microamps need a multimeter instead.
