@@ -1705,7 +1705,7 @@
 			)
 		)
 	)
-	(global_label "FLASH"
+	(global_label "TRIG"
 		(shape passive)
 		(at 58.42 101.6 0)
 		(fields_autoplaced yes)
@@ -1911,7 +1911,7 @@
 			)
 		)
 	)
-	(global_label "TRIG"
+	(global_label "FLASH"
 		(shape passive)
 		(at 58.42 48.26 0)
 		(fields_autoplaced yes)
