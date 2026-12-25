@@ -11,8 +11,6 @@ Five boards plus a few spares, split between two suppliers:
 - `jlcpcb_order.csv`: extra parts the user wants, not for this board.
 - `part_prices.csv`: every price looked up, with alternatives. Mouser prices
   are converted from CAD: check the cart on mouser.be.
-- R56 is ordered as 1.6 MΩ (1.65 MΩ is out of stock at LCSC): jumper A on the
-  TPS63020 gives 3.31 V.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
   pigtail's polarity with a multimeter before soldering (no reverse
   protection on board).

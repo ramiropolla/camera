@@ -105,7 +105,7 @@ sh.block("TPS63020 buck-boost (VINA tied to VIN). VM jumpers (change with EN off
     C("C5", "VBAT", "10u"), C("C6", "VBAT", "10u"), C("C7", "VBAT", "100n"),
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
-    R("R56", "FB_TPS", "VSA_TPS", "1.65M 1%"), R("R57", "FB_TPS", "VSB_TPS", "787k 1%"),
+    R("R56", "FB_TPS", "VSA_TPS", "1.6M 1%"), R("R57", "FB_TPS", "VSB_TPS", "787k 1%"),
     HDR2("J25", ["VSA_TPS", "GND", "VSB_TPS", "GND"], "VM TPS", H2x2),
     R("R7", "EN_TPS", "GND", "1M"),
     TP("TP7", "SRC_TPS"), TP("TP29", "GND"),

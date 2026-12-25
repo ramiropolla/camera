@@ -4142,7 +4142,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.65M 1%"
+		(property "Value" "1.6M 1%"
 			(at 224.79 46.99 0)
 			(effects
 				(font
@@ -4228,7 +4228,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 241.3 45.72 0)
+		(at 240.03 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4236,7 +4236,7 @@
 		(dnp no)
 		(uuid "5b911aeb-d0d8-5735-99a8-1681bb158b70")
 		(property "Reference" "R57"
-			(at 243.84 44.45 0)
+			(at 242.57 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4245,7 +4245,7 @@
 			)
 		)
 		(property "Value" "787k 1%"
-			(at 243.84 46.99 0)
+			(at 242.57 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4254,7 +4254,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 241.3 45.72 0)
+			(at 240.03 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4263,7 +4263,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 241.3 45.72 0)
+			(at 240.03 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4288,7 +4288,7 @@
 	)
 	(global_label "FB_TPS"
 		(shape passive)
-		(at 241.3 41.910000000000004 90)
+		(at 240.03 41.910000000000004 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4298,7 +4298,7 @@
 		)
 		(uuid "580b6e13-7dcb-5312-ae71-e4d13e9a1eae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 241.3 41.910000000000004 0)
+			(at 240.03 41.910000000000004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4309,7 +4309,7 @@
 	)
 	(global_label "VSB_TPS"
 		(shape passive)
-		(at 241.3 49.53 270)
+		(at 240.03 49.53 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4319,7 +4319,7 @@
 		)
 		(uuid "13790301-cf3a-54f7-9c81-6b4ff0ce6aa3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 241.3 49.53 0)
+			(at 240.03 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4330,7 +4330,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x02_Odd_Even")
-		(at 274.32 40.64 0)
+		(at 273.05 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4338,7 +4338,7 @@
 		(dnp no)
 		(uuid "035c5fa0-0428-54aa-a92e-3130b0d04a49")
 		(property "Reference" "J25"
-			(at 273.05 35.56 0)
+			(at 271.78 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4347,7 +4347,7 @@
 			)
 		)
 		(property "Value" "VM TPS"
-			(at 273.05 38.1 0)
+			(at 271.78 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4356,7 +4356,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical"
-			(at 274.32 40.64 0)
+			(at 273.05 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4365,7 +4365,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 274.32 40.64 0)
+			(at 273.05 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4396,7 +4396,7 @@
 	)
 	(global_label "VSA_TPS"
 		(shape passive)
-		(at 269.24 40.64 180)
+		(at 267.97 40.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4406,7 +4406,7 @@
 		)
 		(uuid "3f66010b-a9c7-5fd0-b556-be77869bd825")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 269.24 40.64 0)
+			(at 267.97 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4417,7 +4417,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 281.94 40.64 90)
+		(at 280.67 40.64 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4425,7 +4425,7 @@
 		(dnp no)
 		(uuid "fff54479-fecc-5bfe-932e-cfe58f0f20f8")
 		(property "Reference" "#PWR93972"
-			(at 281.94 36.83 0)
+			(at 280.67 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4435,7 +4435,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 281.94 39.37 0)
+			(at 280.67 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4445,7 +4445,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 281.94 40.64 0)
+			(at 280.67 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4454,7 +4454,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 281.94 40.64 0)
+			(at 280.67 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4476,7 +4476,7 @@
 	)
 	(global_label "VSB_TPS"
 		(shape passive)
-		(at 269.24 43.18 180)
+		(at 267.97 43.18 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4486,7 +4486,7 @@
 		)
 		(uuid "376ad270-f9b4-550d-bd0f-ed8711cbde46")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 269.24 43.18 0)
+			(at 267.97 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4497,7 +4497,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 281.94 43.18 90)
+		(at 280.67 43.18 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4505,7 +4505,7 @@
 		(dnp no)
 		(uuid "c39f078d-dee1-5fa1-bef5-c4fd99a2c99b")
 		(property "Reference" "#PWR85025"
-			(at 281.94 39.37 0)
+			(at 280.67 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4515,7 +4515,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 281.94 41.91 0)
+			(at 280.67 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4525,7 +4525,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 281.94 43.18 0)
+			(at 280.67 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4534,7 +4534,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 281.94 43.18 0)
+			(at 280.67 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4556,7 +4556,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 294.64 45.72 0)
+		(at 293.37 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4564,7 +4564,7 @@
 		(dnp no)
 		(uuid "487f8a2d-8832-52cb-97e8-1339702de895")
 		(property "Reference" "R7"
-			(at 297.18 44.45 0)
+			(at 295.91 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4573,7 +4573,7 @@
 			)
 		)
 		(property "Value" "1M"
-			(at 297.18 46.99 0)
+			(at 295.91 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4582,7 +4582,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 294.64 45.72 0)
+			(at 293.37 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4591,7 +4591,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 294.64 45.72 0)
+			(at 293.37 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4616,7 +4616,7 @@
 	)
 	(global_label "EN_TPS"
 		(shape passive)
-		(at 294.64 41.910000000000004 90)
+		(at 293.37 41.910000000000004 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4626,7 +4626,7 @@
 		)
 		(uuid "ae13048e-7210-57c7-ac90-07fc34bf10b4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 294.64 41.910000000000004 0)
+			(at 293.37 41.910000000000004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4637,7 +4637,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 294.64 49.53 0)
+		(at 293.37 49.53 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4645,7 +4645,7 @@
 		(dnp no)
 		(uuid "423c6d7f-c9d3-58ea-ab15-9f6df74b43da")
 		(property "Reference" "#PWR08971"
-			(at 294.64 45.72 0)
+			(at 293.37 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4655,7 +4655,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 294.64 48.26 0)
+			(at 293.37 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4665,7 +4665,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 49.53 0)
+			(at 293.37 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4674,7 +4674,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 294.64 49.53 0)
+			(at 293.37 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4696,7 +4696,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 307.34000000000003 33.02 0)
+		(at 306.07 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4704,7 +4704,7 @@
 		(dnp no)
 		(uuid "3a1843e7-e739-5747-8a67-4ed3146657cf")
 		(property "Reference" "TP7"
-			(at 309.88 31.75 0)
+			(at 308.61 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4713,7 +4713,7 @@
 			)
 		)
 		(property "Value" "SRC_TPS"
-			(at 309.88 34.29 0)
+			(at 308.61 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4722,7 +4722,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 307.34 33.02 0)
+			(at 306.07 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4731,7 +4731,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 307.34 33.02 0)
+			(at 306.07 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4753,7 +4753,7 @@
 	)
 	(global_label "SRC_TPS"
 		(shape passive)
-		(at 307.34000000000003 33.02 270)
+		(at 306.07 33.02 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4763,7 +4763,7 @@
 		)
 		(uuid "ef344238-fbed-55cd-9f8e-a0f194f9229b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 307.34000000000003 33.02 0)
+			(at 306.07 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4774,7 +4774,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 325.12 33.02 0)
+		(at 323.85 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4782,7 +4782,7 @@
 		(dnp no)
 		(uuid "81970ac8-3451-5f93-9879-53a8a1a21911")
 		(property "Reference" "TP29"
-			(at 327.66 31.75 0)
+			(at 326.39 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4791,7 +4791,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 327.66 34.29 0)
+			(at 326.39 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4800,7 +4800,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5005-5009_Compact"
-			(at 325.12 33.02 0)
+			(at 323.85 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4809,7 +4809,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 325.12 33.02 0)
+			(at 323.85 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4831,7 +4831,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 325.12 33.02 0)
+		(at 323.85 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4839,7 +4839,7 @@
 		(dnp no)
 		(uuid "833fae2d-d98b-5339-b8cf-95a49699c47c")
 		(property "Reference" "#PWR18306"
-			(at 325.12 29.21 0)
+			(at 323.85 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4849,7 +4849,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 325.12 31.75 0)
+			(at 323.85 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4859,7 +4859,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 325.12 33.02 0)
+			(at 323.85 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4868,7 +4868,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 325.12 33.02 0)
+			(at 323.85 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
