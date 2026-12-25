@@ -8,7 +8,8 @@ Five boards plus a few spares, split between two suppliers:
   loops, relays, inductors, crystals, TPS63020, TPS63802, INA180.
 - `mouser_order.csv`: Mouser (free EU shipping over ~€50). The other ICs and
   the SM pigtail. The ATmega328P is there to reach free shipping.
-- `jlcpcb_order.csv`: extra parts the user wants, not for this board.
+- `jlcpcb_order.csv`: extra parts the user wants, not for this board. Includes
+  the XH battery connector and its plug parts.
 - `part_prices.csv`: every price looked up, with alternatives. Mouser prices
   are converted from CAD: check the cart on mouser.be.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
