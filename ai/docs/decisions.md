@@ -4,6 +4,20 @@ Newest first. Each entry: what was decided, why, and what is still open.
 
 ## 2026-12-25
 
+- **Final-board MCU: CH32V006F8U7** (QFN-20 3×3 mm, 62 KB flash, 8 KB RAM,
+  12-bit ADC, 2.4–5.5 V with ADC). Runs from the motor rail, no crystal.
+  CH32V006K8U7 (QFN-32) if more pins are needed. The F8P6 is the same chip in
+  TSSOP-20, not found at LCSC.
+- **Final-board signals** (15 of 18 pins, 17 with a serial port): motor PWM 2,
+  solenoid PWM 2, motor and solenoid current (IPROPI) 2, film sensor, flash
+  trigger, record button, photo/flash switch, mode LED, exposure button,
+  exposure LEDs 2, SWIO. No battery voltage or nFAULT. Motor current also
+  detects the end of the film (stall). Keeping back-EMF as well would take 2
+  more pins: 19 with serial, which needs the K8U7.
+- **Final-board exposure: four steps**, one button and two LEDs, one stop
+  apart. Starting values: photo 5/10/20/40 ms, flash 0.6/1.2/2.5/5 ms. An LDR
+  for automatic exposure may come later. The film moves ~150 mm/s at 4 fps, so
+  a 5 ms flash smears the image by ~0.75 mm.
 - **Parts come from LCSC and Mouser**, each part where it is cheaper, except
   the ATmega328P (see `todo.md`). Part search: the `pcbparts` MCP server
   (pcbparts.dev) has JLCPCB, Mouser and DigiKey stock and prices; mouser.be

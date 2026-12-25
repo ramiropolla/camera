@@ -78,5 +78,5 @@ Five boards plus a few spares, split between two suppliers:
   before writing firmware for it. `datasheets/ch32v003.md` marks the facts
   that still need checking against it with (RM).
 
-- Port to RISC-V (CH32V003 or another part) once the hardware is settled.
+- Port to RISC-V (CH32V006, see `decisions.md`) once the hardware is settled.
 - Reduce per-camera calibration (goal of the DRV8411A move).
