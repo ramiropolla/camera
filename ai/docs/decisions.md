@@ -4,6 +4,12 @@ Newest first. Each entry: what was decided, why, and what is still open.
 
 ## 2026-12-25
 
+- **Final-board battery connector: S2B-XH-A** (side entry, 2 pins). The cell
+  stays swappable, and the plug is keyed, rated 3 A and crimpable with the
+  user's kit. Any wired, protected 14500 can be fitted with an XH plug. Open:
+  whether it fits the board. See `batteries.md`.
+- **Final-board camera wires: not the current XH connectors**, for lack of
+  space. Open: soldered directly or a smaller connector.
 - **Final-board MCU: CH32V006F8U7** (QFN-20 3×3 mm, 62 KB flash, 8 KB RAM,
   12-bit ADC, 2.4–5.5 V with ADC). Runs from the motor rail, no crystal.
   CH32V006K8U7 (QFN-32) if more pins are needed. The F8P6 is the same chip in

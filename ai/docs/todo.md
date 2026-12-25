@@ -29,9 +29,10 @@ Five boards plus a few spares, split between two suppliers:
 - HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
   NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7
   (see `datasheets/hk4100f.md`).
-- For a metal-ended cell and a plug-in PCB (see `batteries.md`): slot length
-  and diameter, whether the two slots are in series, and holder contact
-  resistance, for each camera. A blank board with end caps can test the fit.
+- For each camera: AA slot length and diameter, and a path for the battery
+  wires between the two slots (see `batteries.md`).
+- AMZZN cell, if bought: plug type, polarity, and whether it has a protection
+  board.
 
 ## Firmware (drive_test)
 
