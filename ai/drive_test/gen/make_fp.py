@@ -158,12 +158,29 @@ def ap7362_dfn():
                      "smd", b)
 
 
+def cjiang_ftc4040():
+    # Cjiang FTC404020S land pattern, FTC series datasheet rev. 10.0 p. 6.
+    # Body 4.1 +-0.2 mm square, terminals across the full width of the body.
+    name = "L_Cjiang_FTC4040"
+    b = text("Reference", "REF**", 0, -3.3, "F.SilkS")
+    b += text("Value", name, 0, 3.3, "F.Fab")
+    b += smd(1, -1.35, 0, 1.4, 4.1, "rect")
+    b += smd(2, 1.35, 0, 1.4, 4.1, "rect")
+    b += rect("F.Fab", -2.05, -2.05, 2.05, 2.05, 0.1)
+    b += rect("F.CrtYd", -2.4, -2.4, 2.4, 2.4, 0.05)
+    b += line("F.SilkS", -2.05, -2.27, 2.05, -2.27, 0.12)
+    b += line("F.SilkS", -2.05, 2.27, 2.05, 2.27, 0.12)
+    return footprint(name, "Cjiang FTC4040 series molded inductor, 4.1x4.1 mm",
+                     "smd", b)
+
+
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
                  ("RP2040-Zero_Socket_BottomRow", rp2040_zero_socket),
                  ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla),
-                 ("Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm", ap7362_dfn)):
+                 ("Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm", ap7362_dfn),
+                 ("L_Cjiang_FTC4040", cjiang_ftc4040)):
     _seq[0] = name
     _seq[1] = 0
     with open(os.path.join(out, name + ".kicad_mod"), "w") as f:

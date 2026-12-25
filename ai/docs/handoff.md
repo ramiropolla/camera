@@ -38,6 +38,8 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
+  - L1–L3 become Cjiang FTC404020S with larger pads (`L_Cjiang_FTC4040`).
+    L3 pad 2 comes too close to a SRC_802 track and via: move those.
   - U5 becomes the AP7362-HA-7 (U-DFN2030-8, exposed pad, hot plate): new
     footprint, same pin numbers and nets. Redo its copper and give the exposed
     pad GND vias.
@@ -84,7 +86,7 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - Add new blocks at the end of a sheet to keep the others' drawing in place.
   - Custom symbols: `gen/make_lib.py` → `drive_test.kicad_sym`.
   - Custom footprints (TPS63020 DSJ, TPS63802 DLA, AP7362 U-DFN2030-8,
-    RP2040-Zero socket with bottom row): `gen/make_fp.py` →
+    FTC4040 inductor, RP2040-Zero socket with bottom row): `gen/make_fp.py` →
     `drive_test.pretty`. UUIDs are numbered per footprint.
 - **Board generation** (`gen/build_pcb.sh` = netlist → `make_pcb.py` →
   `route.py`) made the initial placement and critical copper. It is history

@@ -4,6 +4,9 @@ Newest first. Each entry: what was decided, why, and what is still open.
 
 ## 2026-12-25
 
+- **Inductors: Cjiang FTC404020S instead of Coilcraft XFL4020** (1.5, 1 and
+  0.47 µH; ~$0.30 instead of $2.50–5.80). Similar resistance, saturation
+  9.5 A or more. Own footprint with the maker's larger pads.
 - **AP7362-HA-7 (U-DFN2030-8) instead of AP7362-SP-13.** LCSC and Mouser
   don't list the adjustable part in SO-8EP; Mouser stocks the DFN. Same pin
   numbers and divider. θJA is 85 °C/W instead of 52.8 °C/W.

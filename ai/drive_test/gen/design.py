@@ -19,7 +19,7 @@ H1x3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 H2x2 = "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical"
 H2x3 = "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
-L4020 = "Inductor_SMD:L_Coilcraft_XxL4020"
+L4040 = "drive_test:L_Cjiang_FTC4040"
 
 def R(ref, a, b, value, fp=R0805, dnp=False):
     return Part(ref, "Device:R", value, fp, {1: a, 2: b}, dnp)
@@ -101,7 +101,7 @@ sh.block("TPS63020 buck-boost (VINA tied to VIN). VM jumpers (change with EN off
          {"VIN": "VBAT", "VINA": "VBAT", "EN": "EN_TPS", "PS/SYNC": "VBAT",
           "L1": "LX1_TPS", "L2": "LX2_TPS", "VOUT": "SRC_TPS", "FB": "FB_TPS",
           "GND": "GND", "PGND": "GND"}),
-    Part("L1", "Device:L", "1.5u XFL4020-152", L4020, {1: "LX1_TPS", 2: "LX2_TPS"}),
+    Part("L1", "Device:L", "1.5u FTC404020S1R5", L4040, {1: "LX1_TPS", 2: "LX2_TPS"}),
     C("C5", "VBAT", "10u"), C("C6", "VBAT", "10u"), C("C7", "VBAT", "100n"),
     C("C8", "SRC_TPS", "22u"), C("C9", "SRC_TPS", "22u"), C("C10", "SRC_TPS", "22u"),
     R("R5", "SRC_TPS", "FB_TPS", "909k 1%"), R("R6", "FB_TPS", "GND", "180k 1%"),
@@ -115,7 +115,7 @@ sh.block("AP61300 buck, forced PWM: the fixture drives EN through R12/R13 (2.2 V
     Part("U4", "drive_test:AP61300", "AP61300Z6", "Package_TO_SOT_SMD:SOT-563",
          {"VIN": "VBAT", "EN": "EN_AP61", "SW": "LX_AP61", "OUT": "SRC_AP61",
           "FB": "FB_AP61", "GND": "GND"}),
-    Part("L2", "Device:L", "1u XFL4020-102", L4020, {1: "LX_AP61", 2: "SRC_AP61"}),
+    Part("L2", "Device:L", "1u FTC404020S1R0", L4040, {1: "LX_AP61", 2: "SRC_AP61"}),
     C("C11", "VBAT", "22u"),
     C("C12", "SRC_AP61", "22u"), C("C13", "SRC_AP61", "22u"), C("C14", "SRC_AP61", "22u"),
     C("C15", "SRC_AP61", "100u", fp=C1206),
@@ -165,7 +165,7 @@ sh.block("TPS63802 buck-boost (EN, MODE must not float). VM jumpers (change with
          "drive_test:TI_DLA_VSON-HR-10_2x3mm_P0.5mm",
          {"VIN": "VBAT", "EN": "EN_802", "MODE": "VBAT", "L1": "LX1_802",
           "L2": "LX2_802", "VOUT": "SRC_802", "FB": "FB_802", "AGND": "GND", "GND": "GND"}),
-    Part("L3", "Device:L", "0.47u XFL4020-471", L4020, {1: "LX1_802", 2: "LX2_802"}),
+    Part("L3", "Device:L", "0.47u FTC404020SR47", L4040, {1: "LX1_802", 2: "LX2_802"}),
     C("C46", "VBAT", "10u"), C("C47", "SRC_802", "22u"), C("C48", "SRC_802", "22u"),
     R("R48", "SRC_802", "FB_802", "499k 1%"), R("R49", "FB_802", "GND", "100k 1%"),
     R("R62", "FB_802", "VSA_802", "825k 1%"), R("R63", "FB_802", "VSB_802", "412k 1%"),
