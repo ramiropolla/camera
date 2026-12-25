@@ -12,8 +12,13 @@ Split between two suppliers:
   The last nine rows are extra parts the user wants, not for this board: they
   include the XH battery connector and its plug parts, and the DMP2035U battery
   switch.
-- `mouser_order.csv`: Mouser (free EU shipping over ~€50). The other ICs and
-  the SM pigtail. The ATmega328P is there to reach free shipping.
+- `mouser_order.csv`: Mouser. The other ICs and the SM pigtail. Free shipping
+  needs at least €75, and this list is about €57 before VAT: add more items
+  before ordering.
+- `mouser_instead_of_lcsc.csv`: Mouser equivalents of the LCSC list, made to
+  compare costs. LCSC was cheaper for five boards.
+- The LCSC order has 15 relays and 4 each of the TPS63020 and TPS63802: enough
+  for two complete boards.
 - `part_prices.csv`: every price looked up, with alternatives. Mouser prices
   are converted from CAD: check the cart on mouser.be.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
