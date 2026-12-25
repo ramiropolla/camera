@@ -1,65 +1,26 @@
 # Handoff — drive & power test board
 
-Written 2026-12-08, rewritten 2026-12-11 at the end of session 4. Read
+Written 2026-12-08, updated 2026-12-26 after ordering the boards. Read
 `CLAUDE.md`, `docs/decisions.md` (newest first) and `docs/todo.md` first.
 
 ## Where things stand
 
-**The user is routing `drive_test.kicad_pcb` by hand in KiCad 10.** Their
-board edits so far are committed. Session 4 simplified the schematic (no
-power-save option, no manual EN fallbacks, no relay bypass jumpers, one COM
-pin per relay, paired GND test loops); none of it is on the board yet.
+**Test board v1 is ordered.** Five boards from JLCPCB and the LCSC parts were
+ordered on 2026-12-25. The Mouser order is still to be placed (`docs/todo.md`),
+and no board can run without it.
 
-- **Never overwrite the board:** don't run `gen/build_pcb.sh`,
-  `make_pcb.py` or `route.py` on it, and don't touch the board or project
-  file unless the user asks. Check `git status` first.
-- **ERC writes into the project file:** `kicad-cli sch erc` rewrites
-  `drive_test.kicad_pro`, so while the user has uncommitted edits, run ERC on
-  a copy: the `.kicad_sch` files, `drive_test.kicad_sym`, `drive_test.pretty`,
-  the lib tables, and `git show HEAD:…/drive_test.kicad_pro`.
-- **Schematic changes reach the board through the user**, with KiCad's
-  "Update PCB from Schematic". The user asked for schematic-only changes
-  while routing.
-- **Pending for the user's next Update PCB from Schematic** (committed in
-  the schematic after their routing started):
-  - A1 becomes `RP2040-Zero_Socket_BottomRow` (5 extra pads, GP9–GP13).
-  - J4, J5, J6, J7, J8, J22, J23 and R11 disappear.
-  - Bypass jumpers J9–J13 and J24 disappear.
-  - K1–K6 pad 12 (second COM) becomes unconnected; COM is wired on pad 1.
-  - New GND test loops TP29–TP34, one per source/VM test point (TP7, TP8,
-    TP9, TP10, TP28, TP11): place each at ground-spring distance
-    (~5–8 mm) from its partner, with its own GND via near that output's
-    caps.
-  - K1–K6 have a short F.Cu track from pad 1 to pad 12; delete it after the
-    update (pad 12 is unconnected now).
-  - R8 and R51 are placed and must be replaced by VBAT copper to U3 pin 13
-    and U10 MODE.
-  - R52–R55 (100 kΩ EN feeds) are new.
-  - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
-    (forced PWM).
-  - R12 moves from VBAT to FIX_EN_AP61.
-  - L1–L3 become Cjiang FTC404020S with larger pads (`L_Cjiang_FTC4040`).
-    L3 pad 2 comes too close to a SRC_802 track and via: move those.
-  - U5 becomes the AP7362-HA-7 (U-DFN2030-8, exposed pad, hot plate): new
-    footprint, same pin numbers and nets. Redo its copper and give the exposed
-    pad GND vias.
-  - U6 becomes the MCP1727-ADJE/SN: pin 7 moves from SRC_MCP to FB_MCP,
-    with new divider R64/R65 and VM jumper J29 (R66, R67).
-  - RV1, R22, R23, R25, R26, R27, R28, C28, J14, J15, J16 and TP15
-    disappear. R21/R24 become 4.7 kΩ; U7 VREF and C29 go to V3V0_MCU.
-  - New VM jumpers J25–J28 with R56–R63, next to each FB pin (TPS63020,
-    AP61300, AP7362, TPS63802). New test loop TP37 on PD3 (spare).
-  - ISP header J21 disappears (the fixture programs the ATmega).
-  - J18 pins swapped (pin 1 BOUT2, pin 2 BOUT1).
-  - A1 footprint courtyard covers only the headers (Update Footprints from
-    Library, after restarting KiCad to drop its library cache).
-  - New test loops: TP38 (GND, next to TP18), TP39 (BOUT1), TP40 (BOUT2).
-  - TP18 moves from FILM to FILM_IN.
-  - New GND test loops TP41 (next to TP13), TP42 (TP14), TP43 (TP20),
-    TP44 (TP21), TP45 (TP22) and TP46 (TP19).
-
-- **MCU and RP2040 pin reorder done in the schematic**, and also waiting for
-  the next Update PCB from Schematic: see `docs/pin-reorder.md`.
+- `test_board_v1/` is the snapshot of what was ordered: KiCad project, Gerber
+  zip and LCSC order. Don't edit it. `drive_test/` stays the working copy.
+- The board matches the schematic, except that R56 still shows 1.65M as its
+  value (the ordered part is 1.6 MΩ; not printed on the board).
+- **Never overwrite the board:** don't run `gen/build_pcb.sh`, `make_pcb.py`
+  or `route.py` on it, and don't touch the board or project file unless the
+  user asks. Schematic changes reach it through KiCad's "Update PCB from
+  Schematic".
+- **ERC writes into the project file:** run `kicad-cli sch erc` on a copy.
+- **Refill and save the zones before plotting.** A stale fill once shorted a
+  SRC_802 via to GND and VBAT in the saved file. DRC with `--refill-zones`
+  hides this: run it without that option too.
 
 ## Project files and tooling
 
@@ -99,25 +60,17 @@ pin per relay, paired GND test loops); none of it is on the board yet.
 
 ## Board summary (`drive_test`)
 
-- **Layers and size:** 4 layers (In1 solid GND, In2 VBAT plane, GND pours on
-  F/B), 100 × 80 mm. JLCPCB limits: 0.15 mm track/clearance, 0.3 mm drill.
+- **Layers and size:** 4 layers, 100 × 100 mm. In1 is a solid GND plane. In2
+  is VBAT on the left and GND on the right, with the relay coil and ISP/UART
+  tracks. No GND pours on F/B.
 - **Net classes:**
   - Power 0.8 mm: battery, VM, regulator outputs, inductor nodes,
     motor/solenoid outputs.
   - Supply 0.4 mm: MCU rails, 5V_USB, relay coil nets.
-- **Placement:**
-  - SMD parts sit in a 50 × 50 mm hot-plate zone on the left (marked on
-    User.1). Outside it, soldered by iron:
-    - ULN2003LV U9, under K4/K5;
-    - R50 (TPS63802 EN pull-down) and relay K6, in the bottom-left strip.
-  - Relays K1–K5 along the top, each above its regulator. RP2040-Zero top
-    right, USB-C at the edge.
-  - DRV8411A U7 turned 180° so its outputs face J17/J18 (motor/solenoid),
-    with a free band at y ≈ 43–48 mm under the header row.
-- **Routing:** the user routes. Earlier advice given to the user:
-  - several vias wherever ≥ 1 A changes layer (≈ 1 A per 0.3 mm via);
-  - stitching vias wherever an outer GND pour hangs on one connection, or
-    drop the outer pours and rely on In1.
+- **Placement:** battery input, current sense and MCU supply along the top. The
+  five converters are stacked on the left (TPS63020, MCP1727, AP61300, AP7362,
+  TPS63802), each with its relay to its right. RP2040-Zero, ATmega and DRV8411A
+  on the right, camera connectors at the bottom right.
 
 ## Purpose of the board
 
@@ -239,14 +192,10 @@ needs the fixture.
 
 ## Next steps
 
-1. The board still has the INA181 (SOT-23-6), R2 and R3: "Update PCB from
-   Schematic" brings in the INA180A3 (SOT-23-5, pinout A) and the 10 mΩ
-   shunt value. Keep IN+/IN− as Kelvin traces from the R1 pads.
-   The user finishes routing. Then: DRC, Gerbers (4-layer JLCPCB order),
-   and a commit of the board.
-2. Place the parts orders (`docs/todo.md`).
-3. Bench checks once the parts arrive: HK4100F NO/NC with a meter, pigtail
+1. Place the Mouser order.
+2. When the parts arrive: check HK4100F NO/NC with a meter, and the pigtail
    polarity.
+3. Solder the first board.
 4. Fixture firmware, then the test scripts.
 
 ## Still open
