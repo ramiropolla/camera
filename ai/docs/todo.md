@@ -1,8 +1,11 @@
 # Deferred work
 
-## Parts order for the test board (not placed yet)
+## Parts order for the test board
 
-Five boards plus a few spares, split between two suppliers:
+The boards (JLCPCB) and the LCSC parts were ordered on 2026-12-25; what was
+ordered is in `../test_board_v1/`. The Mouser order is not placed yet.
+
+Split between two suppliers:
 
 - `lcsc_order.csv`: LCSC (~€25 charge per order). Passives, connectors, test
   loops, relays, inductors, crystals, TPS63020, TPS63802, INA180.
