@@ -126,8 +126,8 @@ sh.block("AP61300 buck, forced PWM: the fixture drives EN through R12/R13 (2.2 V
     TP("TP8", "SRC_AP61"), TP("TP30", "GND"),
 ])
 sh.block("AP7362 LDO. VM jumpers (change with EN off): none 3.04 V, A 3.3 V, B 3.6 V, both 3.86 V", [
-    Part("U5", "drive_test:AP7362-ADJ", "AP7362-SP-13",
-         "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm",
+    Part("U5", "drive_test:AP7362-ADJ", "AP7362-HA-7",
+         "drive_test:Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm",
          {"IN": "VBAT", "EN": "EN_AP73", "OUT": "SRC_AP73", "ADJ": "FB_AP73",
           "GND": "GND", "EP": "GND"}),
     C("C16", "VBAT", "10u"), C("C17", "SRC_AP73", "10u"), C("C18", "SRC_AP73", "22u"),

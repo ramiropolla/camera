@@ -328,7 +328,7 @@
 			(at -7.62 7.62 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm"
+		(property "Footprint" "drive_test:Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm"
 			(at 0.00 -19.05 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -336,7 +336,7 @@
 			(at 0.00 -21.59 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "1.5 A low-dropout regulator, adjustable, SO-8EP"
+		(property "Description" "1.5 A low-dropout regulator, adjustable, U-DFN2030-8"
 			(at 0.00 -24.13 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

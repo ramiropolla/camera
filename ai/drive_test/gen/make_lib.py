@@ -101,8 +101,8 @@ syms.append(symbol(
     datasheet="https://www.diodes.com/assets/Datasheets/AP61300-AP61302.pdf"))
 
 syms.append(symbol(
-    "AP7362-ADJ", "U", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm",
-    "1.5 A low-dropout regulator, adjustable, SO-8EP", 3,
+    "AP7362-ADJ", "U", "drive_test:Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm",
+    "1.5 A low-dropout regulator, adjustable, U-DFN2030-8", 3,
     left=[("IN", 3, "power_in"), ("IN", 4, "passive"), None, ("EN", 2, "input")],
     right=[("OUT", 5, "power_out"), ("OUT", 6, "passive"), ("OUT", 7, "passive"),
            ("ADJ", 8, "input")],

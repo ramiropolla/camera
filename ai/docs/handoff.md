@@ -38,6 +38,9 @@ pin per relay, paired GND test loops); none of it is on the board yet.
   - R8 and R51 disappear: U3 PS/SYNC and U10 MODE tie straight to VBAT
     (forced PWM).
   - R12 moves from VBAT to FIX_EN_AP61.
+  - U5 becomes the AP7362-HA-7 (U-DFN2030-8, exposed pad, hot plate): new
+    footprint, same pin numbers and nets. Redo its copper and give the exposed
+    pad GND vias.
   - U6 becomes the MCP1727-ADJE/SN: pin 7 moves from SRC_MCP to FB_MCP,
     with new divider R64/R65 and VM jumper J29 (R66, R67).
   - RV1, R22, R23, R25, R26, R27, R28, C28, J14, J15, J16 and TP15
@@ -80,9 +83,9 @@ pin per relay, paired GND test loops); none of it is on the board yet.
     editing one part only changes its lines.
   - Add new blocks at the end of a sheet to keep the others' drawing in place.
   - Custom symbols: `gen/make_lib.py` → `drive_test.kicad_sym`.
-  - Custom footprints (TPS63020 DSJ, TPS63802 DLA, RP2040-Zero socket with
-    bottom row): `gen/make_fp.py` → `drive_test.pretty`. UUIDs are numbered
-    per footprint.
+  - Custom footprints (TPS63020 DSJ, TPS63802 DLA, AP7362 U-DFN2030-8,
+    RP2040-Zero socket with bottom row): `gen/make_fp.py` →
+    `drive_test.pretty`. UUIDs are numbered per footprint.
 - **Board generation** (`gen/build_pcb.sh` = netlist → `make_pcb.py` →
   `route.py`) made the initial placement and critical copper. It is history
   now; see "Never overwrite the board" above.

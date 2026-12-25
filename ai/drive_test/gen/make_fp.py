@@ -137,11 +137,33 @@ def tps63802_dla():
                      "smd", b)
 
 
+def ap7362_dfn():
+    # Diodes U-DFN2030-8 land pattern, AP7362 datasheet DS35058 p. 14.
+    # Pins 1-4 down the left side, 5-8 up the right side, top view.
+    name = "Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm"
+    b = text("Reference", "REF**", 0, -2.2, "F.SilkS")
+    b += text("Value", name, 0, 2.2, "F.Fab")
+    for i in range(4):
+        y = -0.75 + 0.5 * i
+        b += smd(i + 1, -1.35, y, 0.6, 0.35)
+        b += smd(8 - i, 1.35, y, 0.6, 0.35)
+    b += smd(9, 0, 0, 1.6, 1.5, "rect", paste=False)
+    b += smd(9, 0, 0, 1.3, 1.2, "rect", paste=True).replace('"F.Cu" "F.Mask" ', "")
+    b += rect("F.Fab", -1.5, -1.0, 1.5, 1.0, 0.1)
+    b += rect("F.CrtYd", -1.9, -1.25, 1.9, 1.25, 0.05)
+    b += line("F.SilkS", -1.5, -1.15, 1.5, -1.15, 0.12)
+    b += line("F.SilkS", -1.5, 1.15, 1.5, 1.15, 0.12)
+    b += line("F.SilkS", -1.8, -1.15, -1.8, -0.75, 0.12)
+    return footprint(name, "Diodes U-DFN2030-8 2x3 mm, 0.5 mm pitch, EP (AP7362)",
+                     "smd", b)
+
+
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for name, fn in (("TI_DSJ_VSON-14_3x4mm_P0.5mm", tps63020_dsj),
                  ("RP2040-Zero_Socket_BottomRow", rp2040_zero_socket),
-                 ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla)):
+                 ("TI_DLA_VSON-HR-10_2x3mm_P0.5mm", tps63802_dla),
+                 ("Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm", ap7362_dfn)):
     _seq[0] = name
     _seq[1] = 0
     with open(os.path.join(out, name + ".kicad_mod"), "w") as f:

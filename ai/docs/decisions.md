@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what was decided, why, and what is still open.
 
+## 2026-12-25
+
+- **AP7362-HA-7 (U-DFN2030-8) instead of AP7362-SP-13.** LCSC and Mouser
+  don't list the adjustable part in SO-8EP; Mouser stocks the DFN. Same pin
+  numbers and divider. θJA is 85 °C/W instead of 52.8 °C/W.
+
 ## 2026-12-24
 
 - **ATmega and RP2040 pins reordered for routing** (`pin-reorder.md`). ISP

@@ -1468,7 +1468,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm"
+			(property "Footprint" "drive_test:Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm"
 				(at 0.00 -19.05 0)
 				(effects
 					(font
@@ -1486,7 +1486,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "1.5 A low-dropout regulator, adjustable, SO-8EP"
+			(property "Description" "1.5 A low-dropout regulator, adjustable, U-DFN2030-8"
 				(at 0.00 -24.13 0)
 				(effects
 					(font
@@ -7074,7 +7074,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AP7362-SP-13"
+		(property "Value" "AP7362-HA-7"
 			(at 33.02 154.94 0)
 			(effects
 				(font
@@ -7083,7 +7083,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.62x3.51mm"
+		(property "Footprint" "drive_test:Diodes_U-DFN2030-8_2x3mm_P0.5mm_EP1.5x1.6mm"
 			(at 40.64 162.56 0)
 			(effects
 				(font
