@@ -86,6 +86,10 @@ sh.block("MCU supply: jumper selects VBAT, VM or the 3.0 V LDO", [
     TP("TP6", "VMCU"), PWRFLAG("VMCU"),
     TP("TP35", "V3V0_MCU"), TP("TP36", "GND"),
 ])
+sh.block("Mounting holes (M3, not connected)", [
+    Part(f"H{i}", "Mechanical:MountingHole", "MountingHole",
+         "MountingHole:MountingHole_3.2mm_M3") for i in range(1, 5)
+])
 sheets.append(sh)
 
 # --------------------------------------------------------------------------
