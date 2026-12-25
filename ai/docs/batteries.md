@@ -51,7 +51,15 @@ Current cell: LUFEIS 800 mAh, 51 × 14 mm, 2 A, SM-2P pigtail.
 
 - Soldering is the leading option: six pads at 2 mm pitch take ~12 × 3 mm. Add
   a strain-relief hole per wire.
-- Wire: AWG 24–26 for motor and solenoid, AWG 28–30 for the film sensor.
+- Wire: AWG 24 for the solenoid, AWG 26 for the motor, AWG 28 for the film
+  sensor. UL10064 FEP is about half as thick as silicone (UL3239):
+  0.72–0.80 mm against ~1.55 mm at AWG 24, 0.60–0.70 against ~1.4 mm at
+  AWG 26, ~0.50 mm at AWG 28. It is stiffer.
+- Where to buy it: AliExpress is the likeliest for short lengths (no listing
+  checked). [DigiKey](https://www.digikey.at/en/products/detail/cnc-tech/10064-24-1-0500-004-1-TS/28220534)
+  lists 152 m spools. LCSC only showed pre-crimped AWG 32.
+- Keep silicone wire for the battery lead: FEP is probably too thin for the XH
+  contact's insulation crimp.
 - Small connectors are limited by the solenoid's ~2 A peak. Per pin: PH 2 A;
   ZH, GH, PicoBlade and SH 1 A.
 - To keep the board removable: short soldered wires to a wire-to-wire
