@@ -242,8 +242,9 @@ class Sheet:
             lib_ids.append(part.lib_id)
         pins, assigned = self._resolve(part)
         power = self.lib.is_power(part.lib_id)
+        in_bom = not power and find1(self.lib.get(part.lib_id), "in_bom")[1] == "yes"
         sym = ["symbol", ["lib_id", Str(part.lib_id)], ["at", px, py, 0], ["unit", 1],
-               ["exclude_from_sim", "no"], ["in_bom", "no" if power else "yes"],
+               ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"],
                ["on_board", "yes"], ["dnp", "yes" if part.dnp else "no"],
                ["uuid", Str(uid(f"{self.name}/{part.ref}"))]]
         ys = [-p["y"] for p in pins] + [0]
