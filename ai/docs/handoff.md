@@ -192,8 +192,18 @@ the resistor sits at the FB pin and the header on its GND side.
 
 **Relays:**
 - One HK4100F 5 V relay per source (K1–K6) on the source's output.
-- Driven by a ULN2003LV from USB 5 V; the fixture's GP6–GP8, GP14, GP15 and
-  GP29 drive K1–K6.
+- Driven by a ULN2003LV from USB 5 V. The fixture pins are not in relay order
+  (the driver outputs follow the routing):
+
+  | Fixture pin | Net | Relay | Source |
+  |---|---|---|---|
+  | GP15 | RLYG5 | K1 | TPS63020 |
+  | GP7 | RLYG2 | K2 | AP61300 |
+  | GP8 | RLYG3 | K3 | AP7362 |
+  | GP6 | RLYG1 | K4 | MCP1727 |
+  | GP29 | RLYG6 | K5 | VBAT direct |
+  | GP14 | RLYG4 | K6 | TPS63802 |
+
 - Firmware rule: open all, wait ≥ 5 ms, close one, only with the motor
   stopped.
 
