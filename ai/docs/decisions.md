@@ -4,6 +4,11 @@ Newest first. Each entry: what was decided, why, and what is still open.
 
 ## 2026-12-25
 
+- **Buy the DMP2035U now** (P-MOSFET, 20 pieces) as the final board's battery
+  switch, in case VBAT direct wins. The regulator choice stays open. The
+  expected circuit is in `final-board.md`.
+- **Buttons, switch, LEDs and 0603 passives for the final board: bought
+  later**, once the design settles which ones are needed.
 - **Final-board battery connector: S2B-XH-A** (side entry, 2 pins). The cell
   stays swappable, and the plug is keyed, rated 3 A and crimpable with the
   user's kit. Any wired, protected 14500 can be fitted with an XH plug. Open:

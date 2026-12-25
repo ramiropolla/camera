@@ -9,7 +9,7 @@ Five boards plus a few spares, split between two suppliers:
 - `mouser_order.csv`: Mouser (free EU shipping over ~€50). The other ICs and
   the SM pigtail. The ATmega328P is there to reach free shipping.
 - `jlcpcb_order.csv`: extra parts the user wants, not for this board. Includes
-  the XH battery connector and its plug parts.
+  the XH battery connector and its plug parts, and the DMP2035U battery switch.
 - `part_prices.csv`: every price looked up, with alternatives. Mouser prices
   are converted from CAD: check the cart on mouser.be.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
@@ -30,6 +30,9 @@ Five boards plus a few spares, split between two suppliers:
 - HK4100F NO/NC, with a multimeter when the relays arrive: with the coil off,
   NC beeps to COM. The footprint assumes NO = pad 6, NC = pad 7
   (see `datasheets/hk4100f.md`).
+- For the final board (see `final-board.md`): battery dips at 3.0–3.3 V under
+  peak load, and the DMP2035U circuit's inrush at lens opening and when the
+  cell is plugged in.
 - For each camera: AA slot length and diameter, and a path for the battery
   wires between the two slots (see `batteries.md`).
 - AMZZN cell, if bought: plug type, polarity, and whether it has a protection

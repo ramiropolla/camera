@@ -251,4 +251,5 @@ needs the fixture.
 
 ## Still open
 
+- Final-board design: the current prediction is in `docs/final-board.md`.
 - Bench supply choice (options in `docs/todo.md`).
