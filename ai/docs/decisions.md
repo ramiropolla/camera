@@ -4,6 +4,10 @@ Newest first. Each entry: what was decided, why, and what is still open.
 
 ## 2026-12-25
 
+- **Parts come from LCSC and Mouser**, each part where it is cheaper, except
+  the ATmega328P (see `todo.md`). Part search: the `pcbparts` MCP server
+  (pcbparts.dev) has JLCPCB, Mouser and DigiKey stock and prices; mouser.be
+  blocks automated access.
 - **Inductors: Cjiang FTC404020S instead of Coilcraft XFL4020** (1.5, 1 and
   0.47 µH; ~$0.30 instead of $2.50–5.80). Similar resistance, saturation
   9.5 A or more. Own footprint with the maker's larger pads.

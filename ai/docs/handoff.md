@@ -244,9 +244,7 @@ needs the fixture.
    shunt value. Keep IN+/IN− as Kelvin traces from the R1 pads.
    The user finishes routing. Then: DRC, Gerbers (4-layer JLCPCB order),
    and a commit of the board.
-2. Mouser part numbers and the order list (`docs/todo.md`), including the
-   crystal (its load capacitance sets the 15 pF caps), the TPS63802DLAR and
-   XFL4020-471ME, and the ULN2003LVDR.
+2. Place the parts orders (`docs/todo.md`).
 3. Bench checks once the parts arrive: HK4100F NO/NC with a meter, pigtail
    polarity.
 4. Fixture firmware, then the test scripts.

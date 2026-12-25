@@ -2,17 +2,17 @@
 
 ## Parts order for the test board (not placed yet)
 
-Chinese imports now carry a tariff that makes small orders impractical:
-source in Europe (Mouser) or wait for one big order from China. LCSC also
-charges the user ~€25 per order.
+Five boards plus a few spares, split between two suppliers:
 
-- **Mouser** (free EU shipping over ~€50, duties included): DRV8411APWPR,
-  TPS63020DSJR, ATmega328P-AU, MCP1727-ADJE/SN (adjustable),
-  AP61300, AP7362 adjustable, TPS63802DLAR + Coilcraft XFL4020-471ME, a 3.0 V LDO for the MCU supply option,
-  INA180A3IDBVR + 10 mΩ 2512 shunt, Keystone test loops, JST B2B-XH-A, female 2.54 mm
-  headers for the RP2040-Zero, 8 MHz crystal, ULN2003LVDR (relay
-  drivers), passives.
-- **Relays:** HK4100F 5 V, 6 needed, from tinytronics.nl.
+- `lcsc_order.csv`: LCSC (~€25 charge per order). Passives, connectors, test
+  loops, relays, inductors, crystals, TPS63020, TPS63802, INA180.
+- `mouser_order.csv`: Mouser (free EU shipping over ~€50). The other ICs and
+  the SM pigtail. The ATmega328P is there to reach free shipping.
+- `jlcpcb_order.csv`: extra parts the user wants, not for this board.
+- `part_prices.csv`: every price looked up, with alternatives. Mouser prices
+  are converted from CAD: check the cart on mouser.be.
+- R56 is ordered as 1.6 MΩ (1.65 MΩ is out of stock at LCSC): jumper A on the
+  TPS63020 gives 3.31 V.
 - Already on hand: RP2040-Zero (fixture), SM-2P mating pigtail. Check the
   pigtail's polarity with a multimeter before soldering (no reverse
   protection on board).
