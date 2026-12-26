@@ -58,10 +58,10 @@ Split between two suppliers:
 
 - USB-C PD sometimes restarts (renegotiates / drops) during operation.
   Not yet troubleshot.
-- Explore designs that drain most of the storage capacitor per flash (e.g. a
-  buck converter driving the COB LED from the capacitor), so the capacitor and
-  the whole flash board can be much smaller. Today a lot of charge stays on the
-  capacitor after each flash.
+- Redesign with a buck driving the COB LED from a smaller capacitor: proposal,
+  values and parts in `flash.md`. On hold: first scope one flash on the
+  existing board (capacitor voltage before/after, slope, LED voltage). Order no
+  flash parts until then.
 - Schematic TODOs left in the UC3843 design: compute RCOMP/CCOMP and
   RCSF/CCSF.
 

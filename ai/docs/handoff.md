@@ -202,3 +202,5 @@ needs the fixture.
 
 - Final-board design: the current prediction is in `docs/final-board.md`.
 - Bench supply choice (options in `docs/todo.md`).
+- Flash redesign: proposal in `docs/flash.md`, waiting for the user's
+  measurements of the existing flash.
